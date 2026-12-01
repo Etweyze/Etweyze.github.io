@@ -201,6 +201,17 @@
   /* Jeux Flash */
   .arcade { width: 100%; max-width: 340px; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--code-bg); position: relative; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(10,25,45,.6); }
   .arcade canvas { width: 100%; height: 100%; display: block; }
+  .arcade canvas:focus-visible { outline: 2px solid var(--code-key); outline-offset: -2px; }
+  .arcade canvas { touch-action: pan-y; cursor: crosshair; }
+  .lives { color: #ff6b6b; letter-spacing: 2px; }
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; background: rgba(10, 18, 32, .74); color: var(--code-ink); }
+  .ov-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: 17px; text-wrap: balance; }
+  .ov-sub { margin: 0; font-size: 13px; color: var(--code-key); font-variant-numeric: tabular-nums; }
+  .ov-sub:empty { display: none; }
+  .overlay .btn { padding: 9px 22px; margin-top: 4px; }
+  .ov-hint { margin: 0; font-family: var(--mono); font-size: 11px; color: var(--code-dim); }
+  .play-hint { font-size: 14.5px; color: var(--accent) !important; }
+  @media (max-width: 520px) { .ov-title { font-size: 15px; } .ov-sub { font-size: 11.5px; } .overlay { gap: 6px; } }
   .arcade .hud { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--code-dim); }
 
   /* Parcours */
@@ -433,12 +444,19 @@
             <div class="project-meta"><span class="pill done">Terminé</span><span class="soon">Stage · MD Consulting · 2022–2024</span></div>
             <h3>Jeux vidéo Flash</h3>
             <p>Pendant mes stages, j'ai développé des jeux vidéo en Flash, utilisés en interne par l'entreprise. J'y ai appris à concevoir un jeu de A à Z : gameplay, graphismes, tests et corrections.</p>
+            <p class="play-hint">Envie d'essayer ? Joue au mini-jeu, codé en JavaScript dans le même esprit que mes jeux de stage.</p>
             <div class="stack"><code>Flash</code><code>Game design</code><code>Tests</code></div>
           </div>
-          <div class="visual" aria-hidden="true">
+          <div class="visual">
             <div class="arcade">
-              <canvas id="game" width="340" height="255"></canvas>
-              <div class="hud"><span>SCORE <span id="score">0</span></span><span>NIVEAU 1</span></div>
+              <canvas id="game" width="340" height="255" tabindex="0"></canvas>
+              <div class="hud"><span>SCORE <span id="score">0</span></span><span id="lives" class="lives"></span><span id="lvl"></span></div>
+              <div class="overlay" id="game-ov">
+                <p class="ov-title" id="ov-title"></p>
+                <p class="ov-sub" id="ov-sub"></p>
+                <button class="btn primary" id="game-play" type="button"></button>
+                <p class="ov-hint" id="ov-hint"></p>
+              </div>
             </div>
           </div>
         </article>
@@ -535,7 +553,7 @@
 
 <script>
   // ---------- Langue : français / anglais ----------
-  const I18N = {"À propos": "About", "Compétences": "Skills", "Projets": "Projects", "Parcours": "Background", "Me contacter": "Contact me", "<i></i>Recherche un stage en développement": "<i></i>Looking for a developer internship", "Mattéo Delacourt,<br><em>développeur</em> en devenir.": "Mattéo Delacourt,<br>aspiring <em>developer</em>.", "Étudiant en BTS SIO option SLAM. J'ai développé des jeux vidéo en entreprise et je construis Melin'AI, une assistante IA de bureau avec un avatar 2D.": "Student in a BTS SIO, software development track (SLAM). I built video games during my internships and I'm creating Melin'AI, a desktop AI assistant with a 2D avatar.", "Voir mes projets": "See my projects", "<span class=\"k\">public class</span> Matteo : Developpeur { Formation = <span class=\"s\">\"BTS SIO · option SLAM\"</span>; Langages = [<span class=\"s\">\"HTML\"</span>, <span class=\"s\">\"CSS\"</span>, <span class=\"s\">\"Java\"</span>, <span class=\"s\">\"C#\"</span>]; Projet = <span class=\"s\">\"Melin'AI\"</span>; Recherche = <span class=\"s\">\"Stage dev web / logiciel\"</span>; <span class=\"c\">// En train d'apprendre : Git, IA locale</span> }": "<span class=\"k\">public class</span> Matteo : Developer\n{\n    Education = <span class=\"s\">\"BTS SIO · SLAM track\"</span>;\n    Languages = [<span class=\"s\">\"HTML\"</span>, <span class=\"s\">\"CSS\"</span>, <span class=\"s\">\"Java\"</span>, <span class=\"s\">\"C#\"</span>];\n    Project   = <span class=\"s\">\"Melin'AI\"</span>;\n    Seeking   = <span class=\"s\">\"Web / software internship\"</span>;\n\n    <span class=\"c\">// Currently learning: Git, local AI</span>\n}", "Je suis étudiant en <strong>BTS Services Informatiques aux Organisations</strong> et je me spécialise en développement avec l'option <strong>SLAM</strong> (solutions logicielles et applications métiers).": "I'm studying for a <strong>BTS SIO</strong>, a two-year French IT degree, and I specialise in software development through the <strong>SLAM</strong> track (software solutions and business applications).", "J'ai commencé par la pratique : pendant mes stages chez MD Consulting, j'ai développé des <strong>jeux vidéo Flash</strong> utilisés en interne et découvert le développement web. Aujourd'hui, je mène un projet personnel ambitieux, <strong>Melin'AI</strong>, une assistante IA pour Windows.": "I started by doing: during my internships at MD Consulting, I built <strong>Flash video games</strong> used in-house and discovered web development. Today I'm working on an ambitious personal project, <strong>Melin'AI</strong>, an AI assistant for Windows.", "J'aime apprendre en construisant, résoudre des problèmes techniques et aller au bout de mes projets.": "I like learning by building, solving technical problems and seeing my projects through.", "Formation": "Education", "Recherche": "Looking for", "Stage dev web ou logiciel": "Web or software dev internship", "Expérience": "Experience", "Stages 2022–2024": "Internships 2022–2024", "Langues": "Languages", "Français, anglais": "French, English", "Structure de pages web": "Web page structure", "Mise en page et design": "Layout and design", "Programmation orientée objet": "Object-oriented programming", "Unity et applications": "Unity and apps", "<b>Développement web</b>": "<b>Web development</b>", "<b>Jeux vidéo</b> · Flash, Unity": "<b>Video games</b> · Flash, Unity", "<b>Création 2D</b>": "<b>2D art</b>", "<b>Prototypage</b>": "<b>Prototyping</b>", "<b>Outils</b> · VS Code, Unity, Ollama": "<b>Tools</b> · VS Code, Unity, Ollama", "En cours": "In progress", "Projet personnel": "Personal project", "Une assistante IA de bureau pour Windows. Elle prend la forme d'un avatar 2D animé qui vit sur l'écran et avec lequel on peut discuter.": "A desktop AI assistant for Windows. It takes the form of an animated 2D avatar that lives on your screen and that you can chat with.", "Conception et création des modèles 2D de l'avatar": "Designed and drew the avatar's 2D models", "Interface interactive": "Interactive interface", "Intégration d'une IA locale avec Ollama": "Local AI integration with Ollama", "Création 2D": "2D art", "Essayer la démo": "Try the demo", "Salut ! Je peux t'aider ?": "Hi! Can I help you?", "Terminé": "Done", "Stage · MD Consulting · 2022–2024": "Internship · MD Consulting · 2022–2024", "Jeux vidéo Flash": "Flash video games", "Pendant mes stages, j'ai développé des jeux vidéo en Flash, utilisés en interne par l'entreprise. J'y ai appris à concevoir un jeu de A à Z : gameplay, graphismes, tests et corrections.": "During my internships, I built Flash video games used in-house by the company. I learned to make a game from start to finish: gameplay, graphics, testing and fixes.", "Tests": "Testing", "NIVEAU 1": "LEVEL 1", "Ce portfolio": "This portfolio", "Site responsive, sans framework, en français et en anglais, avec un thème clair et sombre. Il présente mon parcours et mes projets, et il évoluera avec eux.": "A responsive site built without a framework, in French and English, with light and dark themes. It shows my background and projects, and it will grow with them.", "Été 2026": "Summer 2026", "BTS SIO, option SLAM": "BTS SIO, SLAM track", "Développement d'applications, bases de données, programmation.": "Application development, databases, programming.", "Ouvrier conchylicole, job saisonnier": "Shellfish farm worker, seasonal job", "Travail en équipe, rigueur et respect des consignes.": "Teamwork, rigour and following instructions.", "Stages chez MD Consulting": "Internships at MD Consulting", "Développement de jeux vidéo Flash et découverte du développement web.": "Built Flash video games and discovered web development.", "Diplôme": "Diploma", "Bac professionnel": "Vocational baccalaureate", "Obtenu avec mention.": "Passed with honours.", "Vous cherchez un stagiaire motivé&nbsp;?": "Looking for a motivated intern?", "Je suis disponible pour un stage en développement web ou logiciel. Écrivez-moi, je réponds rapidement.": "I'm available for a web or software development internship. Write to me, I reply quickly.", "Copier": "Copy", "Télécharger mon CV (PDF)": "Download my CV (PDF, in French)", "Envoyer un message": "Send a message", "Nom": "Name", "Envoyer": "Send", "fait main en HTML, CSS et JS": "handmade with HTML, CSS and JS", "Melin'AI <span class=\"demo\">DÉMO</span>": "Melin'AI <span class=\"demo\">DEMO</span>", "L'assistante de Mattéo": "Mattéo's assistant", "Démo : réponses préécrites. La vraie Melin'AI tournera en local sur Windows avec Ollama.": "Demo: pre-written answers. The real Melin'AI will run locally on Windows with Ollama.", "Salut, je suis Melin'AI ! Une question sur Mattéo ?": "Hi, I'm Melin'AI! Any questions about Mattéo?"};
+  const I18N = {"À propos": "About", "Compétences": "Skills", "Projets": "Projects", "Parcours": "Background", "Me contacter": "Contact me", "<i></i>Recherche un stage en développement": "<i></i>Looking for a developer internship", "Mattéo Delacourt,<br><em>développeur</em> en devenir.": "Mattéo Delacourt,<br>aspiring <em>developer</em>.", "Étudiant en BTS SIO option SLAM. J'ai développé des jeux vidéo en entreprise et je construis Melin'AI, une assistante IA de bureau avec un avatar 2D.": "Student in a BTS SIO, software development track (SLAM). I built video games during my internships and I'm creating Melin'AI, a desktop AI assistant with a 2D avatar.", "Voir mes projets": "See my projects", "<span class=\"k\">public class</span> Matteo : Developpeur { Formation = <span class=\"s\">\"BTS SIO · option SLAM\"</span>; Langages = [<span class=\"s\">\"HTML\"</span>, <span class=\"s\">\"CSS\"</span>, <span class=\"s\">\"Java\"</span>, <span class=\"s\">\"C#\"</span>]; Projet = <span class=\"s\">\"Melin'AI\"</span>; Recherche = <span class=\"s\">\"Stage dev web / logiciel\"</span>; <span class=\"c\">// En train d'apprendre : Git, IA locale</span> }": "<span class=\"k\">public class</span> Matteo : Developer\n{\n    Education = <span class=\"s\">\"BTS SIO · SLAM track\"</span>;\n    Languages = [<span class=\"s\">\"HTML\"</span>, <span class=\"s\">\"CSS\"</span>, <span class=\"s\">\"Java\"</span>, <span class=\"s\">\"C#\"</span>];\n    Project   = <span class=\"s\">\"Melin'AI\"</span>;\n    Seeking   = <span class=\"s\">\"Web / software internship\"</span>;\n\n    <span class=\"c\">// Currently learning: Git, local AI</span>\n}", "Je suis étudiant en <strong>BTS Services Informatiques aux Organisations</strong> et je me spécialise en développement avec l'option <strong>SLAM</strong> (solutions logicielles et applications métiers).": "I'm studying for a <strong>BTS SIO</strong>, a two-year French IT degree, and I specialise in software development through the <strong>SLAM</strong> track (software solutions and business applications).", "J'ai commencé par la pratique : pendant mes stages chez MD Consulting, j'ai développé des <strong>jeux vidéo Flash</strong> utilisés en interne et découvert le développement web. Aujourd'hui, je mène un projet personnel ambitieux, <strong>Melin'AI</strong>, une assistante IA pour Windows.": "I started by doing: during my internships at MD Consulting, I built <strong>Flash video games</strong> used in-house and discovered web development. Today I'm working on an ambitious personal project, <strong>Melin'AI</strong>, an AI assistant for Windows.", "J'aime apprendre en construisant, résoudre des problèmes techniques et aller au bout de mes projets.": "I like learning by building, solving technical problems and seeing my projects through.", "Formation": "Education", "Recherche": "Looking for", "Stage dev web ou logiciel": "Web or software dev internship", "Expérience": "Experience", "Stages 2022–2024": "Internships 2022–2024", "Langues": "Languages", "Français, anglais": "French, English", "Structure de pages web": "Web page structure", "Mise en page et design": "Layout and design", "Programmation orientée objet": "Object-oriented programming", "Unity et applications": "Unity and apps", "<b>Développement web</b>": "<b>Web development</b>", "<b>Jeux vidéo</b> · Flash, Unity": "<b>Video games</b> · Flash, Unity", "<b>Création 2D</b>": "<b>2D art</b>", "<b>Prototypage</b>": "<b>Prototyping</b>", "<b>Outils</b> · VS Code, Unity, Ollama": "<b>Tools</b> · VS Code, Unity, Ollama", "En cours": "In progress", "Projet personnel": "Personal project", "Une assistante IA de bureau pour Windows. Elle prend la forme d'un avatar 2D animé qui vit sur l'écran et avec lequel on peut discuter.": "A desktop AI assistant for Windows. It takes the form of an animated 2D avatar that lives on your screen and that you can chat with.", "Conception et création des modèles 2D de l'avatar": "Designed and drew the avatar's 2D models", "Interface interactive": "Interactive interface", "Intégration d'une IA locale avec Ollama": "Local AI integration with Ollama", "Création 2D": "2D art", "Essayer la démo": "Try the demo", "Salut ! Je peux t'aider ?": "Hi! Can I help you?", "Terminé": "Done", "Stage · MD Consulting · 2022–2024": "Internship · MD Consulting · 2022–2024", "Jeux vidéo Flash": "Flash video games", "Pendant mes stages, j'ai développé des jeux vidéo en Flash, utilisés en interne par l'entreprise. J'y ai appris à concevoir un jeu de A à Z : gameplay, graphismes, tests et corrections.": "During my internships, I built Flash video games used in-house by the company. I learned to make a game from start to finish: gameplay, graphics, testing and fixes.", "Tests": "Testing", "NIVEAU 1": "LEVEL 1", "Ce portfolio": "This portfolio", "Site responsive, sans framework, en français et en anglais, avec un thème clair et sombre. Il présente mon parcours et mes projets, et il évoluera avec eux.": "A responsive site built without a framework, in French and English, with light and dark themes. It shows my background and projects, and it will grow with them.", "Été 2026": "Summer 2026", "BTS SIO, option SLAM": "BTS SIO, SLAM track", "Développement d'applications, bases de données, programmation.": "Application development, databases, programming.", "Ouvrier conchylicole, job saisonnier": "Shellfish farm worker, seasonal job", "Travail en équipe, rigueur et respect des consignes.": "Teamwork, rigour and following instructions.", "Stages chez MD Consulting": "Internships at MD Consulting", "Développement de jeux vidéo Flash et découverte du développement web.": "Built Flash video games and discovered web development.", "Diplôme": "Diploma", "Bac professionnel": "Vocational baccalaureate", "Obtenu avec mention.": "Passed with honours.", "Vous cherchez un stagiaire motivé&nbsp;?": "Looking for a motivated intern?", "Je suis disponible pour un stage en développement web ou logiciel. Écrivez-moi, je réponds rapidement.": "I'm available for a web or software development internship. Write to me, I reply quickly.", "Copier": "Copy", "Télécharger mon CV (PDF)": "Download my CV (PDF, in French)", "Envoyer un message": "Send a message", "Nom": "Name", "Envoyer": "Send", "fait main en HTML, CSS et JS": "handmade with HTML, CSS and JS", "Melin'AI <span class=\"demo\">DÉMO</span>": "Melin'AI <span class=\"demo\">DEMO</span>", "L'assistante de Mattéo": "Mattéo's assistant", "Démo : réponses préécrites. La vraie Melin'AI tournera en local sur Windows avec Ollama.": "Demo: pre-written answers. The real Melin'AI will run locally on Windows with Ollama.", "Salut, je suis Melin'AI ! Une question sur Mattéo ?": "Hi, I'm Melin'AI! Any questions about Mattéo?", "Envie d'essayer ? Joue au mini-jeu, codé en JavaScript dans le même esprit que mes jeux de stage.": "Want to try? Play the mini-game, coded in JavaScript in the same spirit as my internship games."};
   const I18N_ATTR = {"Votre nom ou entreprise": "Your name or company", "vous@entreprise.fr": "you@company.com", "Bonjour Mattéo, nous proposons un stage…": "Hi Mattéo, we offer an internship…", "Pose une question…": "Ask a question…", "Votre question": "Your question", "Fermer": "Close", "Masquer": "Hide", "Ouvrir Melin'AI": "Open Melin'AI", "Discuter avec Melin'AI": "Chat with Melin'AI", "Photo de Mattéo Delacourt": "Photo of Mattéo Delacourt", "Navigation principale": "Main navigation", "Présentation sous forme de code": "Introduction written as code"};
   const normTxt = x => x.replace(/\s+/g, ' ').trim();
   const i18nNodes = [], i18nAttrs = [];
@@ -582,39 +600,152 @@
     try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
   });
 
-  // Mini-jeu décoratif dans la carte « Jeux Flash » : un vaisseau attrape des étoiles.
+  // ---------- Mini-jeu : attrape les étoiles, évite les bugs ----------
+  // Étoile = +10 points, bug = -1 vie, petit fantôme vert (rare) = +1 vie.
+  // Un niveau de plus tous les 100 points. Souris, doigt ou flèches ← →.
   (() => {
     const cv = document.getElementById('game'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
-    const scoreEl = document.getElementById('score');
+    const ctx = cv.getContext('2d'), W = 340, H = 255, SHIP_Y = H - 30;
+    const $ = id => document.getElementById(id);
+    const scoreEl = $('score'), livesEl = $('lives'), lvlEl = $('lvl'), ov = $('game-ov'), playBtn = $('game-play');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let ship = { x: W / 2 }, stars = [], score = 0, t = 0;
-    const spawn = () => stars.push({ x: 20 + Math.random() * (W - 40), y: -10, v: 0.8 + Math.random() * 0.9 });
-    for (let i = 0; i < 4; i++) { spawn(); stars[i].y = 30 + i * 45; }
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255,255,255,.08)';
-      for (let i = 0; i < 30; i++) ctx.fillRect((i * 97) % W, (i * 53 + t * 0.3) % H, 2, 2);
-      ctx.fillStyle = '#f3c98b';
-      stars.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, 5, 0, Math.PI * 2); ctx.fill(); });
-      ctx.fillStyle = '#8fd0d6';
-      ctx.beginPath(); ctx.moveTo(ship.x, H - 40); ctx.lineTo(ship.x - 14, H - 18); ctx.lineTo(ship.x + 14, H - 18); ctx.closePath(); ctx.fill();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr;
+    let best = 0; try { best = +localStorage.getItem('bestScore') || 0; } catch (e) {}
+    let state = 'demo', paused = false, visible = true;
+    let ship, items, pops, score, lives, level, spawnIn, shake, keys = { l: false, r: false }, target = null, t = 0;
+
+    function reset() {
+      ship = { x: W / 2 }; items = []; pops = []; score = 0; lives = 3; level = 1; spawnIn = 0; shake = 0; target = null;
+      for (let i = 0; i < 4; i++) items.push(make('star', 30 + i * 45));
+      hud();
     }
-    function step() {
-      t++;
-      const target = stars.reduce((a, s) => (!a || s.y > a.y) ? s : a, null);
-      if (target) ship.x += (target.x - ship.x) * 0.06;
-      stars.forEach(s => s.y += s.v);
-      stars = stars.filter(s => {
-        if (s.y > H - 44 && Math.abs(s.x - ship.x) < 18) { score += 10; scoreEl.textContent = score; return false; }
-        return s.y < H + 10;
+    function make(kind, y) {
+      if (!kind) { const r = Math.random(); kind = r < 0.04 ? 'ghost' : r < 0.04 + Math.min(0.42, 0.2 + level * 0.04) ? 'bug' : 'star'; }
+      return { kind, x: 18 + Math.random() * (W - 36), y: y ?? -12, v: (55 + Math.random() * 45) * (1 + 0.15 * (level - 1)), a: Math.random() * 6 };
+    }
+    function hud() {
+      scoreEl.textContent = score;
+      livesEl.textContent = state === 'demo' ? '' : '♥'.repeat(lives);
+      livesEl.setAttribute('aria-label', L('Vies : ', 'Lives: ') + lives);
+      lvlEl.textContent = L('NIVEAU ', 'LEVEL ') + level;
+    }
+    function showOverlay() {
+      ov.hidden = state === 'play' && !paused;
+      const over = state === 'over';
+      $('ov-title').textContent = paused ? L('Pause', 'Paused') : over ? L('Partie terminée !', 'Game over!') : L('Attrape les étoiles, évite les bugs !', 'Catch the stars, dodge the bugs!');
+      $('ov-sub').textContent = over ? L(`Score : ${score} · Record : ${best}`, `Score: ${score} · Best: ${best}`)
+        : paused ? '' : L('Étoile +10 · Bug −1 vie · Fantôme vert +1 vie', 'Star +10 · Bug −1 life · Green ghost +1 life');
+      playBtn.textContent = paused ? L('Reprendre', 'Resume') : over ? L('Rejouer', 'Play again') : L('Jouer', 'Play');
+      $('ov-hint').textContent = L('Souris, doigt ou flèches ← →', 'Mouse, finger or arrow keys ← →');
+      cv.setAttribute('aria-label', L('Mini-jeu : attrape les étoiles, évite les bugs', 'Mini-game: catch the stars, dodge the bugs'));
+    }
+    function start() {
+      if (paused) { paused = false; showOverlay(); cv.focus({ preventScroll: true }); return; }
+      state = 'play'; reset(); showOverlay(); cv.focus({ preventScroll: true });
+    }
+    playBtn.addEventListener('click', start);
+    document.addEventListener('langchange', () => { hud(); showOverlay(); });
+
+    // commandes
+    const toX = e => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; };
+    cv.addEventListener('pointermove', e => { if (state === 'play') target = toX(e); });
+    cv.addEventListener('pointerdown', e => { if (state === 'play') target = toX(e); });
+    cv.addEventListener('keydown', e => {
+      if (state !== 'play') return;
+      if (e.key === 'ArrowLeft') { keys.l = true; target = null; e.preventDefault(); }
+      if (e.key === 'ArrowRight') { keys.r = true; target = null; e.preventDefault(); }
+    });
+    cv.addEventListener('keyup', e => { if (e.key === 'ArrowLeft') keys.l = false; if (e.key === 'ArrowRight') keys.r = false; });
+    cv.addEventListener('blur', () => { keys.l = keys.r = false; });
+
+    function hit(it) {
+      if (it.kind === 'star') { score += 10; pops.push({ x: it.x, y: it.y, txt: '+10', c: '#f3c98b', life: 1 }); if (score >= level * 100) { level++; pops.push({ x: W / 2, y: H / 2, txt: L('NIVEAU ', 'LEVEL ') + level, c: '#8fd0d6', life: 1.4 }); } }
+      if (it.kind === 'bug' && state === 'play') { lives--; shake = 0.35; pops.push({ x: it.x, y: it.y, txt: '−1', c: '#ff6b6b', life: 1 }); window.melinaLive?.ghostMood('surpris', 1); }
+      if (it.kind === 'ghost') { lives = Math.min(5, lives + 1); pops.push({ x: it.x, y: it.y, txt: '+1 ♥', c: '#7cf2b0', life: 1 }); }
+      hud();
+      if (lives <= 0 && state === 'play') {
+        state = 'over';
+        if (score > best) { best = score; try { localStorage.setItem('bestScore', best); } catch (e) {} }
+        showOverlay();
+      }
+    }
+    function step(dt) {
+      t += dt;
+      if (state === 'demo') {
+        const near = items.filter(i => i.kind !== 'bug').reduce((a, s) => (!a || s.y > a.y) ? s : a, null);
+        if (near) ship.x += (near.x - ship.x) * Math.min(1, dt * 3.5);
+      } else if (state === 'play') {
+        if (keys.l) ship.x -= 260 * dt;
+        if (keys.r) ship.x += 260 * dt;
+        if (target !== null) ship.x += (target - ship.x) * Math.min(1, dt * 14);
+      }
+      ship.x = Math.max(16, Math.min(W - 16, ship.x));
+      if (state !== 'over') {
+        spawnIn -= dt;
+        if (spawnIn <= 0) { items.push(make()); spawnIn = Math.max(0.28, 0.85 - level * 0.07) * (0.7 + Math.random() * 0.6); }
+      }
+      items.forEach(i => { i.y += i.v * dt; i.a += dt * 3; });
+      items = items.filter(i => {
+        if (state !== 'over' && i.y > SHIP_Y - 14 && i.y < SHIP_Y + 10 && Math.abs(i.x - ship.x) < 20) { if (state === 'play' || i.kind !== 'bug') hit(i); return false; }
+        return i.y < H + 14;
       });
-      while (stars.length < 4) spawn();
-      draw();
-      requestAnimationFrame(step);
+      pops.forEach(p => { p.y -= 30 * dt; p.life -= dt; });
+      pops = pops.filter(p => p.life > 0);
+      shake = Math.max(0, shake - dt);
     }
-    draw();
-    if (!reduce) requestAnimationFrame(step);
+    function star(x, y, r, a) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.45 : r, an = a + i * Math.PI / 5; ctx.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); }
+      ctx.closePath(); ctx.fill();
+    }
+    function bug(x, y, a) {
+      ctx.strokeStyle = '#ff6b6b'; ctx.lineWidth = 1.5;
+      for (let i = -1; i <= 1; i++) { const w = Math.sin(a * 2 + i) * 1.5; ctx.beginPath(); ctx.moveTo(x - 6, y + i * 4); ctx.lineTo(x - 11, y + i * 5 + w); ctx.moveTo(x + 6, y + i * 4); ctx.lineTo(x + 11, y + i * 5 - w); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(x - 3, y - 7); ctx.lineTo(x - 6, y - 12); ctx.moveTo(x + 3, y - 7); ctx.lineTo(x + 6, y - 12); ctx.stroke();
+      ctx.fillStyle = '#ff6b6b'; ctx.beginPath(); ctx.ellipse(x, y, 6.5, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#7a1f25'; ctx.beginPath(); ctx.moveTo(x, y - 7); ctx.lineTo(x, y + 8); ctx.stroke();
+    }
+    function ghost(x, y, a) {
+      ctx.fillStyle = '#7cf2b0'; ctx.shadowColor = '#7cf2b0'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(x, y - 2, 8, Math.PI, 0); ctx.lineTo(x + 8, y + 7);
+      for (let i = 0; i < 4; i++) ctx.quadraticCurveTo(x + 6 - i * 4, y + 3 + Math.sin(a + i) * 2, x + 4 - i * 4, y + 7);
+      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#0a1220'; ctx.fillRect(x - 4, y - 3, 2, 3); ctx.fillRect(x + 2, y - 3, 2, 3);
+    }
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      if (shake > 0) ctx.translate((Math.random() - 0.5) * 8 * shake, (Math.random() - 0.5) * 8 * shake);
+      ctx.fillStyle = 'rgba(255,255,255,.08)';
+      for (let i = 0; i < 30; i++) ctx.fillRect((i * 97) % W, (i * 53 + t * 18) % H, 2, 2);
+      items.forEach(i => {
+        if (i.kind === 'star') { ctx.fillStyle = '#f3c98b'; star(i.x, i.y, 7, i.a); }
+        else if (i.kind === 'bug') bug(i.x, i.y, i.a);
+        else ghost(i.x, i.y, i.a);
+      });
+      ctx.fillStyle = '#8fd0d6';
+      ctx.beginPath(); ctx.moveTo(ship.x, SHIP_Y - 12); ctx.lineTo(ship.x - 15, SHIP_Y + 10); ctx.lineTo(ship.x, SHIP_Y + 5); ctx.lineTo(ship.x + 15, SHIP_Y + 10); ctx.closePath(); ctx.fill();
+      if (state === 'play') { ctx.fillStyle = 'rgba(243,201,139,' + (0.5 + Math.random() * 0.4) + ')'; ctx.fillRect(ship.x - 2, SHIP_Y + 6, 4, 4 + Math.random() * 4); }
+      ctx.font = '600 13px ' + getComputedStyle(document.body).fontFamily; ctx.textAlign = 'center';
+      pops.forEach(p => { ctx.globalAlpha = Math.min(1, p.life * 1.5); ctx.fillStyle = p.c; ctx.fillText(p.txt, p.x, p.y); });
+      ctx.globalAlpha = 1;
+    }
+
+    reset(); showOverlay(); draw();
+    // pause automatique quand le jeu sort de l'écran ou que l'onglet est caché
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (!visible && state === 'play' && !paused) { paused = true; showOverlay(); }
+    }).observe(cv);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !paused) { paused = true; showOverlay(); } });
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const run = visible && !document.hidden && !paused && !(reduce && state === 'demo');
+      if (run) { step(dt); draw(); }
+      requestAnimationFrame(loop);
+    })(last);
   })();
 
   // ---------- Melin'AI : démo bilingue avec réponses préécrites ----------
