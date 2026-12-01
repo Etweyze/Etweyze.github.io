@@ -86,14 +86,16 @@
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
   .brand { font-family: var(--mono); font-weight: 500; font-size: 15px; text-decoration: none; white-space: nowrap; }
   .brand span { color: var(--accent); }
-  .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+  .nav ul { list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
   .nav ul a {
     display: block; padding: 6px 12px; border-radius: 8px; text-decoration: none;
     font-size: 14.5px; font-weight: 500; color: var(--muted);
   }
   .nav ul a:hover { color: var(--ink); background: var(--accent-soft); }
   .nav ul a.cta { color: var(--accent-ink); background: var(--accent); }
-  @media (max-width: 680px) { .nav ul li:not(:last-child) { display: none; } }
+  @media (max-width: 680px) { .nav ul li:not(:last-child):not(.li-lang) { display: none; } }
+  .lang-toggle { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
   /* ---------- Héros ---------- */
   .hero { padding-block: 72px 64px; }
@@ -324,6 +326,7 @@
       <li><a href="#competences">Compétences</a></li>
       <li><a href="#projets">Projets</a></li>
       <li><a href="#parcours">Parcours</a></li>
+      <li class="li-lang"><button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch to English">EN</button></li>
       <li><a class="cta" href="#contact">Me contacter</a></li>
     </ul>
   </div>
@@ -444,7 +447,7 @@
           <div class="project-body">
             <div class="project-meta"><span class="pill done">Version 1</span><span class="soon">Projet personnel</span></div>
             <h3>Ce portfolio</h3>
-            <p>Site responsive, sans framework, avec un thème clair et sombre. Il présente mon parcours et mes projets, et il évoluera avec eux.</p>
+            <p>Site responsive, sans framework, en français et en anglais, avec un thème clair et sombre. Il présente mon parcours et mes projets, et il évoluera avec eux.</p>
             <div class="stack"><code>HTML</code><code>CSS</code><code>JavaScript</code></div>
           </div>
           <div class="visual" aria-hidden="true">
@@ -526,11 +529,43 @@
     </form>
     <p class="mai-note">Démo : réponses préécrites. La vraie Melin'AI tournera en local sur Windows avec Ollama.</p>
   </div>
-  <div class="mai-teaser" id="mai-teaser">Salut, je suis Melin'AI ! Une question sur Mattéo ?<button type="button" id="mai-teaser-x" aria-label="Masquer">×</button></div>
+  <div class="mai-teaser" id="mai-teaser"><span>Salut, je suis Melin'AI ! Une question sur Mattéo ?</span><button type="button" id="mai-teaser-x" aria-label="Masquer">×</button></div>
   <button class="mai-launch" id="mai-launch" type="button" aria-label="Ouvrir Melin'AI"><span class="face"></span></button>
 </div>
 
 <script>
+  // ---------- Langue : français / anglais ----------
+  const I18N = {"À propos": "About", "Compétences": "Skills", "Projets": "Projects", "Parcours": "Background", "Me contacter": "Contact me", "<i></i>Recherche un stage en développement": "<i></i>Looking for a developer internship", "Mattéo Delacourt,<br><em>développeur</em> en devenir.": "Mattéo Delacourt,<br>aspiring <em>developer</em>.", "Étudiant en BTS SIO option SLAM. J'ai développé des jeux vidéo en entreprise et je construis Melin'AI, une assistante IA de bureau avec un avatar 2D.": "Student in a BTS SIO, software development track (SLAM). I built video games during my internships and I'm creating Melin'AI, a desktop AI assistant with a 2D avatar.", "Voir mes projets": "See my projects", "<span class=\"k\">public class</span> Matteo : Developpeur { Formation = <span class=\"s\">\"BTS SIO · option SLAM\"</span>; Langages = [<span class=\"s\">\"HTML\"</span>, <span class=\"s\">\"CSS\"</span>, <span class=\"s\">\"Java\"</span>, <span class=\"s\">\"C#\"</span>]; Projet = <span class=\"s\">\"Melin'AI\"</span>; Recherche = <span class=\"s\">\"Stage dev web / logiciel\"</span>; <span class=\"c\">// En train d'apprendre : Git, IA locale</span> }": "<span class=\"k\">public class</span> Matteo : Developer\n{\n    Education = <span class=\"s\">\"BTS SIO · SLAM track\"</span>;\n    Languages = [<span class=\"s\">\"HTML\"</span>, <span class=\"s\">\"CSS\"</span>, <span class=\"s\">\"Java\"</span>, <span class=\"s\">\"C#\"</span>];\n    Project   = <span class=\"s\">\"Melin'AI\"</span>;\n    Seeking   = <span class=\"s\">\"Web / software internship\"</span>;\n\n    <span class=\"c\">// Currently learning: Git, local AI</span>\n}", "Je suis étudiant en <strong>BTS Services Informatiques aux Organisations</strong> et je me spécialise en développement avec l'option <strong>SLAM</strong> (solutions logicielles et applications métiers).": "I'm studying for a <strong>BTS SIO</strong>, a two-year French IT degree, and I specialise in software development through the <strong>SLAM</strong> track (software solutions and business applications).", "J'ai commencé par la pratique : pendant mes stages chez MD Consulting, j'ai développé des <strong>jeux vidéo Flash</strong> utilisés en interne et découvert le développement web. Aujourd'hui, je mène un projet personnel ambitieux, <strong>Melin'AI</strong>, une assistante IA pour Windows.": "I started by doing: during my internships at MD Consulting, I built <strong>Flash video games</strong> used in-house and discovered web development. Today I'm working on an ambitious personal project, <strong>Melin'AI</strong>, an AI assistant for Windows.", "J'aime apprendre en construisant, résoudre des problèmes techniques et aller au bout de mes projets.": "I like learning by building, solving technical problems and seeing my projects through.", "Formation": "Education", "Recherche": "Looking for", "Stage dev web ou logiciel": "Web or software dev internship", "Expérience": "Experience", "Stages 2022–2024": "Internships 2022–2024", "Langues": "Languages", "Français, anglais": "French, English", "Structure de pages web": "Web page structure", "Mise en page et design": "Layout and design", "Programmation orientée objet": "Object-oriented programming", "Unity et applications": "Unity and apps", "<b>Développement web</b>": "<b>Web development</b>", "<b>Jeux vidéo</b> · Flash, Unity": "<b>Video games</b> · Flash, Unity", "<b>Création 2D</b>": "<b>2D art</b>", "<b>Prototypage</b>": "<b>Prototyping</b>", "<b>Outils</b> · VS Code, Unity, Ollama": "<b>Tools</b> · VS Code, Unity, Ollama", "En cours": "In progress", "Projet personnel": "Personal project", "Une assistante IA de bureau pour Windows. Elle prend la forme d'un avatar 2D animé qui vit sur l'écran et avec lequel on peut discuter.": "A desktop AI assistant for Windows. It takes the form of an animated 2D avatar that lives on your screen and that you can chat with.", "Conception et création des modèles 2D de l'avatar": "Designed and drew the avatar's 2D models", "Interface interactive": "Interactive interface", "Intégration d'une IA locale avec Ollama": "Local AI integration with Ollama", "Création 2D": "2D art", "Essayer la démo": "Try the demo", "Salut ! Je peux t'aider ?": "Hi! Can I help you?", "Terminé": "Done", "Stage · MD Consulting · 2022–2024": "Internship · MD Consulting · 2022–2024", "Jeux vidéo Flash": "Flash video games", "Pendant mes stages, j'ai développé des jeux vidéo en Flash, utilisés en interne par l'entreprise. J'y ai appris à concevoir un jeu de A à Z : gameplay, graphismes, tests et corrections.": "During my internships, I built Flash video games used in-house by the company. I learned to make a game from start to finish: gameplay, graphics, testing and fixes.", "Tests": "Testing", "NIVEAU 1": "LEVEL 1", "Ce portfolio": "This portfolio", "Site responsive, sans framework, en français et en anglais, avec un thème clair et sombre. Il présente mon parcours et mes projets, et il évoluera avec eux.": "A responsive site built without a framework, in French and English, with light and dark themes. It shows my background and projects, and it will grow with them.", "Été 2026": "Summer 2026", "BTS SIO, option SLAM": "BTS SIO, SLAM track", "Développement d'applications, bases de données, programmation.": "Application development, databases, programming.", "Ouvrier conchylicole, job saisonnier": "Shellfish farm worker, seasonal job", "Travail en équipe, rigueur et respect des consignes.": "Teamwork, rigour and following instructions.", "Stages chez MD Consulting": "Internships at MD Consulting", "Développement de jeux vidéo Flash et découverte du développement web.": "Built Flash video games and discovered web development.", "Diplôme": "Diploma", "Bac professionnel": "Vocational baccalaureate", "Obtenu avec mention.": "Passed with honours.", "Vous cherchez un stagiaire motivé&nbsp;?": "Looking for a motivated intern?", "Je suis disponible pour un stage en développement web ou logiciel. Écrivez-moi, je réponds rapidement.": "I'm available for a web or software development internship. Write to me, I reply quickly.", "Copier": "Copy", "Télécharger mon CV (PDF)": "Download my CV (PDF, in French)", "Envoyer un message": "Send a message", "Nom": "Name", "Envoyer": "Send", "fait main en HTML, CSS et JS": "handmade with HTML, CSS and JS", "Melin'AI <span class=\"demo\">DÉMO</span>": "Melin'AI <span class=\"demo\">DEMO</span>", "L'assistante de Mattéo": "Mattéo's assistant", "Démo : réponses préécrites. La vraie Melin'AI tournera en local sur Windows avec Ollama.": "Demo: pre-written answers. The real Melin'AI will run locally on Windows with Ollama.", "Salut, je suis Melin'AI ! Une question sur Mattéo ?": "Hi, I'm Melin'AI! Any questions about Mattéo?"};
+  const I18N_ATTR = {"Votre nom ou entreprise": "Your name or company", "vous@entreprise.fr": "you@company.com", "Bonjour Mattéo, nous proposons un stage…": "Hi Mattéo, we offer an internship…", "Pose une question…": "Ask a question…", "Votre question": "Your question", "Fermer": "Close", "Masquer": "Hide", "Ouvrir Melin'AI": "Open Melin'AI", "Discuter avec Melin'AI": "Chat with Melin'AI", "Photo de Mattéo Delacourt": "Photo of Mattéo Delacourt", "Navigation principale": "Main navigation", "Présentation sous forme de code": "Introduction written as code"};
+  const normTxt = x => x.replace(/\s+/g, ' ').trim();
+  const i18nNodes = [], i18nAttrs = [];
+  document.querySelectorAll('body *').forEach(el => {
+    if (el.closest('script, style, template, .mai-log, .mai-chips')) return;
+    const k = normTxt(el.innerHTML);
+    if (k in I18N) i18nNodes.push([el, el.innerHTML, I18N[k]]);
+    ['placeholder', 'aria-label', 'alt'].forEach(a => {
+      const v = el.getAttribute(a); if (v && v in I18N_ATTR) i18nAttrs.push([el, a, v, I18N_ATTR[v]]);
+    });
+  });
+  let LANG = 'fr';
+  const L = (fr, en) => LANG === 'en' ? en : fr;
+  function setLang(l) {
+    LANG = l === 'en' ? 'en' : 'fr';
+    document.documentElement.lang = LANG;
+    i18nNodes.forEach(([el, fr, en]) => { el.innerHTML = LANG === 'en' ? en : fr; });
+    i18nAttrs.forEach(([el, a, fr, en]) => el.setAttribute(a, LANG === 'en' ? en : fr));
+    const b = document.getElementById('lang-btn');
+    b.textContent = L('EN', 'FR'); b.setAttribute('aria-label', L('Switch to English', 'Passer en français'));
+    try { localStorage.setItem('lang', LANG); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('langchange'));
+  }
+  document.getElementById('lang-btn').addEventListener('click', () => setLang(LANG === 'fr' ? 'en' : 'fr'));
+  (() => {
+    let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    const auto = /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+    const want = saved || auto; if (want === 'en') setLang('en');
+  })();
+
   // Année du pied de page
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -538,11 +573,11 @@
   const copyBtn = document.getElementById('copy');
   copyBtn.addEventListener('click', () => {
     const text = document.getElementById('email').textContent;
-    const done = () => { copyBtn.textContent = 'Copié'; setTimeout(() => copyBtn.textContent = 'Copier', 1800); };
+    const done = () => { copyBtn.textContent = L('Copié', 'Copied'); setTimeout(() => copyBtn.textContent = L('Copier', 'Copy'), 1800); };
     const fallback = () => {
       const r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      copyBtn.textContent = 'Sélectionné';
+      copyBtn.textContent = L('Sélectionné', 'Selected');
     };
     try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
   });
@@ -582,57 +617,128 @@
     if (!reduce) requestAnimationFrame(step);
   })();
 
-  // ---------- Melin'AI : démo avec réponses préécrites ----------
+  // ---------- Melin'AI : démo bilingue avec réponses préécrites ----------
+  // Chaque entrée : q = texte du bouton [fr, en] (absent = petite conversation sans bouton),
+  // k = mots-clés reconnus (sans accents), a = réponses [fr, en] (une est tirée au hasard),
+  // mood = réaction des fantômes, turn = les fantômes font un tour sur eux-mêmes.
   (() => {
     const $ = id => document.getElementById(id);
     const face = $('mai-face').innerHTML;
     document.querySelectorAll('.mai .face').forEach(el => el.outerHTML = face);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const panel = $('mai-panel'), log = $('mai-log'), chips = $('mai-chips'), teaser = $('mai-teaser');
+    const plain = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-    const answers = [
-      { q: 'Qui est Mattéo ?', k: ['qui', 'mattéo', 'matteo', 'présente', 'presente', 'toi'],
-        a: "Mattéo est étudiant en BTS SIO, option SLAM. Il a développé des jeux vidéo Flash pendant ses stages et il me construit, moi, Melin'AI !" },
-      { q: 'Quels langages ?', k: ['langage', 'code', 'java', 'html', 'css', 'c#', 'compétence', 'competence', 'sait'],
-        a: "Il code en HTML, CSS, Java et C#. Il utilise VS Code et Unity, et il expérimente l'IA locale avec Ollama." },
-      { q: 'Il cherche quoi ?', k: ['stage', 'cherche', 'recherche', 'dispo', 'alternance', 'emploi', 'job'],
-        a: "Un stage en développement web ou logiciel. Il est motivé et apprend vite en pratiquant." },
-      { q: "C'est quoi Melin'AI ?", k: ['melin', 'toi', 'ia', 'assistante', 'avatar', 'projet'],
-        a: "Je suis une assistante IA de bureau pour Windows, avec un avatar 2D animé. Mattéo a déjà créé mes modèles 2D. Bientôt, je tournerai avec une vraie IA locale grâce à Ollama." },
-      { q: 'Ses expériences ?', k: ['expérience', 'experience', 'stage chez', 'md consulting', 'jeu', 'flash', 'travail'],
-        a: "De 2022 à 2024, il a fait des stages chez MD Consulting. Il y a développé des jeux vidéo Flash utilisés en interne et découvert le développement web." },
-      { q: 'Le contacter', k: ['contact', 'mail', 'email', 'joindre', 'écrire', 'ecrire', 'github', 'git'],
-        a: "Le plus simple : par e-mail à delacourtmatteopro@gmail.com. Tu trouveras aussi un bouton pour copier l'adresse en bas de la page, et son GitHub : github.com/Etweyze." },
+    const QA = [
+      { q: ['Qui est Mattéo ?', 'Who is Mattéo?'], k: ['qui est', 'matteo', 'presente', 'who is', 'about him'], mood: 'content',
+        a: [["Mattéo est étudiant en BTS SIO, option SLAM. Il a développé des jeux vidéo Flash pendant ses stages et il me construit, moi, Melin'AI !",
+             "Mattéo is a student in a BTS SIO, software development track. He built Flash video games during his internships and he's building me, Melin'AI!"]] },
+      { q: ['Quels langages ?', 'Which languages?'], k: ['langage', 'code', 'java', 'html', 'css', 'c#', 'competence', 'sait faire', 'skill', 'language', 'programming'], mood: 'content',
+        a: [["Il code en HTML, CSS, Java et C#. Il utilise VS Code et Unity, et il expérimente l'IA locale avec Ollama.",
+             "He codes in HTML, CSS, Java and C#. He uses VS Code and Unity, and he's experimenting with local AI using Ollama."]] },
+      { q: ['Il cherche quoi ?', 'What is he looking for?'], k: ['stage', 'cherche', 'recherche', 'dispo', 'alternance', 'emploi', 'internship', 'looking', 'available', 'job'], mood: 'content',
+        a: [["Un stage en développement web ou logiciel. Il apprend vite en pratiquant et il a hâte de travailler sur de vrais projets.",
+             "A web or software development internship. He learns fast by doing and can't wait to work on real projects."]] },
+      { q: ['Pourquoi le prendre ?', 'Why hire him?'], k: ['pourquoi', 'embaucher', 'recruter', 'prendre', 'why', 'hire', 'recruit'], mood: 'timide',
+        a: [["Il a déjà livré des jeux utilisés en entreprise, il apprend vite, et il mène un projet perso ambitieux : moi ! Et entre nous, il ne lâche jamais un bug.",
+             "He has already shipped games used by a company, he learns fast, and he's running an ambitious personal project: me! And between us, he never gives up on a bug."]] },
+      { q: ["C'est quoi Melin'AI ?", "What is Melin'AI?"], k: ['melin', 'assistante', 'assistant', 'avatar', 'tu es qui', 'who are you', 'qui es-tu', 'qui es tu'], mood: 'content',
+        a: [["Je suis une assistante IA de bureau pour Windows, avec un avatar 2D animé. Mattéo a déjà créé mes modèles 2D. Bientôt, je tournerai avec une vraie IA locale grâce à Ollama.",
+             "I'm a desktop AI assistant for Windows, with an animated 2D avatar. Mattéo has already drawn my 2D models. Soon I'll run on a real local AI thanks to Ollama."]] },
+      { q: ['Le contacter', 'Contact him'], k: ['contact', 'mail', 'joindre', 'ecrire', 'github', 'reach', 'write'], mood: 'content',
+        a: [["Le plus simple : le formulaire en bas de la page, ou un e-mail à delacourtmatteopro@gmail.com. Son GitHub : github.com/Etweyze.",
+             "The easiest way: the form at the bottom of the page, or an email to delacourtmatteopro@gmail.com. His GitHub: github.com/Etweyze."]] },
+      { q: ['Ses expériences ?', 'His experience?'], k: ['experience', 'md consulting', 'flash', 'travail', 'worked', 'work'], mood: 'content',
+        a: [["De 2022 à 2024, il a fait des stages chez MD Consulting. Il y a développé des jeux vidéo Flash utilisés en interne et découvert le développement web.",
+             "From 2022 to 2024 he did internships at MD Consulting. He built Flash video games used in-house and discovered web development."]] },
+      { q: ['Ses qualités ?', 'His strengths?'], k: ['qualite', 'atout', 'force', 'caractere', 'strength', 'quality', 'qualities', 'personality'], mood: 'timide',
+        a: [["Esprit d'équipe, motivation, autonomie, curiosité et capacité d'adaptation. Son job d'été en conchyliculture l'a aussi rendu très rigoureux.",
+             "Team spirit, motivation, autonomy, curiosity and adaptability. His summer job on a shellfish farm also made him very rigorous."]] },
+      { q: ['Ses projets ?', 'His projects?'], k: ['projet', 'realisation', 'portfolio', 'project'], mood: 'content',
+        a: [["Moi, Melin'AI, son projet principal ; les jeux vidéo Flash faits en stage ; et ce portfolio, codé à la main en français et en anglais. D'autres arrivent sur son GitHub !",
+             "Me, Melin'AI, his main project; the Flash video games from his internships; and this portfolio, handmade in French and English. More are coming to his GitHub!"]] },
+      { q: ['Il parle anglais ?', 'Does he speak English?'], k: ['anglais', 'english', 'speak'], mood: 'content',
+        a: [["Oui ! D'ailleurs, ce site existe aussi en anglais : essaie le bouton EN en haut de la page.",
+             "Yes! This site is also available in French: try the FR button at the top of the page."]] },
+      { q: ['Comment tu as été créée ?', 'How were you made?'], k: ['cree', 'creation', 'dessine', 'comment tu', 'made', 'built', 'how were you', 'draw'], mood: 'content',
+        a: [["Mattéo m'a dessinée pièce par pièce : corps, queue, lanterne, halo et petits fantômes. Puis il m'anime avec du code. Bientôt, une IA locale me donnera vraiment la parole.",
+             "Mattéo drew me piece by piece: body, tail, lantern, halo and little ghosts. Then he animates me with code. Soon a local AI will truly let me talk."]] },
+      { q: ['Une blague ?', 'Tell me a joke'], k: ['blague', 'drole', 'rigol', 'joke', 'funny', 'laugh'], mood: 'rire',
+        a: [["Pourquoi les fantômes sont de mauvais menteurs ? Parce qu'on voit à travers !", "Why are ghosts bad liars? Because you can see right through them!"],
+            ["Il y a 10 sortes de personnes : celles qui comprennent le binaire et les autres.", "There are 10 kinds of people: those who understand binary and those who don't."],
+            ["Mattéo m'a demandé de corriger un bug. Je lui ai répondu : ce n'est pas un bug, c'est une fonctionnalité fantôme.", "Mattéo asked me to fix a bug. I told him: it's not a bug, it's a ghost feature."]] },
+      // petite conversation, sans bouton
+      { k: ['bonjour', 'salut', 'coucou', 'hello', 'hey', 'bonsoir', 'yo'], mood: 'content', exact: true,
+        a: [["Salut ! Ravie de te voir ici. Qu'est-ce que tu veux savoir sur Mattéo ?", "Hi! Nice to see you here. What would you like to know about Mattéo?"]] },
+      { k: ['merci', 'thanks', 'thank you', 'thx'], mood: 'timide',
+        a: [["Avec plaisir ! Et si tu as un stage à proposer, Mattéo sera ravi d'en parler.", "You're welcome! And if you have an internship to offer, Mattéo would love to talk."]] },
+      { k: ['ca va', 'comment vas', 'how are you', "how's it going"], mood: 'content',
+        a: [["Super, merci ! Je flotte tranquillement sur le site de Mattéo. Et toi ?", "Great, thanks! I'm calmly floating around Mattéo's site. And you?"]] },
+      { k: ['fantome', 'ghost', 'petits', 'boo'], mood: 'surpris', turn: true,
+        a: [["Ce sont mes amis fantômes ! Ils clignent des yeux, changent d'humeur et font parfois un tour sur eux-mêmes. Regarde !", "Those are my ghost friends! They blink, change moods and sometimes spin around. Look!"]] },
+      { k: ['danse', 'tourne', 'dance', 'spin'], mood: 'rire', turn: true,
+        a: [["C'est parti, on tourne !", "Here we go, spinning!"]] },
+      { k: ['jolie', 'belle', 'mignonne', 'cute', 'pretty', 'beautiful', 'love you', 'je t\'aime', 'bravo', 'genial', 'cool'], mood: 'timide',
+        a: [["Oh, merci… Je le dirai à Mattéo, c'est lui qui m'a dessinée !", "Oh, thank you… I'll tell Mattéo, he's the one who drew me!"]] },
     ];
+    const SURPRISE = ['Ses qualités ?', 'Comment tu as été créée ?', 'Une blague ?', 'Il parle anglais ?', 'Ses projets ?', 'Ses expériences ?'];
+    const FALLBACK = [
+      ["Je suis encore une démo, je ne connais que quelques réponses. Essaie une des questions proposées !", "I'm still a demo and only know a few answers. Try one of the suggested questions!"],
+      ["Hmm, ça, je ne sais pas encore. Demande-moi plutôt ses compétences ou ses projets !", "Hmm, I don't know that one yet. Ask me about his skills or projects instead!"],
+      ["Bonne question ! Mattéo y répondra mieux que moi : écris-lui avec le formulaire de contact.", "Good question! Mattéo will answer better than me: write to him using the contact form."],
+    ];
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    let fallbackIdx = 0, greeted = false;
 
-    let greeted = false;
     function add(text, who) {
       const m = document.createElement('div');
       m.className = 'msg ' + who; m.textContent = text;
       log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
     }
-    function reply(text) {
+    function reply(text, mood, turn) {
       const t = add('', 'bot');
       t.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
       log.scrollTop = log.scrollHeight;
-      setTimeout(() => { t.textContent = text; log.scrollTop = log.scrollHeight; window.melinaLive?.ghostMood('content', 2); }, reduce ? 0 : 600 + Math.min(text.length * 6, 900));
+      setTimeout(() => {
+        t.textContent = text; log.scrollTop = log.scrollHeight;
+        window.melinaLive?.ghostMood(mood || 'content', 2.2);
+        if (turn) window.melinaLive?.ghostTurn();
+      }, reduce ? 0 : 600 + Math.min(text.length * 6, 900));
+    }
+    function find(text) {
+      const byChip = QA.find(x => x.q && (x.q[0] === text || x.q[1] === text));
+      if (byChip) return byChip;
+      const low = ' ' + plain(text).replace(/[?!.,;:]/g, ' ') + ' ';
+      let best = null, bestScore = 0;
+      QA.forEach(x => {
+        const n = x.k.filter(w => x.exact ? low.includes(' ' + plain(w) + ' ') : low.includes(plain(w))).length;
+        if (n > bestScore) { best = x; bestScore = n; }
+      });
+      return best;
     }
     function ask(text) {
       text = text.trim(); if (!text) return;
       add(text, 'me');
-      const low = text.toLowerCase();
-      const exact = answers.find(x => x.q === text);
-      const hit = exact || answers.map(x => ({ x, n: x.k.filter(w => low.includes(w)).length })).sort((a, b) => b.n - a.n)[0];
-      const found = exact || (hit.n > 0 ? hit.x : null);
-      reply(found ? found.a : "Je suis encore une démo, je ne connais que quelques réponses. Essaie une des questions proposées !");
+      const found = find(text);
+      if (found) { const a = pick(found.a); reply(L(a[0], a[1]), found.mood, found.turn); }
+      else { const f = FALLBACK[fallbackIdx++ % FALLBACK.length]; reply(L(f[0], f[1]), 'surpris'); }
     }
-    answers.forEach(x => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = x.q;
-      b.addEventListener('click', () => ask(x.q)); chips.appendChild(b);
-    });
+    function buildChips() {
+      chips.innerHTML = '';
+      QA.slice(0, 6).forEach(x => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = L(x.q[0], x.q[1]);
+        b.addEventListener('click', () => ask(b.textContent)); chips.appendChild(b);
+      });
+      const s = document.createElement('button'); s.type = 'button'; s.textContent = L('Surprends-moi', 'Surprise me');
+      s.addEventListener('click', () => { const x = QA.find(q => q.q && q.q[0] === pick(SURPRISE)); ask(L(x.q[0], x.q[1])); });
+      chips.appendChild(s);
+    }
+    buildChips();
+    document.addEventListener('langchange', buildChips);
+
     function open() {
       panel.hidden = false; teaser.hidden = true; $('mai-launch').hidden = true;
-      if (!greeted) { greeted = true; reply("Salut ! Je suis Melin'AI, l'assistante que Mattéo est en train de créer. Pose-moi une question sur lui !"); }
+      if (!greeted) { greeted = true; reply(L("Salut ! Je suis Melin'AI, l'assistante que Mattéo est en train de créer. Pose-moi une question sur lui !", "Hi! I'm Melin'AI, the assistant Mattéo is building. Ask me anything about him!"), 'content'); }
       $('mai-input').focus({ preventScroll: true });
     }
     function close() { panel.hidden = true; $('mai-launch').hidden = false; $('mai-launch').focus(); }
@@ -801,16 +907,16 @@
         const el = d.querySelector('input, textarea'); const good = el.value.trim() && el.checkValidity();
         d.classList.toggle('bad', !good); if (!good) ok = false;
       });
-      if (!ok) { say('Remplissez les trois champs, avec une adresse e-mail valide.', 'err'); return; }
-      btn.disabled = true; btn.textContent = 'Envoi…'; say('');
+      if (!ok) { say(L('Remplissez les trois champs, avec une adresse e-mail valide.', 'Please fill in all three fields with a valid email address.'), 'err'); return; }
+      btn.disabled = true; btn.textContent = L('Envoi…', 'Sending…'); say('');
       try {
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.success) throw new Error(j.message || r.status);
-        f.reset(); say('Message envoyé ! Je vous réponds rapidement.', 'ok');
+        f.reset(); say(L('Message envoyé ! Je vous réponds rapidement.', 'Message sent! I will get back to you soon.'), 'ok');
       } catch (err) {
-        say("L'envoi n'a pas marché. Écrivez-moi directement à delacourtmatteopro@gmail.com.", 'err');
-      } finally { btn.disabled = false; btn.textContent = 'Envoyer'; }
+        say(L("L'envoi n'a pas marché. Écrivez-moi directement à delacourtmatteopro@gmail.com.", "Sending failed. Please email me directly at delacourtmatteopro@gmail.com."), 'err');
+      } finally { btn.disabled = false; btn.textContent = L('Envoyer', 'Send'); }
     });
   })();
 </script>
