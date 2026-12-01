@@ -216,6 +216,20 @@
   .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
   .contact h2 { font-size: clamp(30px, 4.2vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
   .contact p { color: var(--muted); font-size: 17px; margin: 14px 0 0; max-width: 40ch; }
+  .contact { align-items: start; }
+  .contact .info { margin-top: 24px; }
+  .form h3 { font-size: 20px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .field input, .field textarea { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; resize: vertical; }
+  .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .field.bad input, .field.bad textarea { border-color: #e5484d; }
+  .form .btn { justify-self: start; }
+  .form .btn[disabled] { opacity: .6; cursor: wait; }
+  .hp { position: absolute; left: -9999px; }
+  .cf-status { margin: 0; font-size: 14.5px; min-height: 1.4em; }
+  .cf-status.ok { color: var(--accent); font-weight: 600; }
+  .cf-status.err { color: #e5484d; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 16px; }
   .row { display: flex; flex-direction: column; gap: 4px; }
   .row small { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
@@ -466,8 +480,7 @@
       <div>
         <h2>Vous cherchez un stagiaire motivé&nbsp;?</h2>
         <p>Je suis disponible pour un stage en développement web ou logiciel. Écrivez-moi, je réponds rapidement.</p>
-      </div>
-      <div class="card">
+        <div class="card info">
         <div class="row">
           <small>E-mail</small>
           <div class="mail"><strong id="email">delacourtmatteopro@gmail.com</strong><button class="btn ghost copy" id="copy" type="button">Copier</button></div>
@@ -475,6 +488,19 @@
         <div class="row"><small>GitHub</small><a class="gh" href="https://github.com/Etweyze" target="_blank" rel="noopener">github.com/Etweyze</a></div>
         <div class="row"><small>CV</small><a class="btn ghost copy" href="CV_Matteo_Delacourt_BTS_SIO_SLAM.pdf" download style="justify-self:start;width:max-content">Télécharger mon CV (PDF)</a></div>
       </div>
+      </div>
+      <form class="card form" id="contact-form" novalidate>
+        <h3>Envoyer un message</h3>
+        <input type="hidden" name="access_key" value="f3b9471d-d47c-4984-aad9-6bda1dc2474e">
+        <input type="hidden" name="subject" value="Nouveau message depuis ton portfolio">
+        <input type="hidden" name="from_name" value="Portfolio etweyze.github.io">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field"><label for="cf-name">Nom</label><input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Votre nom ou entreprise"></div>
+        <div class="field"><label for="cf-email">E-mail</label><input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="vous@entreprise.fr"></div>
+        <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" required placeholder="Bonjour Mattéo, nous proposons un stage…"></textarea></div>
+        <button class="btn primary" id="cf-send" type="submit">Envoyer</button>
+        <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -761,6 +787,31 @@
       if (visible && !document.hidden) { tp += Math.min(0.1, (now - last) / 1000); render(tp); }
       last = now; requestAnimationFrame(loop);
     })(performance.now());
+  })();
+
+  // ---------- Formulaire de contact (Web3Forms) ----------
+  (() => {
+    const f = document.getElementById('contact-form'); if (!f) return;
+    const status = document.getElementById('cf-status'), btn = document.getElementById('cf-send');
+    const say = (t, cls) => { status.textContent = t; status.className = 'cf-status ' + (cls || ''); };
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      let ok = true;
+      f.querySelectorAll('.field').forEach(d => {
+        const el = d.querySelector('input, textarea'); const good = el.value.trim() && el.checkValidity();
+        d.classList.toggle('bad', !good); if (!good) ok = false;
+      });
+      if (!ok) { say('Remplissez les trois champs, avec une adresse e-mail valide.', 'err'); return; }
+      btn.disabled = true; btn.textContent = 'Envoi…'; say('');
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.success) throw new Error(j.message || r.status);
+        f.reset(); say('Message envoyé ! Je vous réponds rapidement.', 'ok');
+      } catch (err) {
+        say("L'envoi n'a pas marché. Écrivez-moi directement à delacourtmatteopro@gmail.com.", 'err');
+      } finally { btn.disabled = false; btn.textContent = 'Envoyer'; }
+    });
   })();
 </script>
 
