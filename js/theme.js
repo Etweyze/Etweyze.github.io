@@ -8,10 +8,8 @@
  */
 import { writeStorage } from './utils.js';
 
-// la balise <html>
-const root = document.documentElement;
-// l'ordinateur est-il en mode sombre ?
-const systemDarkQuery = matchMedia('(prefers-color-scheme: dark)');
+const root = document.documentElement; // la balise <html>
+const systemDarkQuery = matchMedia('(prefers-color-scheme: dark)'); // l'ordinateur est-il en mode sombre ?
 
 /** Thème réellement affiché : le choix du visiteur, sinon celui de son ordinateur. */
 function getEffectiveTheme() {
@@ -21,8 +19,7 @@ function getEffectiveTheme() {
 /** Met à jour l'icône du bouton et son état pour les lecteurs d'écran. */
 function syncButton(button) {
   root.dataset.eff = getEffectiveTheme();
-  // « appuyé » = thème sombre actif
-  button.setAttribute('aria-pressed', getEffectiveTheme() === 'dark');
+  button.setAttribute('aria-pressed', getEffectiveTheme() === 'dark'); // « appuyé » = thème sombre actif
 }
 
 /**
@@ -44,6 +41,5 @@ export function initTheme() {
   // Si le visiteur change le réglage de son ordinateur pendant qu'il est sur la page, on suit.
   systemDarkQuery.addEventListener?.('change', () => syncButton(button));
 
-  // état de départ
-  syncButton(button);
+  syncButton(button); // état de départ
 }

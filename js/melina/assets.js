@@ -29,8 +29,7 @@ function loadImage(src) {
   return new Promise((resolve) => {
     const image = new Image();
     image.onload = () => resolve(image);
-    // en cas d'erreur on continue quand même (l'image sera simplement absente)
-    image.onerror = () => resolve(image);
+    image.onerror = () => resolve(image); // en cas d'erreur on continue quand même (l'image sera simplement absente)
     image.src = src;
   });
 }
@@ -47,8 +46,7 @@ export function isLoaded(name) {
  */
 async function loadPieces(url) {
   const data = await fetchJSON(url);
-  // on ajoute les positions à l'inventaire
-  Object.assign(pieces, data.pieces);
+  Object.assign(pieces, data.pieces); // on ajoute les positions à l'inventaire
   // On charge toutes les images du paquet en parallèle, et on attend qu'elles soient toutes prêtes.
   await Promise.all(
     Object.entries(data.pieces).map(async ([name, piece]) => {

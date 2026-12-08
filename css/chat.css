@@ -3,562 +3,376 @@
    ============================================================================ */
 /* Conteneur du chat Melin’AI : collé en bas à droite de l’écran */
 .mai {
-  /* fixé à l'écran, ne bouge pas au défilement */
-  position: fixed;
-  /* ordre d'empilement (plus grand = devant) */
-  z-index: 40;
-  /* distance par rapport à la droite */
-  right: calc(20px + env(safe-area-inset-right, 0px));
-  /* distance par rapport au bas */
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* sens du rangement des enfants */
-  flex-direction: column;
-  /* alignement vertical des enfants */
-  align-items: flex-end;
-  /* espace entre les enfants */
-  gap: 12px;
-  /* police utilisée */
-  font-family: var(--body);
+  position: fixed; /* fixé à l'écran, ne bouge pas au défilement */
+  z-index: 40; /* ordre d'empilement (plus grand = devant) */
+  right: calc(
+    20px + env(safe-area-inset-right, 0px)
+  ); /* distance par rapport à la droite */
+  bottom: calc(
+    20px + env(safe-area-inset-bottom, 0px)
+  ); /* distance par rapport au bas */
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  flex-direction: column; /* sens du rangement des enfants */
+  align-items: flex-end; /* alignement vertical des enfants */
+  gap: 12px; /* espace entre les enfants */
+  font-family: var(--body); /* police utilisée */
 }
 
 /* Bouton rond avec le visage de Melina qui ouvre le chat */
 .mai-launch {
-  /* reste à sa place, sert de repère aux enfants */
-  position: relative;
-  /* largeur */
-  width: 66px;
-  /* hauteur */
-  height: 66px;
-  /* coins arrondis */
-  border-radius: 50%;
-  /* bordure (épaisseur, style, couleur) */
-  border: 0;
-  /* espace à l'intérieur du bloc */
-  padding: 0;
-  /* curseur en forme de main (élément cliquable) */
-  cursor: pointer;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--code-bg);
-  /* les enfants se rangent dans une grille */
-  display: grid;
-  /* centre le contenu dans les cellules */
-  place-items: center;
-  /* animation douce lors des changements */
-  transition: transform 0.2s ease;
-  /* ombre autour du bloc */
+  position: relative; /* reste à sa place, sert de repère aux enfants */
+  width: 66px; /* largeur */
+  height: 66px; /* hauteur */
+  border-radius: 50%; /* coins arrondis */
+  border: 0; /* bordure (épaisseur, style, couleur) */
+  padding: 0; /* espace à l'intérieur du bloc */
+  cursor: pointer; /* curseur en forme de main (élément cliquable) */
+  background: var(--code-bg); /* fond (couleur, dégradé ou image) */
+  display: grid; /* les enfants se rangent dans une grille */
+  place-items: center; /* centre le contenu dans les cellules */
+  transition: transform 0.2s ease; /* animation douce lors des changements */
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent),
-    0 14px 34px -10px rgba(0, 0, 0, 0.6);
+    0 14px 34px -10px rgba(0, 0, 0, 0.6); /* ombre autour du bloc */
 }
 
 /* Anneau violet qui pulse autour du bouton */
 .mai-launch::before {
-  /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  content: '';
-  /* placé librement dans le bloc parent */
-  position: absolute;
-  /* distance aux 4 bords (haut, droite, bas, gauche) */
-  inset: -6px;
-  /* coins arrondis */
-  border-radius: 50%;
-  /* bordure (épaisseur, style, couleur) */
-  border: 2px solid var(--violet);
-  /* invisible */
-  opacity: 0;
-  /* lance une animation (nom, durée, répétition) */
-  animation: ring 3.2s ease-out infinite;
+  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+  position: absolute; /* placé librement dans le bloc parent */
+  inset: -6px; /* distance aux 4 bords (haut, droite, bas, gauche) */
+  border-radius: 50%; /* coins arrondis */
+  border: 2px solid var(--violet); /* bordure (épaisseur, style, couleur) */
+  opacity: 0; /* invisible */
+  animation: ring 3.2s ease-out infinite; /* lance une animation (nom, durée, répétition) */
 }
 
 /* Animation « anneau » : il grandit en s’effaçant */
 @keyframes ring {
   /* départ : pas d'onde */
   0% {
-    /* déplace, tourne ou agrandit l'élément */
-    transform: scale(0.85);
-    /* transparence (0 = invisible, 1 = opaque) */
-    opacity: 0.7;
+    transform: scale(0.85); /* déplace, tourne ou agrandit l'élément */
+    opacity: 0.7; /* transparence (0 = invisible, 1 = opaque) */
   }
 
   /* fin : anneau grand et invisible */
   70%,
   100% {
-    /* déplace, tourne ou agrandit l'élément */
-    transform: scale(1.25);
-    /* invisible */
-    opacity: 0;
+    transform: scale(1.25); /* déplace, tourne ou agrandit l'élément */
+    opacity: 0; /* invisible */
   }
 }
 
 /* Au survol : le bouton grossit un peu */
 .mai-launch:hover {
-  /* déplace, tourne ou agrandit l'élément */
-  transform: scale(1.07);
+  transform: scale(1.07); /* déplace, tourne ou agrandit l'élément */
 }
 
 /* Petite bulle « Salut, je suis Melin’AI ! » à côté du bouton */
 .mai-teaser {
-  /* reste à sa place, sert de repère aux enfants */
-  position: relative;
-  /* largeur maximale */
-  max-width: 250px;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--surface);
-  /* couleur du texte */
-  color: var(--ink);
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid var(--line);
-  /* coins arrondis */
-  border-radius: 16px 16px 4px 16px;
-  /* espace à l'intérieur du bloc */
-  padding: 11px 36px 11px 15px;
-  /* taille du texte */
-  font-size: 14px;
-  /* ombre autour du bloc */
-  box-shadow: var(--shadow);
-  /* curseur en forme de main (élément cliquable) */
-  cursor: pointer;
-  /* lance une animation (nom, durée, répétition) */
-  animation: pop 0.3s ease-out;
+  position: relative; /* reste à sa place, sert de repère aux enfants */
+  max-width: 250px; /* largeur maximale */
+  background: var(--surface); /* fond (couleur, dégradé ou image) */
+  color: var(--ink); /* couleur du texte */
+  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+  border-radius: 16px 16px 4px 16px; /* coins arrondis */
+  padding: 11px 36px 11px 15px; /* espace à l'intérieur du bloc */
+  font-size: 14px; /* taille du texte */
+  box-shadow: var(--shadow); /* ombre autour du bloc */
+  cursor: pointer; /* curseur en forme de main (élément cliquable) */
+  animation: pop 0.3s ease-out; /* lance une animation (nom, durée, répétition) */
 }
 
 /* Croix pour fermer la bulle */
 .mai-teaser button {
-  /* placé librement dans le bloc parent */
-  position: absolute;
-  /* distance par rapport au haut */
-  top: 4px;
-  /* distance par rapport à la droite */
-  right: 4px;
-  /* largeur */
-  width: 28px;
-  /* hauteur */
-  height: 28px;
-  /* bordure (épaisseur, style, couleur) */
-  border: 0;
-  /* fond (couleur, dégradé ou image) */
-  background: none;
-  /* couleur du texte */
-  color: var(--muted);
-  /* curseur en forme de main (élément cliquable) */
-  cursor: pointer;
-  /* taille du texte */
-  font-size: 16px;
-  /* coins arrondis */
-  border-radius: 8px;
+  position: absolute; /* placé librement dans le bloc parent */
+  top: 4px; /* distance par rapport au haut */
+  right: 4px; /* distance par rapport à la droite */
+  width: 28px; /* largeur */
+  height: 28px; /* hauteur */
+  border: 0; /* bordure (épaisseur, style, couleur) */
+  background: none; /* fond (couleur, dégradé ou image) */
+  color: var(--muted); /* couleur du texte */
+  cursor: pointer; /* curseur en forme de main (élément cliquable) */
+  font-size: 16px; /* taille du texte */
+  border-radius: 8px; /* coins arrondis */
 }
 
 /* Fenêtre du chat */
 .mai-panel {
-  /* largeur */
-  width: min(380px, calc(100vw - 40px));
-  /* hauteur */
-  height: min(560px, calc(100vh - 130px));
-  /* fond (couleur, dégradé ou image) */
-  background: var(--surface);
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid var(--line);
-  /* coins arrondis */
-  border-radius: 20px;
-  /* ce qui dépasse du bloc (caché ou défilant) */
-  overflow: hidden;
-  /* ombre autour du bloc */
-  box-shadow: 0 30px 70px -22px rgba(0, 0, 0, 0.6);
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* sens du rangement des enfants */
-  flex-direction: column;
-  /* lance une animation (nom, durée, répétition) */
-  animation: pop 0.22s ease-out;
-  /* point autour duquel se fait la transformation */
-  transform-origin: 100% 100%;
+  width: min(380px, calc(100vw - 40px)); /* largeur */
+  height: min(560px, calc(100vh - 130px)); /* hauteur */
+  background: var(--surface); /* fond (couleur, dégradé ou image) */
+  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+  border-radius: 20px; /* coins arrondis */
+  overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
+  box-shadow: 0 30px 70px -22px rgba(0, 0, 0, 0.6); /* ombre autour du bloc */
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  flex-direction: column; /* sens du rangement des enfants */
+  animation: pop 0.22s ease-out; /* lance une animation (nom, durée, répétition) */
+  transform-origin: 100% 100%; /* point autour duquel se fait la transformation */
 }
 
 /* Cadre rond qui découpe le visage de Melina */
 .crop {
-  /* l'élément prend toute la largeur */
-  display: block;
-  /* reste à sa place, sert de repère aux enfants */
-  position: relative;
-  /* ce qui dépasse du bloc (caché ou défilant) */
-  overflow: hidden;
-  /* coins arrondis */
-  border-radius: 50%;
-  /* taille de l'élément dans une rangée flex */
-  flex: none;
+  display: block; /* l'élément prend toute la largeur */
+  position: relative; /* reste à sa place, sert de repère aux enfants */
+  overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
+  border-radius: 50%; /* coins arrondis */
+  flex: none; /* taille de l'élément dans une rangée flex */
 }
 
 /* Image du visage qui remplit le cadre rond */
 .crop img {
-  /* l'élément prend toute la largeur */
-  display: block;
-  /* largeur */
-  width: 100%;
-  /* hauteur */
-  height: 100%;
-  /* comment l'image remplit son cadre */
-  object-fit: cover;
+  display: block; /* l'élément prend toute la largeur */
+  width: 100%; /* largeur */
+  height: 100%; /* hauteur */
+  object-fit: cover; /* comment l'image remplit son cadre */
 }
 
 /* Taille du visage dans le bouton */
 .mai-launch .crop {
-  /* largeur */
-  width: 58px;
-  /* hauteur */
-  height: 58px;
+  width: 58px; /* largeur */
+  height: 58px; /* hauteur */
 }
 
 /* En-tête du chat : visage, nom et bouton fermer */
 .mai-head {
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* alignement vertical des enfants */
-  align-items: center;
-  /* espace entre les enfants */
-  gap: 12px;
-  /* espace à l'intérieur du bloc */
-  padding: 13px 15px;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--code-bg);
-  /* couleur du texte */
-  color: var(--code-ink);
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  align-items: center; /* alignement vertical des enfants */
+  gap: 12px; /* espace entre les enfants */
+  padding: 13px 15px; /* espace à l'intérieur du bloc */
+  background: var(--code-bg); /* fond (couleur, dégradé ou image) */
+  color: var(--code-ink); /* couleur du texte */
 }
 
 /* Taille du visage dans l’en-tête */
 .mai-head .crop {
-  /* largeur */
-  width: 44px;
-  /* hauteur */
-  height: 44px;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--code-bg);
-  /* ombre autour du bloc */
-  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
+  width: 44px; /* largeur */
+  height: 44px; /* hauteur */
+  background: var(--code-bg); /* fond (couleur, dégradé ou image) */
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); /* ombre autour du bloc */
 }
 
 /* Bloc du nom et du sous-titre */
 .mai-head div {
-  /* taille de l'élément dans une rangée flex */
-  flex: 1;
-  /* largeur minimale */
-  min-width: 0;
-  /* hauteur de ligne */
-  line-height: 1.3;
+  flex: 1; /* taille de l'élément dans une rangée flex */
+  min-width: 0; /* largeur minimale */
+  line-height: 1.3; /* hauteur de ligne */
 }
 
 /* Nom « Melin’AI » */
 .mai-head strong {
-  /* police utilisée */
-  font-family: var(--display);
-  /* taille du texte */
-  font-size: 16px;
-  /* l'élément prend toute la largeur */
-  display: block;
+  font-family: var(--display); /* police utilisée */
+  font-size: 16px; /* taille du texte */
+  display: block; /* l'élément prend toute la largeur */
 }
 
 /* Sous-titre « L’assistante de Mattéo » */
 .mai-head small {
-  /* taille du texte */
-  font-size: 12px;
-  /* couleur du texte */
-  color: var(--code-dim);
+  font-size: 12px; /* taille du texte */
+  color: var(--code-dim); /* couleur du texte */
 }
 
 /* Étiquette « DÉMO » à côté du nom */
 .mai-head .demo {
-  /* police utilisée */
-  font-family: var(--mono);
-  /* taille du texte */
-  font-size: 10.5px;
-  /* couleur du texte */
-  color: var(--code-key);
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid currentColor;
-  /* coins arrondis */
-  border-radius: 99px;
-  /* espace à l'intérieur du bloc */
-  padding: 1px 7px;
-  /* espace extérieur à gauche */
-  margin-left: 6px;
-  /* alignement vertical dans la ligne */
-  vertical-align: 2px;
+  font-family: var(--mono); /* police utilisée */
+  font-size: 10.5px; /* taille du texte */
+  color: var(--code-key); /* couleur du texte */
+  border: 1px solid currentColor; /* bordure (épaisseur, style, couleur) */
+  border-radius: 99px; /* coins arrondis */
+  padding: 1px 7px; /* espace à l'intérieur du bloc */
+  margin-left: 6px; /* espace extérieur à gauche */
+  vertical-align: 2px; /* alignement vertical dans la ligne */
 }
 
 /* Bouton fermer (×) */
 .mai-close {
-  /* largeur */
-  width: 34px;
-  /* hauteur */
-  height: 34px;
-  /* bordure (épaisseur, style, couleur) */
-  border: 0;
-  /* coins arrondis */
-  border-radius: 9px;
-  /* fond (couleur, dégradé ou image) */
-  background: rgba(255, 255, 255, 0.08);
-  /* couleur du texte */
-  color: var(--code-ink);
-  /* curseur en forme de main (élément cliquable) */
-  cursor: pointer;
-  /* taille du texte */
-  font-size: 18px;
-  /* taille de l'élément dans une rangée flex */
-  flex: none;
+  width: 34px; /* largeur */
+  height: 34px; /* hauteur */
+  border: 0; /* bordure (épaisseur, style, couleur) */
+  border-radius: 9px; /* coins arrondis */
+  background: rgba(255, 255, 255, 0.08); /* fond (couleur, dégradé ou image) */
+  color: var(--code-ink); /* couleur du texte */
+  cursor: pointer; /* curseur en forme de main (élément cliquable) */
+  font-size: 18px; /* taille du texte */
+  flex: none; /* taille de l'élément dans une rangée flex */
 }
 
 /* Au survol : fond un peu plus clair */
 .mai-close:hover {
-  /* fond (couleur, dégradé ou image) */
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.16); /* fond (couleur, dégradé ou image) */
 }
 
 /* Zone des messages (défile quand elle est pleine) */
 .mai-log {
-  /* taille de l'élément dans une rangée flex */
-  flex: 1;
-  /* ce qui dépasse en hauteur */
-  overflow-y: auto;
-  /* espace à l'intérieur du bloc */
-  padding: 16px 14px;
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* sens du rangement des enfants */
-  flex-direction: column;
-  /* espace entre les enfants */
-  gap: 10px;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--bg);
+  flex: 1; /* taille de l'élément dans une rangée flex */
+  overflow-y: auto; /* ce qui dépasse en hauteur */
+  padding: 16px 14px; /* espace à l'intérieur du bloc */
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  flex-direction: column; /* sens du rangement des enfants */
+  gap: 10px; /* espace entre les enfants */
+  background: var(--bg); /* fond (couleur, dégradé ou image) */
 }
 
 /* Une bulle de message */
 .msg {
-  /* largeur maximale */
-  max-width: 86%;
-  /* espace à l'intérieur du bloc */
-  padding: 10px 14px;
-  /* taille du texte */
-  font-size: 14.5px;
-  /* hauteur de ligne */
-  line-height: 1.5;
-  /* coins arrondis */
-  border-radius: 16px;
+  max-width: 86%; /* largeur maximale */
+  padding: 10px 14px; /* espace à l'intérieur du bloc */
+  font-size: 14.5px; /* taille du texte */
+  line-height: 1.5; /* hauteur de ligne */
+  border-radius: 16px; /* coins arrondis */
 }
 
 /* Message de Melina : à gauche, fond de carte */
 .msg.bot {
-  /* alignement vertical de cet élément */
-  align-self: flex-start;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--surface);
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid var(--line);
-  /* arrondi du coin bas gauche */
-  border-bottom-left-radius: 4px;
+  align-self: flex-start; /* alignement vertical de cet élément */
+  background: var(--surface); /* fond (couleur, dégradé ou image) */
+  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+  border-bottom-left-radius: 4px; /* arrondi du coin bas gauche */
 }
 
 /* Message du visiteur : à droite, fond accent */
 .msg.me {
-  /* alignement vertical de cet élément */
-  align-self: flex-end;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--accent);
-  /* couleur du texte */
-  color: var(--accent-ink);
-  /* arrondi du coin bas droit */
-  border-bottom-right-radius: 4px;
+  align-self: flex-end; /* alignement vertical de cet élément */
+  background: var(--accent); /* fond (couleur, dégradé ou image) */
+  color: var(--accent-ink); /* couleur du texte */
+  border-bottom-right-radius: 4px; /* arrondi du coin bas droit */
 }
 
 /* Les trois points « Melina écrit… » */
 .typing {
-  /* comme flex, mais en ligne avec le texte */
-  display: inline-flex;
-  /* espace entre les enfants */
-  gap: 4px;
-  /* espace à l'intérieur du bloc */
-  padding: 4px 0;
+  display: inline-flex; /* comme flex, mais en ligne avec le texte */
+  gap: 4px; /* espace entre les enfants */
+  padding: 4px 0; /* espace à l'intérieur du bloc */
 }
 
 /* Un des trois points */
 .typing i {
-  /* largeur */
-  width: 6px;
-  /* hauteur */
-  height: 6px;
-  /* coins arrondis */
-  border-radius: 50%;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--muted);
-  /* lance une animation (nom, durée, répétition) */
-  animation: dot 1s infinite;
+  width: 6px; /* largeur */
+  height: 6px; /* hauteur */
+  border-radius: 50%; /* coins arrondis */
+  background: var(--muted); /* fond (couleur, dégradé ou image) */
+  animation: dot 1s infinite; /* lance une animation (nom, durée, répétition) */
 }
 
 /* Le 2e point démarre un peu après le 1er... */
 .typing i:nth-child(2) {
-  /* délai avant le début de l'animation */
-  animation-delay: 0.15s;
+  animation-delay: 0.15s; /* délai avant le début de l'animation */
 }
 
 /* ...et le 3e encore après */
 .typing i:nth-child(3) {
-  /* délai avant le début de l'animation */
-  animation-delay: 0.3s;
+  animation-delay: 0.3s; /* délai avant le début de l'animation */
 }
 
 /* Animation « point » : il monte un peu et devient plus pâle */
 @keyframes dot {
   /* à mi-chemin de l'animation */
   50% {
-    /* transparence (0 = invisible, 1 = opaque) */
-    opacity: 0.25;
-    /* déplace, tourne ou agrandit l'élément */
-    transform: translateY(-2px);
+    opacity: 0.25; /* transparence (0 = invisible, 1 = opaque) */
+    transform: translateY(-2px); /* déplace, tourne ou agrandit l'élément */
   }
 }
 
 /* Rangée de boutons de questions toutes prêtes */
 .mai-chips {
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* espace entre les enfants */
-  gap: 6px;
-  /* passage à la ligne quand il n'y a plus de place */
-  flex-wrap: wrap;
-  /* espace à l'intérieur du bloc */
-  padding: 10px 12px 0;
-  /* bordure du haut */
-  border-top: 1px solid var(--line);
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  gap: 6px; /* espace entre les enfants */
+  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+  padding: 10px 12px 0; /* espace à l'intérieur du bloc */
+  border-top: 1px solid var(--line); /* bordure du haut */
 }
 
 /* Un bouton de question (forme de pilule) */
 .mai-chips button {
-  /* police, taille et épaisseur en une ligne */
-  font: inherit;
-  /* taille du texte */
-  font-size: 13px;
-  /* espace à l'intérieur du bloc */
-  padding: 6px 12px;
-  /* coins arrondis */
-  border-radius: 99px;
-  /* curseur en forme de main (élément cliquable) */
-  cursor: pointer;
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid var(--line);
-  /* fond (couleur, dégradé ou image) */
-  background: var(--surface);
-  /* couleur du texte */
-  color: var(--ink);
-  /* animation douce lors des changements */
+  font: inherit; /* police, taille et épaisseur en une ligne */
+  font-size: 13px; /* taille du texte */
+  padding: 6px 12px; /* espace à l'intérieur du bloc */
+  border-radius: 99px; /* coins arrondis */
+  cursor: pointer; /* curseur en forme de main (élément cliquable) */
+  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+  background: var(--surface); /* fond (couleur, dégradé ou image) */
+  color: var(--ink); /* couleur du texte */
   transition:
     border-color 0.2s,
-    color 0.2s;
+    color 0.2s; /* animation douce lors des changements */
 }
 
 /* Au survol : couleur accent */
 .mai-chips button:hover {
-  /* couleur de la bordure */
-  border-color: var(--accent);
-  /* couleur du texte */
-  color: var(--accent);
+  border-color: var(--accent); /* couleur de la bordure */
+  color: var(--accent); /* couleur du texte */
 }
 
 /* Barre de saisie du chat (champ + bouton) */
 .mai-form {
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* espace entre les enfants */
-  gap: 8px;
-  /* espace à l'intérieur du bloc */
-  padding: 10px 12px;
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  gap: 8px; /* espace entre les enfants */
+  padding: 10px 12px; /* espace à l'intérieur du bloc */
 }
 
 /* Champ où l’on tape une question */
 .mai-form input {
-  /* taille de l'élément dans une rangée flex */
-  flex: 1;
-  /* largeur minimale */
-  min-width: 0;
-  /* police, taille et épaisseur en une ligne */
-  font: inherit;
-  /* taille du texte */
-  font-size: 14.5px;
-  /* espace à l'intérieur du bloc */
-  padding: 10px 13px;
-  /* coins arrondis */
-  border-radius: 12px;
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid var(--line);
-  /* fond (couleur, dégradé ou image) */
-  background: var(--bg);
-  /* couleur du texte */
-  color: var(--ink);
+  flex: 1; /* taille de l'élément dans une rangée flex */
+  min-width: 0; /* largeur minimale */
+  font: inherit; /* police, taille et épaisseur en une ligne */
+  font-size: 14.5px; /* taille du texte */
+  padding: 10px 13px; /* espace à l'intérieur du bloc */
+  border-radius: 12px; /* coins arrondis */
+  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+  background: var(--bg); /* fond (couleur, dégradé ou image) */
+  color: var(--ink); /* couleur du texte */
 }
 
 /* Champ actif : bordure accent */
 .mai-form input:focus {
-  /* contour (utilisé pour le focus au clavier) */
-  outline: none;
-  /* couleur de la bordure */
-  border-color: var(--accent);
+  outline: none; /* contour (utilisé pour le focus au clavier) */
+  border-color: var(--accent); /* couleur de la bordure */
 }
 
 /* Bouton Envoyer du chat */
 .mai-form button {
-  /* police, taille et épaisseur en une ligne */
-  font: inherit;
-  /* épaisseur du texte */
-  font-weight: 600;
-  /* taille du texte */
-  font-size: 14px;
-  /* espace à l'intérieur du bloc */
-  padding: 0 16px;
-  /* coins arrondis */
-  border-radius: 12px;
-  /* bordure (épaisseur, style, couleur) */
-  border: 0;
-  /* curseur en forme de main (élément cliquable) */
-  cursor: pointer;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--accent);
-  /* couleur du texte */
-  color: var(--accent-ink);
+  font: inherit; /* police, taille et épaisseur en une ligne */
+  font-weight: 600; /* épaisseur du texte */
+  font-size: 14px; /* taille du texte */
+  padding: 0 16px; /* espace à l'intérieur du bloc */
+  border-radius: 12px; /* coins arrondis */
+  border: 0; /* bordure (épaisseur, style, couleur) */
+  cursor: pointer; /* curseur en forme de main (élément cliquable) */
+  background: var(--accent); /* fond (couleur, dégradé ou image) */
+  color: var(--accent-ink); /* couleur du texte */
 }
 
 /* Note « Démo : réponses préécrites… » */
 .mai-note {
-  /* espace extérieur autour du bloc */
-  margin: 0;
-  /* espace à l'intérieur du bloc */
-  padding: 0 14px 10px;
-  /* taille du texte */
-  font-size: 11.5px;
-  /* couleur du texte */
-  color: var(--muted);
+  margin: 0; /* espace extérieur autour du bloc */
+  padding: 0 14px 10px; /* espace à l'intérieur du bloc */
+  font-size: 11.5px; /* taille du texte */
+  color: var(--muted); /* couleur du texte */
 }
 
 /* Très petits écrans */
 @media (max-width: 520px) {
   /* Chat plus près des bords de l’écran */
   .mai {
-    /* distance par rapport à la droite */
-    right: calc(14px + env(safe-area-inset-right, 0px));
-    /* distance par rapport au bas */
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    right: calc(
+      14px + env(safe-area-inset-right, 0px)
+    ); /* distance par rapport à la droite */
+    bottom: calc(
+      14px + env(safe-area-inset-bottom, 0px)
+    ); /* distance par rapport au bas */
   }
 
   /* Bulle un peu plus petite */
   .mai-teaser {
-    /* largeur maximale */
-    max-width: 210px;
-    /* taille du texte */
-    font-size: 13.5px;
+    max-width: 210px; /* largeur maximale */
+    font-size: 13.5px; /* taille du texte */
   }
 
   /* Fenêtre du chat presque pleine largeur */
   .mai-panel {
-    /* largeur */
-    width: calc(100vw - 28px);
-    /* hauteur */
-    height: min(540px, calc(100vh - 110px));
+    width: calc(100vw - 28px); /* largeur */
+    height: min(540px, calc(100vh - 110px)); /* hauteur */
   }
 }

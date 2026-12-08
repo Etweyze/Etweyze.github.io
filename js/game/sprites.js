@@ -20,8 +20,7 @@ export function drawStar(ctx, x, y, radius, angle) {
   // 10 points : on alterne pointe (grand rayon) et creux (rayon à 45 %).
   for (let i = 0; i < 10; i++) {
     const r = i % 2 ? radius * 0.45 : radius;
-    // 10 points répartis sur le tour complet (2π / 10)
-    const a = angle + (i * Math.PI) / 5;
+    const a = angle + (i * Math.PI) / 5; // 10 points répartis sur le tour complet (2π / 10)
     ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
   }
   ctx.closePath();
@@ -73,15 +72,12 @@ export function drawBug(ctx, x, y, wiggle) {
  */
 export function drawGhost(ctx, x, y, wiggle) {
   ctx.fillStyle = COLORS.ghost;
-  // lueur verte autour du fantôme
-  ctx.shadowColor = COLORS.ghost;
+  ctx.shadowColor = COLORS.ghost; // lueur verte autour du fantôme
   ctx.shadowBlur = 10;
 
   ctx.beginPath();
-  // la tête : un demi-cercle
-  ctx.arc(x, y - 2, 8, Math.PI, 0);
-  // le côté droit descend
-  ctx.lineTo(x + 8, y + 7);
+  ctx.arc(x, y - 2, 8, Math.PI, 0); // la tête : un demi-cercle
+  ctx.lineTo(x + 8, y + 7); // le côté droit descend
   // Le bas : 4 petites vagues, qui ondulent avec le temps.
   for (let i = 0; i < 4; i++) {
     ctx.quadraticCurveTo(
@@ -93,14 +89,11 @@ export function drawGhost(ctx, x, y, wiggle) {
   }
   ctx.closePath();
   ctx.fill();
-  // on coupe la lueur avant de dessiner les yeux
-  ctx.shadowBlur = 0;
+  ctx.shadowBlur = 0; // on coupe la lueur avant de dessiner les yeux
 
   ctx.fillStyle = COLORS.ghostEyes;
-  // œil gauche
-  ctx.fillRect(x - 4, y - 3, 2, 3);
-  // œil droit
-  ctx.fillRect(x + 2, y - 3, 2, 3);
+  ctx.fillRect(x - 4, y - 3, 2, 3); // œil gauche
+  ctx.fillRect(x + 2, y - 3, 2, 3); // œil droit
 }
 
 /**
@@ -111,14 +104,10 @@ export function drawGhost(ctx, x, y, wiggle) {
 export function drawShip(ctx, x, showFlame) {
   ctx.fillStyle = COLORS.ship;
   ctx.beginPath();
-  // pointe en haut
-  ctx.moveTo(x, SHIP_Y - 12);
-  // coin bas gauche
-  ctx.lineTo(x - SHIP.halfWidth, SHIP_Y + 10);
-  // creux au milieu du bas
-  ctx.lineTo(x, SHIP_Y + 5);
-  // coin bas droit
-  ctx.lineTo(x + SHIP.halfWidth, SHIP_Y + 10);
+  ctx.moveTo(x, SHIP_Y - 12); // pointe en haut
+  ctx.lineTo(x - SHIP.halfWidth, SHIP_Y + 10); // coin bas gauche
+  ctx.lineTo(x, SHIP_Y + 5); // creux au milieu du bas
+  ctx.lineTo(x + SHIP.halfWidth, SHIP_Y + 10); // coin bas droit
   ctx.closePath();
   ctx.fill();
 

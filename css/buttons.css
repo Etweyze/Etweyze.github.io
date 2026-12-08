@@ -4,90 +4,65 @@
    ============================================================================ */
 /* Bouton générique du site : forme, espacement, police et animation au survol */
 .btn {
-  /* comme flex, mais en ligne avec le texte */
-  display: inline-flex;
-  /* alignement vertical des enfants */
-  align-items: center;
-  /* alignement horizontal des enfants */
-  justify-content: center;
-  /* espace entre les enfants */
-  gap: 9px;
-  /* espace à l'intérieur du bloc */
-  padding: 13px 22px;
-  /* coins arrondis */
-  border-radius: 12px;
-  /* épaisseur du texte */
-  font-weight: 600;
-  /* taille du texte */
-  font-size: 15px;
-  /* soulignement du texte */
-  text-decoration: none;
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid transparent;
-  /* curseur en forme de main (élément cliquable) */
-  cursor: pointer;
-  /* police utilisée */
-  font-family: var(--body);
-  /* animation douce lors des changements */
+  display: inline-flex; /* comme flex, mais en ligne avec le texte */
+  align-items: center; /* alignement vertical des enfants */
+  justify-content: center; /* alignement horizontal des enfants */
+  gap: 9px; /* espace entre les enfants */
+  padding: 13px 22px; /* espace à l'intérieur du bloc */
+  border-radius: 12px; /* coins arrondis */
+  font-weight: 600; /* épaisseur du texte */
+  font-size: 15px; /* taille du texte */
+  text-decoration: none; /* soulignement du texte */
+  border: 1px solid transparent; /* bordure (épaisseur, style, couleur) */
+  cursor: pointer; /* curseur en forme de main (élément cliquable) */
+  font-family: var(--body); /* police utilisée */
   transition:
     transform 0.15s ease,
     box-shadow 0.2s,
     border-color 0.2s,
-    background 0.2s;
+    background 0.2s; /* animation douce lors des changements */
 }
 
 /* Au survol : le bouton monte de 2 pixels */
 .btn:hover {
-  /* déplace, tourne ou agrandit l'élément */
-  transform: translateY(-2px);
+  transform: translateY(-2px); /* déplace, tourne ou agrandit l'élément */
 }
 
 /* Icône dans un bouton : taille et style de trait */
 .btn svg {
-  /* largeur */
-  width: 17px;
-  /* hauteur */
-  height: 17px;
-  /* couleur de remplissage d'une icône SVG */
-  fill: none;
-  /* couleur du trait d'une icône SVG */
-  stroke: currentColor;
-  /* épaisseur des traits SVG */
-  stroke-width: 1.9;
-  /* extrémités des traits SVG */
-  stroke-linecap: round;
-  /* jonctions des traits SVG */
-  stroke-linejoin: round;
+  width: 17px; /* largeur */
+  height: 17px; /* hauteur */
+  fill: none; /* couleur de remplissage d'une icône SVG */
+  stroke: currentColor; /* couleur du trait d'une icône SVG */
+  stroke-width: 1.9; /* épaisseur des traits SVG */
+  stroke-linecap: round; /* extrémités des traits SVG */
+  stroke-linejoin: round; /* jonctions des traits SVG */
 }
 
 /* Bouton principal : fond accent avec une lueur */
 .btn.primary {
-  /* fond (couleur, dégradé ou image) */
-  background: var(--accent);
-  /* couleur du texte */
-  color: var(--accent-ink);
-  /* ombre autour du bloc */
-  box-shadow: 0 12px 28px -14px var(--accent);
+  background: var(--accent); /* fond (couleur, dégradé ou image) */
+  color: var(--accent-ink); /* couleur du texte */
+  box-shadow: 0 12px 28px -14px var(--accent); /* ombre autour du bloc */
 }
 
 /* Au survol : la lueur grandit */
 .btn.primary:hover {
-  /* ombre autour du bloc */
-  box-shadow: 0 16px 34px -12px var(--accent);
+  box-shadow: 0 16px 34px -12px var(--accent); /* ombre autour du bloc */
 }
 
 /* Bouton secondaire : fond transparent et bordure fine */
 .btn.ghost {
-  /* couleur de la bordure */
-  border-color: var(--line);
-  /* fond (couleur, dégradé ou image) */
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  /* couleur du texte */
-  color: var(--ink);
+  border-color: var(--line); /* couleur de la bordure */
+  background: color-mix(
+    in srgb,
+    var(--surface) 70%,
+    transparent
+  ); /* fond (couleur, dégradé ou image) */
+  color: var(--ink); /* couleur du texte */
 }
 
 /* Au survol : bordure en couleur accent */
 .btn.ghost:hover {
-  /* couleur de la bordure */
-  border-color: var(--accent);
+  border-color: var(--accent); /* couleur de la bordure */
 }

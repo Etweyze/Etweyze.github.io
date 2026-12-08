@@ -46,10 +46,8 @@ export function clamp(value, min, max) {
  * @returns {number} avancement adouci, toujours entre 0 et 1
  */
 export function smoothstep(value) {
-  // on s'assure de rester entre 0 et 1
-  const v = clamp(value, 0, 1);
-  // formule classique de la courbe « S »
-  return v * v * (3 - 2 * v);
+  const v = clamp(value, 0, 1); // on s'assure de rester entre 0 et 1
+  return v * v * (3 - 2 * v); // formule classique de la courbe « S »
 }
 
 /**

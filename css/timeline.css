@@ -3,164 +3,120 @@
    ============================================================================ */
 /* Parcours : liste verticale */
 .timeline {
-  /* puces des listes */
-  list-style: none;
-  /* espace extérieur autour du bloc */
-  margin: 0;
-  /* espace à l'intérieur du bloc */
-  padding: 0;
-  /* reste à sa place, sert de repère aux enfants */
-  position: relative;
-  /* les enfants se rangent dans une grille */
-  display: grid;
-  /* espace entre les enfants */
-  gap: 18px;
+  list-style: none; /* puces des listes */
+  margin: 0; /* espace extérieur autour du bloc */
+  padding: 0; /* espace à l'intérieur du bloc */
+  position: relative; /* reste à sa place, sert de repère aux enfants */
+  display: grid; /* les enfants se rangent dans une grille */
+  gap: 18px; /* espace entre les enfants */
 }
 
 /* Trait vertical dégradé qui relie les étapes */
 .timeline::before {
-  /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  content: '';
-  /* placé librement dans le bloc parent */
-  position: absolute;
-  /* distance par rapport à la gauche */
-  left: 10px;
-  /* distance par rapport au haut */
-  top: 14px;
-  /* distance par rapport au bas */
-  bottom: 14px;
-  /* largeur */
-  width: 2px;
-  /* fond (couleur, dégradé ou image) */
-  background: linear-gradient(var(--accent), var(--violet) 60%, transparent);
+  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+  position: absolute; /* placé librement dans le bloc parent */
+  left: 10px; /* distance par rapport à la gauche */
+  top: 14px; /* distance par rapport au haut */
+  bottom: 14px; /* distance par rapport au bas */
+  width: 2px; /* largeur */
+  background: linear-gradient(
+    var(--accent),
+    var(--violet) 60%,
+    transparent
+  ); /* fond (couleur, dégradé ou image) */
 }
 
 /* Une étape du parcours (laisse la place au point à gauche) */
 .timeline li {
-  /* reste à sa place, sert de repère aux enfants */
-  position: relative;
-  /* espace intérieur à gauche */
-  padding-left: 46px;
+  position: relative; /* reste à sa place, sert de repère aux enfants */
+  padding-left: 46px; /* espace intérieur à gauche */
 }
 
 /* Point rond de l’étape sur le trait */
 .timeline li::before {
-  /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  content: '';
-  /* placé librement dans le bloc parent */
-  position: absolute;
-  /* distance par rapport à la gauche */
-  left: 1px;
-  /* distance par rapport au haut */
-  top: 22px;
-  /* largeur */
-  width: 20px;
-  /* hauteur */
-  height: 20px;
-  /* coins arrondis */
-  border-radius: 50%;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--bg);
-  /* bordure (épaisseur, style, couleur) */
-  border: 2px solid var(--accent);
-  /* ombre autour du bloc */
-  box-shadow: 0 0 0 5px var(--bg);
+  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+  position: absolute; /* placé librement dans le bloc parent */
+  left: 1px; /* distance par rapport à la gauche */
+  top: 22px; /* distance par rapport au haut */
+  width: 20px; /* largeur */
+  height: 20px; /* hauteur */
+  border-radius: 50%; /* coins arrondis */
+  background: var(--bg); /* fond (couleur, dégradé ou image) */
+  border: 2px solid var(--accent); /* bordure (épaisseur, style, couleur) */
+  box-shadow: 0 0 0 5px var(--bg); /* ombre autour du bloc */
 }
 
 /* Sur fond alterné, le point reprend la couleur de ce fond */
 .block.alt .timeline li::before {
-  /* fond (couleur, dégradé ou image) */
-  background: var(--bg-2);
-  /* ombre autour du bloc */
-  box-shadow: 0 0 0 5px var(--bg-2);
+  background: var(--bg-2); /* fond (couleur, dégradé ou image) */
+  box-shadow: 0 0 0 5px var(--bg-2); /* ombre autour du bloc */
 }
 
 /* Étape en cours : point plein et lumineux */
 .timeline li.now::before,
 .block.alt .timeline li.now::before {
-  /* fond (couleur, dégradé ou image) */
-  background: var(--accent);
-  /* ombre autour du bloc */
+  background: var(--accent); /* fond (couleur, dégradé ou image) */
   box-shadow:
     0 0 0 5px var(--bg-2),
-    0 0 18px var(--accent);
+    0 0 18px var(--accent); /* ombre autour du bloc */
 }
 
 /* Carte d’une étape : date à gauche, texte à droite */
 .t-card {
-  /* les enfants se rangent dans une grille */
-  display: grid;
-  /* nombre et largeur des colonnes */
-  grid-template-columns: 150px 1fr;
-  /* espace entre les enfants */
-  gap: 4px 24px;
-  /* alignement vertical des enfants */
-  align-items: baseline;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--surface);
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid var(--line);
-  /* coins arrondis */
-  border-radius: 16px;
-  /* espace à l'intérieur du bloc */
-  padding: 18px 22px;
-  /* animation douce lors des changements */
+  display: grid; /* les enfants se rangent dans une grille */
+  grid-template-columns: 150px 1fr; /* nombre et largeur des colonnes */
+  gap: 4px 24px; /* espace entre les enfants */
+  align-items: baseline; /* alignement vertical des enfants */
+  background: var(--surface); /* fond (couleur, dégradé ou image) */
+  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+  border-radius: 16px; /* coins arrondis */
+  padding: 18px 22px; /* espace à l'intérieur du bloc */
   transition:
     transform 0.25s,
-    border-color 0.25s;
+    border-color 0.25s; /* animation douce lors des changements */
 }
 
 /* Au survol : la carte glisse de 5 px vers la droite */
 .t-card:hover {
-  /* déplace, tourne ou agrandit l'élément */
-  transform: translateX(5px);
-  /* couleur de la bordure */
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  transform: translateX(5px); /* déplace, tourne ou agrandit l'élément */
+  border-color: color-mix(
+    in srgb,
+    var(--accent) 50%,
+    var(--line)
+  ); /* couleur de la bordure */
 }
 
 /* Date ou période de l’étape */
 .when {
-  /* police utilisée */
-  font-family: var(--mono);
-  /* taille du texte */
-  font-size: 13.5px;
-  /* couleur du texte */
-  color: var(--accent);
+  font-family: var(--mono); /* police utilisée */
+  font-size: 13.5px; /* taille du texte */
+  color: var(--accent); /* couleur du texte */
 }
 
 /* Intitulé de l’étape */
 .t-card h3 {
-  /* taille du texte */
-  font-size: 18px;
-  /* police utilisée */
-  font-family: var(--body);
-  /* épaisseur du texte */
-  font-weight: 650;
+  font-size: 18px; /* taille du texte */
+  font-family: var(--body); /* police utilisée */
+  font-weight: 650; /* épaisseur du texte */
 }
 
 /* Description de l’étape (sous le titre) */
 .t-card p {
-  /* espace extérieur autour du bloc */
-  margin: 4px 0 0;
-  /* couleur du texte */
-  color: var(--muted);
-  /* taille du texte */
-  font-size: 15px;
-  /* colonnes occupées dans la grille */
-  grid-column: 2;
+  margin: 4px 0 0; /* espace extérieur autour du bloc */
+  color: var(--muted); /* couleur du texte */
+  font-size: 15px; /* taille du texte */
+  grid-column: 2; /* colonnes occupées dans la grille */
 }
 
 /* Téléphones : date au-dessus du texte */
 @media (max-width: 620px) {
   /* Carte d’une étape : date à gauche, texte à droite */
   .t-card {
-    /* nombre et largeur des colonnes */
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* nombre et largeur des colonnes */
   }
 
   /* Description de l’étape (sous le titre) */
   .t-card p {
-    /* colonnes occupées dans la grille */
-    grid-column: 1;
+    grid-column: 1; /* colonnes occupées dans la grille */
   }
 }

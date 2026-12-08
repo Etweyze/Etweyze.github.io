@@ -4,137 +4,101 @@
    ============================================================================ */
 /* Tous les éléments : la largeur d'un bloc inclut ses marges intérieures et sa bordure (calculs plus simples) */
 * {
-  /* la largeur inclut les marges intérieures et la bordure */
-  box-sizing: border-box;
+  box-sizing: border-box; /* la largeur inclut les marges intérieures et la bordure */
 }
 
 /* L'attribut HTML « hidden » cache vraiment l'élément, même si une autre règle voudrait l'afficher */
 [hidden] {
-  /* mode d'affichage de l'élément */
-  display: none !important;
+  display: none !important; /* mode d'affichage de l'élément */
 }
 
 /* Page entière : défilement doux vers les ancres, avec une marge pour ne pas passer sous le menu fixe */
 html {
-  /* défilement doux vers les ancres */
-  scroll-behavior: smooth;
-  /* marge quand on saute à une ancre (menu fixe) */
-  scroll-padding-top: 84px;
+  scroll-behavior: smooth; /* défilement doux vers les ancres */
+  scroll-padding-top: 84px; /* marge quand on saute à une ancre (menu fixe) */
 }
 
 /* Corps de la page : fond, couleur et police de base, et on évite le défilement horizontal */
 body {
-  /* espace extérieur autour du bloc */
-  margin: 0;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--bg);
-  /* couleur du texte */
-  color: var(--ink);
-  /* police utilisée */
-  font-family: var(--body);
-  /* taille du texte */
-  font-size: 16px;
-  /* hauteur de ligne */
-  line-height: 1.6;
-  /* lissage du texte sur Mac */
-  -webkit-font-smoothing: antialiased;
-  /* ce qui dépasse en largeur */
-  overflow-x: hidden;
+  margin: 0; /* espace extérieur autour du bloc */
+  background: var(--bg); /* fond (couleur, dégradé ou image) */
+  color: var(--ink); /* couleur du texte */
+  font-family: var(--body); /* police utilisée */
+  font-size: 16px; /* taille du texte */
+  line-height: 1.6; /* hauteur de ligne */
+  -webkit-font-smoothing: antialiased; /* lissage du texte sur Mac */
+  overflow-x: hidden; /* ce qui dépasse en largeur */
 }
 
 /* Conteneur centré de largeur limitée (marges latérales de sécurité pour les téléphones) */
 .wrap {
-  /* largeur maximale */
-  max-width: 1160px;
-  /* espace extérieur autour du bloc */
-  margin: 0 auto;
-  /* espace intérieur à gauche */
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  /* espace intérieur à droite */
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  max-width: 1160px; /* largeur maximale */
+  margin: 0 auto; /* espace extérieur autour du bloc */
+  padding-left: max(
+    20px,
+    env(safe-area-inset-left, 0px)
+  ); /* espace intérieur à gauche */
+  padding-right: max(
+    20px,
+    env(safe-area-inset-right, 0px)
+  ); /* espace intérieur à droite */
 }
 
 /* Les liens reprennent la couleur du texte autour */
 a {
-  /* couleur du texte */
-  color: inherit;
+  color: inherit; /* couleur du texte */
 }
 
 /* Contour visible quand on navigue au clavier (accessibilité) */
 :focus-visible {
-  /* contour (utilisé pour le focus au clavier) */
-  outline: 2px solid var(--accent);
-  /* distance entre le contour et le bloc */
-  outline-offset: 3px;
-  /* coins arrondis */
-  border-radius: 6px;
+  outline: 2px solid var(--accent); /* contour (utilisé pour le focus au clavier) */
+  outline-offset: 3px; /* distance entre le contour et le bloc */
+  border-radius: 6px; /* coins arrondis */
 }
 
 /* Tous les titres : police des titres, lignes serrées, retour à la ligne équilibré */
 h1,
 h2,
 h3 {
-  /* police utilisée */
-  font-family: var(--display);
-  /* hauteur de ligne */
-  line-height: 1.12;
-  /* répartition du texte sur les lignes */
-  text-wrap: balance;
-  /* espace extérieur autour du bloc */
-  margin: 0;
+  font-family: var(--display); /* police utilisée */
+  line-height: 1.12; /* hauteur de ligne */
+  text-wrap: balance; /* répartition du texte sur les lignes */
+  margin: 0; /* espace extérieur autour du bloc */
 }
 
 /* Lien « Aller au contenu » : caché au-dessus de l'écran tant qu'on n'utilise pas le clavier */
 .skip {
-  /* placé librement dans le bloc parent */
-  position: absolute;
-  /* distance par rapport à la gauche */
-  left: 12px;
-  /* distance par rapport au haut */
-  top: -60px;
-  /* ordre d'empilement (plus grand = devant) */
-  z-index: 50;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--accent);
-  /* couleur du texte */
-  color: var(--accent-ink);
-  /* espace à l'intérieur du bloc */
-  padding: 10px 16px;
-  /* coins arrondis */
-  border-radius: 10px;
-  /* épaisseur du texte */
-  font-weight: 600;
-  /* soulignement du texte */
-  text-decoration: none;
-  /* animation douce lors des changements */
-  transition: top 0.2s;
+  position: absolute; /* placé librement dans le bloc parent */
+  left: 12px; /* distance par rapport à la gauche */
+  top: -60px; /* distance par rapport au haut */
+  z-index: 50; /* ordre d'empilement (plus grand = devant) */
+  background: var(--accent); /* fond (couleur, dégradé ou image) */
+  color: var(--accent-ink); /* couleur du texte */
+  padding: 10px 16px; /* espace à l'intérieur du bloc */
+  border-radius: 10px; /* coins arrondis */
+  font-weight: 600; /* épaisseur du texte */
+  text-decoration: none; /* soulignement du texte */
+  transition: top 0.2s; /* animation douce lors des changements */
 }
 
 /* Le lien apparaît quand le clavier arrive dessus */
 .skip:focus {
-  /* distance par rapport au haut */
-  top: 12px;
+  top: 12px; /* distance par rapport au haut */
 }
 
 /* Éléments qui apparaissent au défilement : invisibles et décalés vers le bas au départ (seulement si JavaScript tourne) */
 html.js .reveal {
-  /* invisible */
-  opacity: 0;
-  /* déplace, tourne ou agrandit l'élément */
-  transform: translateY(20px);
-  /* animation douce lors des changements */
+  opacity: 0; /* invisible */
+  transform: translateY(20px); /* déplace, tourne ou agrandit l'élément */
   transition:
     opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* délai avant la transition */
-  transition-delay: var(--d, 0s);
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); /* animation douce lors des changements */
+  transition-delay: var(--d, 0s); /* délai avant la transition */
 }
 
 /* État final : visibles et à leur place (classe « in » ajoutée par le script, ou « reveal-all » en secours) */
 html.js .reveal.in,
 html.reveal-all .reveal {
-  /* transparence (0 = invisible, 1 = opaque) */
-  opacity: 1;
-  /* déplace, tourne ou agrandit l'élément */
-  transform: none;
+  opacity: 1; /* transparence (0 = invisible, 1 = opaque) */
+  transform: none; /* déplace, tourne ou agrandit l'élément */
 }

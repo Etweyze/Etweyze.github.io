@@ -35,8 +35,7 @@ initCopyEmail();
 // 5) Éléments interactifs : mini-jeu, chat, et Melina.
 initGame();
 initChat();
-// asynchrone : charge les images en arrière-plan sans bloquer le reste
-initMelina();
+initMelina(); // asynchrone : charge les images en arrière-plan sans bloquer le reste
 
 // 6) On signale que tout a démarré : ça annule le filet de sécurité du <head> de index.html
 //    (qui afficherait tout le contenu d'office si le script n'avait pas démarré à temps).

@@ -22,8 +22,7 @@ import {
 /** Démarre le mini-jeu (à appeler une fois, au chargement de la page). */
 export function initGame() {
   const canvas = document.getElementById('game');
-  // la page n'a pas de jeu : rien à faire
-  if (!canvas) return;
+  if (!canvas) return; // la page n'a pas de jeu : rien à faire
 
   /* ---------------------------------------------------------------------------------------------
      1. Éléments de la page et réglages du canvas
@@ -31,51 +30,36 @@ export function initGame() {
   const scoreElement = document.getElementById('score');
   const livesElement = document.getElementById('lives');
   const levelElement = document.getElementById('lvl');
-  // écran de départ / de fin
-  const overlay = document.getElementById('game-ov');
+  const overlay = document.getElementById('game-ov'); // écran de départ / de fin
   const overlayTitle = document.getElementById('ov-title');
   const overlaySub = document.getElementById('ov-sub');
   const overlayHint = document.getElementById('ov-hint');
   const playButton = document.getElementById('game-play');
 
   const ctx = canvas.getContext('2d');
-  // netteté sur écrans « retina »
-  const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
-  // taille réelle du dessin, en pixels
-  canvas.width = WIDTH * pixelRatio;
+  const pixelRatio = Math.min(2, window.devicePixelRatio || 1); // netteté sur écrans « retina »
+  canvas.width = WIDTH * pixelRatio; // taille réelle du dessin, en pixels
   canvas.height = HEIGHT * pixelRatio;
 
   /* ---------------------------------------------------------------------------------------------
      2. État du jeu
      --------------------------------------------------------------------------------------------- */
-  // 'demo', 'playing' ou 'over'
-  let mode = 'demo';
-  // pause automatique quand le jeu n'est plus visible
-  let paused = false;
-  // le jeu est-il visible à l'écran ?
-  let onScreen = true;
-  // meilleur score, mémorisé entre deux visites
-  let bestScore = Number(readStorage('bestScore')) || 0;
+  let mode = 'demo'; // 'demo', 'playing' ou 'over'
+  let paused = false; // pause automatique quand le jeu n'est plus visible
+  let onScreen = true; // le jeu est-il visible à l'écran ?
+  let bestScore = Number(readStorage('bestScore')) || 0; // meilleur score, mémorisé entre deux visites
 
-  // le vaisseau : { x }
-  let ship;
-  // les objets qui tombent : { kind, x, y, speed, angle }
-  let items;
-  // petits textes qui montent (« +10 »…) : { x, y, text, color, life }
-  let popups;
+  let ship; // le vaisseau : { x }
+  let items; // les objets qui tombent : { kind, x, y, speed, angle }
+  let popups; // petits textes qui montent (« +10 »…) : { x, y, text, color, life }
   let score;
   let lives;
   let level;
-  // temps avant l'apparition du prochain objet
-  let spawnTimer;
-  // durée restante de la secousse d'écran (quand on touche un bug)
-  let shakeTime;
-  // position visée par la souris ou le doigt (null = pas de pointeur)
-  let pointerX;
-  // temps écoulé (fait défiler les points d'arrière-plan)
-  let elapsed = 0;
-  // flèches du clavier enfoncées
-  const keys = { left: false, right: false };
+  let spawnTimer; // temps avant l'apparition du prochain objet
+  let shakeTime; // durée restante de la secousse d'écran (quand on touche un bug)
+  let pointerX; // position visée par la souris ou le doigt (null = pas de pointeur)
+  let elapsed = 0; // temps écoulé (fait défiler les points d'arrière-plan)
+  const keys = { left: false, right: false }; // flèches du clavier enfoncées
 
   /** Remet le jeu à zéro. */
   function reset() {
@@ -100,8 +84,7 @@ export function initGame() {
    */
   function createItem(kind, y = -12) {
     if (!kind) {
-      // nombre entre 0 et 1
-      const dice = Math.random();
+      const dice = Math.random(); // nombre entre 0 et 1
       const bugChance = Math.min(
         RULES.maxBugChance,
         RULES.baseBugChance + level * RULES.bugChancePerLevel,
@@ -112,13 +95,10 @@ export function initGame() {
     }
     return {
       kind,
-      // position horizontale au hasard
-      x: randomBetween(18, WIDTH - 18),
+      x: randomBetween(18, WIDTH - 18), // position horizontale au hasard
       y,
-      // vitesse : +15 % par niveau
-      speed: randomBetween(55, 100) * (1 + 0.15 * (level - 1)),
-      // angle de départ (rotation / ondulation)
-      angle: Math.random() * 6,
+      speed: randomBetween(55, 100) * (1 + 0.15 * (level - 1)), // vitesse : +15 % par niveau
+      angle: Math.random() * 6, // angle de départ (rotation / ondulation)
     };
   }
 
@@ -129,16 +109,14 @@ export function initGame() {
   /** Met à jour le score, les vies et le niveau affichés au-dessus du jeu. */
   function updateHud() {
     scoreElement.textContent = score;
-    // un cœur par vie
-    livesElement.textContent = mode === 'demo' ? '' : '♥'.repeat(lives);
+    livesElement.textContent = mode === 'demo' ? '' : '♥'.repeat(lives); // un cœur par vie
     livesElement.setAttribute('aria-label', t('Vies : ', 'Lives: ') + lives);
     levelElement.textContent = t('NIVEAU ', 'LEVEL ') + level;
   }
 
   /** Met à jour l'écran de départ, de pause ou de fin (affiché par-dessus le jeu). */
   function updateOverlay() {
-    // caché uniquement pendant une partie en cours
-    overlay.hidden = mode === 'playing' && !paused;
+    overlay.hidden = mode === 'playing' && !paused; // caché uniquement pendant une partie en cours
     const isOver = mode === 'over';
 
     overlayTitle.textContent = paused
@@ -193,16 +171,13 @@ export function initGame() {
   /** Bouton « Jouer » / « Rejouer » / « Reprendre ». */
   function start() {
     if (paused) {
-      // simple reprise après une pause
-      paused = false;
+      paused = false; // simple reprise après une pause
     } else {
-      // nouvelle partie
-      mode = 'playing';
+      mode = 'playing'; // nouvelle partie
       reset();
     }
     updateOverlay();
-    // le clavier agit sur le jeu, sans faire défiler la page
-    canvas.focus({ preventScroll: true });
+    canvas.focus({ preventScroll: true }); // le clavier agit sur le jeu, sans faire défiler la page
   }
   playButton.addEventListener('click', start);
 
@@ -269,15 +244,12 @@ export function initGame() {
     }
     if (item.kind === 'bug' && mode === 'playing') {
       lives--;
-      // l'écran tremble un instant
-      shakeTime = 0.35;
+      shakeTime = 0.35; // l'écran tremble un instant
       addPopup(item.x, item.y, '−1', COLORS.bug);
-      // les petits fantômes de Melina sursautent
-      melina.setGhostMood('surprised', 1);
+      melina.setGhostMood('surprised', 1); // les petits fantômes de Melina sursautent
     }
     if (item.kind === 'ghost') {
-      // une vie de plus, jusqu'à 5
-      lives = Math.min(RULES.maxLives, lives + 1);
+      lives = Math.min(RULES.maxLives, lives + 1); // une vie de plus, jusqu'à 5
       addPopup(item.x, item.y, '+1 ♥', COLORS.ghost);
     }
     updateHud();
@@ -317,8 +289,7 @@ export function initGame() {
       if (pointerX !== null)
         ship.x += (pointerX - ship.x) * Math.min(1, dt * SHIP.pointerFollow);
     }
-    // on reste dans l'écran
-    ship.x = Math.max(SHIP.minX, Math.min(SHIP.maxX, ship.x));
+    ship.x = Math.max(SHIP.minX, Math.min(SHIP.maxX, ship.x)); // on reste dans l'écran
 
     // 2) Nouvel objet de temps en temps (de plus en plus souvent avec le niveau).
     if (mode !== 'over') {
@@ -343,11 +314,9 @@ export function initGame() {
       if (mode !== 'over' && atShipHeight && closeEnough) {
         // En démonstration, le pilote automatique ne « subit » pas les bugs.
         if (mode === 'playing' || item.kind !== 'bug') onCatch(item);
-        // attrapé : il disparaît
-        return false;
+        return false; // attrapé : il disparaît
       }
-      // gardé tant qu'il n'est pas sorti par le bas
-      return item.y < HEIGHT + 14;
+      return item.y < HEIGHT + 14; // gardé tant qu'il n'est pas sorti par le bas
     });
 
     // 5) Petits textes : ils montent et s'effacent.
@@ -366,8 +335,7 @@ export function initGame() {
 
   /** Dessine une image du jeu. */
   function draw() {
-    // coordonnées du jeu, agrandies pour l'écran
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0); // coordonnées du jeu, agrandies pour l'écran
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
     // Secousse : on décale tout le dessin au hasard, de moins en moins.
@@ -399,8 +367,7 @@ export function initGame() {
       ctx.fillStyle = popup.color;
       ctx.fillText(popup.text, popup.x, popup.y);
     });
-    // on remet l'opacité normale
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = 1; // on remet l'opacité normale
   }
 
   /* ---------------------------------------------------------------------------------------------
@@ -408,8 +375,7 @@ export function initGame() {
      --------------------------------------------------------------------------------------------- */
   reset();
   updateOverlay();
-  // première image, avant même le début de l'animation
-  draw();
+  draw(); // première image, avant même le début de l'animation
 
   /** Met la partie en pause si elle est en cours. */
   function pauseIfPlaying() {
@@ -436,8 +402,7 @@ export function initGame() {
 
   /** Boucle d'animation : appelée environ 60 fois par seconde par le navigateur. */
   function loop(now) {
-    // temps écoulé en secondes (plafonné à 0,05 s)
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    const dt = Math.min(0.05, (now - lastTime) / 1000); // temps écoulé en secondes (plafonné à 0,05 s)
     lastTime = now;
     // On n'anime que si le jeu est visible, pas en pause, et (si le visiteur veut moins d'animations) pas en démonstration.
     const shouldRun =
@@ -449,8 +414,7 @@ export function initGame() {
       update(dt);
       draw();
     }
-    // on programme l'image suivante
-    requestAnimationFrame(loop);
+    requestAnimationFrame(loop); // on programme l'image suivante
   }
   requestAnimationFrame(loop);
 }

@@ -35,8 +35,7 @@ export function t(fr, en) {
 function collectTranslatableItems() {
   // 1) Les textes : <p data-i="about.p3">…</p>
   document.querySelectorAll('[data-i]').forEach((element) => {
-    // la valeur de data-i
-    const key = element.dataset.i;
+    const key = element.dataset.i; // la valeur de data-i
     if (key in EN) {
       // On garde le HTML français d'origine pour pouvoir le remettre plus tard.
       textItems.push({ element, fr: element.innerHTML, en: EN[key] });
@@ -46,8 +45,7 @@ function collectTranslatableItems() {
   // 2) Les attributs : data-ia="placeholder:form.name.ph" ou plusieurs séparés par « ; »
   document.querySelectorAll('[data-ia]').forEach((element) => {
     element.dataset.ia.split(';').forEach((pair) => {
-      // "placeholder" et "form.name.ph"
-      const [attribute, key] = pair.split(':');
+      const [attribute, key] = pair.split(':'); // "placeholder" et "form.name.ph"
       if (key in EN) {
         attributeItems.push({
           element,

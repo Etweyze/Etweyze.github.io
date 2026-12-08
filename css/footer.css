@@ -3,120 +3,80 @@
    ============================================================================ */
 /* Pied de page : trait en haut et texte gris */
 .footer {
-  /* bordure du haut */
-  border-top: 1px solid var(--line);
-  /* espace intérieur en haut et en bas */
-  padding-block: 44px 28px;
-  /* couleur du texte */
-  color: var(--muted);
-  /* taille du texte */
-  font-size: 14.5px;
-  /* fond (couleur, dégradé ou image) */
-  background: var(--bg);
+  border-top: 1px solid var(--line); /* bordure du haut */
+  padding-block: 44px 28px; /* espace intérieur en haut et en bas */
+  color: var(--muted); /* couleur du texte */
+  font-size: 14.5px; /* taille du texte */
+  background: var(--bg); /* fond (couleur, dégradé ou image) */
 }
 
 /* Rangée logo, liens et bouton « Retour en haut » */
 .foot {
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* alignement horizontal des enfants */
-  justify-content: space-between;
-  /* alignement vertical des enfants */
-  align-items: flex-start;
-  /* espace entre les enfants */
-  gap: 28px;
-  /* passage à la ligne quand il n'y a plus de place */
-  flex-wrap: wrap;
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  justify-content: space-between; /* alignement horizontal des enfants */
+  align-items: flex-start; /* alignement vertical des enfants */
+  gap: 28px; /* espace entre les enfants */
+  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
 }
 
 /* Phrase sous le logo */
 .foot p {
-  /* espace extérieur autour du bloc */
-  margin: 8px 0 0;
+  margin: 8px 0 0; /* espace extérieur autour du bloc */
 }
 
 /* Liste des liens du pied de page */
 .foot-links {
-  /* puces des listes */
-  list-style: none;
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* passage à la ligne quand il n'y a plus de place */
-  flex-wrap: wrap;
-  /* espace entre les enfants */
-  gap: 6px 22px;
-  /* espace extérieur autour du bloc */
-  margin: 0;
-  /* espace à l'intérieur du bloc */
-  padding: 0;
+  list-style: none; /* puces des listes */
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+  gap: 6px 22px; /* espace entre les enfants */
+  margin: 0; /* espace extérieur autour du bloc */
+  padding: 0; /* espace à l'intérieur du bloc */
 }
 
 /* Un lien du pied de page */
 .foot-links a {
-  /* soulignement du texte */
-  text-decoration: none;
+  text-decoration: none; /* soulignement du texte */
 }
 
 /* Au survol : couleur accent */
 .foot-links a:hover {
-  /* couleur du texte */
-  color: var(--accent);
+  color: var(--accent); /* couleur du texte */
 }
 
 /* Bouton « Retour en haut » */
 .to-top {
-  /* comme flex, mais en ligne avec le texte */
-  display: inline-flex;
-  /* alignement vertical des enfants */
-  align-items: center;
-  /* espace entre les enfants */
-  gap: 8px;
-  /* soulignement du texte */
-  text-decoration: none;
-  /* police utilisée */
-  font-family: var(--mono);
-  /* taille du texte */
-  font-size: 13px;
-  /* bordure (épaisseur, style, couleur) */
-  border: 1px solid var(--line);
-  /* espace à l'intérieur du bloc */
-  padding: 8px 14px;
-  /* coins arrondis */
-  border-radius: 10px;
+  display: inline-flex; /* comme flex, mais en ligne avec le texte */
+  align-items: center; /* alignement vertical des enfants */
+  gap: 8px; /* espace entre les enfants */
+  text-decoration: none; /* soulignement du texte */
+  font-family: var(--mono); /* police utilisée */
+  font-size: 13px; /* taille du texte */
+  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+  padding: 8px 14px; /* espace à l'intérieur du bloc */
+  border-radius: 10px; /* coins arrondis */
 }
 
 /* Au survol : bordure et texte en couleur accent */
 .to-top:hover {
-  /* couleur de la bordure */
-  border-color: var(--accent);
-  /* couleur du texte */
-  color: var(--accent);
+  border-color: var(--accent); /* couleur de la bordure */
+  color: var(--accent); /* couleur du texte */
 }
 
 /* Dernière ligne : copyright et mention « fait main » */
 .copy-line {
-  /* espace extérieur en haut */
-  margin-top: 30px;
-  /* espace intérieur en haut */
-  padding-top: 20px;
-  /* bordure du haut */
-  border-top: 1px solid var(--line);
-  /* les enfants se rangent en ligne (flexbox) */
-  display: flex;
-  /* alignement horizontal des enfants */
-  justify-content: space-between;
-  /* espace entre les enfants */
-  gap: 12px;
-  /* passage à la ligne quand il n'y a plus de place */
-  flex-wrap: wrap;
-  /* taille du texte */
-  font-size: 13px;
+  margin-top: 30px; /* espace extérieur en haut */
+  padding-top: 20px; /* espace intérieur en haut */
+  border-top: 1px solid var(--line); /* bordure du haut */
+  display: flex; /* les enfants se rangent en ligne (flexbox) */
+  justify-content: space-between; /* alignement horizontal des enfants */
+  gap: 12px; /* espace entre les enfants */
+  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+  font-size: 13px; /* taille du texte */
 }
 
 /* Texte « fait main en HTML, CSS et JS » en police à chasse fixe */
 .copy-line code {
-  /* police utilisée */
-  font-family: var(--mono);
-  /* taille du texte */
-  font-size: 12.5px;
+  font-family: var(--mono); /* police utilisée */
+  font-size: 12.5px; /* taille du texte */
 }

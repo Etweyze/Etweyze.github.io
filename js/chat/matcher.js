@@ -15,14 +15,10 @@ import { FAQ } from './knowledge.js';
  * @returns {string}
  */
 export function normalize(text) {
-  return (
-    text
-      .toLowerCase()
-      // sépare les lettres de leurs accents (é devient e + ´)
-      .normalize('NFD')
-      // supprime les accents séparés
-      .replace(/[̀-ͯ]/g, '')
-  );
+  return text
+    .toLowerCase()
+    .normalize('NFD') // sépare les lettres de leurs accents (é devient e + ´)
+    .replace(/[̀-ͯ]/g, ''); // supprime les accents séparés
 }
 
 /**

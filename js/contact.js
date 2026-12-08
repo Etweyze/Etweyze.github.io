@@ -23,8 +23,7 @@ function validateFields(form) {
     const input = field.querySelector('input, textarea');
     // Valide = non vide ET conforme au type du champ (par exemple une vraie adresse e-mail).
     const isValid = input.value.trim() !== '' && input.checkValidity();
-    // la classe « bad » colore la bordure en rouge
-    field.classList.toggle('bad', !isValid);
+    field.classList.toggle('bad', !isValid); // la classe « bad » colore la bordure en rouge
     if (!isValid) allValid = false;
   });
   return allValid;
@@ -33,11 +32,9 @@ function validateFields(form) {
 /** Branche le formulaire de contact. */
 export function initContactForm() {
   const form = document.getElementById('contact-form');
-  // la page n'a pas de formulaire : rien à faire
-  if (!form) return;
+  if (!form) return; // la page n'a pas de formulaire : rien à faire
 
-  // ligne de message sous le formulaire
-  const status = document.getElementById('cf-status');
+  const status = document.getElementById('cf-status'); // ligne de message sous le formulaire
   const button = document.getElementById('cf-send');
 
   /** Affiche un message sous le formulaire ('ok' = vert, 'err' = rouge, rien = neutre). */
@@ -47,8 +44,7 @@ export function initContactForm() {
   };
 
   form.addEventListener('submit', async (event) => {
-    // on empêche le navigateur d'envoyer le formulaire à sa façon
-    event.preventDefault();
+    event.preventDefault(); // on empêche le navigateur d'envoyer le formulaire à sa façon
 
     // 1) Vérification des champs
     if (!validateFields(form)) {
@@ -74,13 +70,11 @@ export function initContactForm() {
         headers: { Accept: 'application/json' },
         body: new FormData(form),
       });
-      // si la réponse n'est pas du JSON : objet vide
-      const result = await response.json().catch(() => ({}));
+      const result = await response.json().catch(() => ({})); // si la réponse n'est pas du JSON : objet vide
       if (!response.ok || !result.success)
         throw new Error(result.message || response.status);
 
-      // on vide les champs
-      form.reset();
+      form.reset(); // on vide les champs
       say(
         t(
           'Message envoyé ! Je vous réponds rapidement.',
@@ -115,10 +109,9 @@ export function initCopyEmail() {
     // Plan A : copier directement dans le presse-papiers.
     const onCopied = () => {
       button.textContent = t('Copié', 'Copied');
-      // on remet le texte au bout de 1,8 s
       setTimeout(() => {
         button.textContent = t('Copier', 'Copy');
-      }, 1800);
+      }, 1800); // on remet le texte au bout de 1,8 s
     };
 
     // Plan B (si le navigateur refuse) : on sélectionne l'adresse, le visiteur n'a qu'à faire Ctrl/Cmd + C.
@@ -136,8 +129,7 @@ export function initCopyEmail() {
         .writeText(emailElement.textContent)
         .then(onCopied, onRefused);
     } catch (error) {
-      // navigator.clipboard n'existe pas (vieux navigateur)
-      onRefused();
+      onRefused(); // navigator.clipboard n'existe pas (vieux navigateur)
     }
   });
 }

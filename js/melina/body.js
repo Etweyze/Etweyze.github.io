@@ -61,8 +61,7 @@ export function warmUpMasks() {
    Les mèches de cheveux : dessinées dans un canvas à part, rangée par rangée
    ------------------------------------------------------------------------------------------------ */
 
-// créé la première fois qu'on en a besoin (il faut connaître la taille de l'image)
-let hairCanvas = null;
+let hairCanvas = null; // créé la première fois qu'on en a besoin (il faut connaître la taille de l'image)
 let hairCtx = null;
 
 /**
@@ -80,10 +79,8 @@ function drawHair(time, sway, headTilt, motion, isWaving) {
     hairCanvas = createCanvas(image.naturalWidth, image.naturalHeight);
     hairCtx = hairCanvas.getContext('2d');
   }
-  // réduction de l'image par rapport à l'original
-  const ratio = image.naturalHeight / FRAME.height;
-  // une rangée = 5 pixels d'origine (2 pixels réduits)
-  const rowHeight = Math.round(5 * ratio);
+  const ratio = image.naturalHeight / FRAME.height; // réduction de l'image par rapport à l'original
+  const rowHeight = Math.round(5 * ratio); // une rangée = 5 pixels d'origine (2 pixels réduits)
   hairCtx.clearRect(0, 0, hairCanvas.width, hairCanvas.height);
 
   for (let y = 300; y < 1160; y += 5) {
@@ -100,16 +97,14 @@ function drawHair(time, sway, headTilt, motion, isWaving) {
     const sourceY = Math.round(y * ratio);
     hairCtx.drawImage(
       image,
-      // la rangée dans l'image
       0,
       sourceY,
       image.naturalWidth,
-      rowHeight,
-      // sa place, décalée de côté
+      rowHeight, // la rangée dans l'image
       offsetX * (isWaving ? 0.35 : 1) * ratio,
       sourceY,
       image.naturalWidth,
-      rowHeight,
+      rowHeight, // sa place, décalée de côté
     );
   }
 }
@@ -124,8 +119,7 @@ function drawHair(time, sway, headTilt, motion, isWaving) {
 export function drawBody() {
   const ctx = scene.ctx;
   const time = scene.time;
-  // hauteur de la taille
-  const waist = BODY.split;
+  const waist = BODY.split; // hauteur de la taille
   const neck = BODY.neck;
 
   // 1) Quel geste est en cours ? Quels mouvements en découlent ?
@@ -133,29 +127,20 @@ export function drawBody() {
   const motion = getGestureMotion(time);
 
   // 2) Les grandeurs qui animent le corps à cet instant (toutes des sinusoïdes : elles montent et descendent en douceur).
-  // respiration, entre -1 et 1
-  const breath = Math.sin((2 * Math.PI * time) / BODY.breathPeriod);
+  const breath = Math.sin((2 * Math.PI * time) / BODY.breathPeriod); // respiration, entre -1 et 1
   const sway =
-    // déhanché principal
-    Math.sin((2 * Math.PI * time) / BODY.swayPeriod) +
-    // petite irrégularité pour que ça ne soit pas trop mécanique
-    0.3 * Math.sin((2 * Math.PI * time) / 2.3) +
-    // plus le geste « se balancer »
-    1.2 * motion.sway;
-  // inclinaison de la tête, en radians
+    Math.sin((2 * Math.PI * time) / BODY.swayPeriod) + // déhanché principal
+    0.3 * Math.sin((2 * Math.PI * time) / 2.3) + // petite irrégularité pour que ça ne soit pas trop mécanique
+    1.2 * motion.sway; // plus le geste « se balancer »
   const headTilt =
-    0.035 * Math.sin((2 * Math.PI * time) / 7.3 + 1) + motion.tilt;
+    0.035 * Math.sin((2 * Math.PI * time) / 7.3 + 1) + motion.tilt; // inclinaison de la tête, en radians
 
   ctx.save();
   // Transformation du corps ENTIER : saut, écrasement et inclinaison, autour des pieds.
-  // on se place aux pieds (et on monte si elle saute)
-  ctx.translate(BODY.feet.x, BODY.feet.y - motion.hop);
-  // écrasement / étirement
-  ctx.scale(1 + motion.squash, 1 - motion.squash);
-  // le corps penche un peu de côté
-  ctx.rotate(sway * 0.018);
-  // retour à l'origine + décalage de côté
-  ctx.translate(-BODY.feet.x + sway * 7, -BODY.feet.y);
+  ctx.translate(BODY.feet.x, BODY.feet.y - motion.hop); // on se place aux pieds (et on monte si elle saute)
+  ctx.scale(1 + motion.squash, 1 - motion.squash); // écrasement / étirement
+  ctx.rotate(sway * 0.018); // le corps penche un peu de côté
+  ctx.translate(-BODY.feet.x + sway * 7, -BODY.feet.y); // retour à l'origine + décalage de côté
 
   // Transformation du HAUT du corps seul : compense le déhanché, respire, s'étire.
   const applyUpperBodyTransform = () => {
@@ -165,12 +150,10 @@ export function drawBody() {
     ctx.translate(-480, -waist);
   };
 
-  // 0 = pas de pose, 1 = pose complète (les cheveux du corps de base disparaissent)
-  const poseOpacity = getPoseOpacity(time);
+  const poseOpacity = getPoseOpacity(time); // 0 = pas de pose, 1 = pose complète (les cheveux du corps de base disparaissent)
 
   // 3) Les mèches, derrière le corps.
-  // pendant le coucou, les cheveux bougent moins
-  drawHair(time, sway, headTilt, motion, getGestureName() === 'wave');
+  drawHair(time, sway, headTilt, motion, getGestureName() === 'wave'); // pendant le coucou, les cheveux bougent moins
   ctx.save();
   applyUpperBodyTransform();
   ctx.globalAlpha *= 1 - poseOpacity;
@@ -191,23 +174,17 @@ export function drawBody() {
       ctx.translate(-GROUND.x, -GROUND.y);
     }
 
-    // le bas du corps (jambes), qui reste fixe
-    drawPieceRows(name, waist, FRAME.height);
+    drawPieceRows(name, waist, FRAME.height); // le bas du corps (jambes), qui reste fixe
 
     ctx.save();
     applyUpperBodyTransform();
-    // le haut du corps, sans la tête
-    drawCanvasRows(getBodyMask(name), 0, waist + 2);
+    drawCanvasRows(getBodyMask(name), 0, waist + 2); // le haut du corps, sans la tête
 
     ctx.save();
-    // on se place au cou...
-    ctx.translate(neck.x, neck.y);
-    // ...on tourne...
-    ctx.rotate(headTilt);
-    // ...et on revient : la tête pivote autour du cou
-    ctx.translate(-neck.x, -neck.y);
-    // la tête
-    ctx.drawImage(getHeadMask(name), 0, 0, FRAME.width, FRAME.height);
+    ctx.translate(neck.x, neck.y); // on se place au cou...
+    ctx.rotate(headTilt); // ...on tourne...
+    ctx.translate(-neck.x, -neck.y); // ...et on revient : la tête pivote autour du cou
+    ctx.drawImage(getHeadMask(name), 0, 0, FRAME.width, FRAME.height); // la tête
     ctx.restore();
 
     ctx.restore();

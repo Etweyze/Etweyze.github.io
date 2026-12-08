@@ -44,8 +44,7 @@ function initMobileMenu() {
 
 /** Scrollspy : le lien de la section visible à l'écran reçoit aria-current="true" (le CSS le souligne). */
 function initScrollSpy() {
-  // très vieux navigateur : on laisse tomber
-  if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return; // très vieux navigateur : on laisse tomber
 
   const links = [...document.querySelectorAll('#links a[href^="#"]')];
 
@@ -55,13 +54,11 @@ function initScrollSpy() {
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        // on retire l'ancien lien actif
-        links.forEach((link) => link.removeAttribute('aria-current'));
+        links.forEach((link) => link.removeAttribute('aria-current')); // on retire l'ancien lien actif
         const active = links.find(
           (link) => link.getAttribute('href') === '#' + entry.target.id,
         );
-        // et on marque le nouveau
-        if (active) active.setAttribute('aria-current', 'true');
+        if (active) active.setAttribute('aria-current', 'true'); // et on marque le nouveau
       });
     },
     { rootMargin: '-40% 0px -55% 0px' },
@@ -79,8 +76,7 @@ function initScrollSpy() {
 /** Barre de progression : sa largeur suit l'avancement du défilement. */
 function initProgressBar() {
   const bar = document.getElementById('progress');
-  // vrai quand une mise à jour est déjà prévue (évite de recalculer trop souvent)
-  let waiting = false;
+  let waiting = false; // vrai quand une mise à jour est déjà prévue (évite de recalculer trop souvent)
 
   const update = () => {
     waiting = false;
@@ -100,12 +96,10 @@ function initProgressBar() {
         requestAnimationFrame(update);
       }
     },
-    // promet au navigateur qu'on ne bloque pas le défilement
-    { passive: true },
+    { passive: true }, // promet au navigateur qu'on ne bloque pas le défilement
   );
 
-  // état de départ
-  update();
+  update(); // état de départ
 }
 
 /** Démarre toute la navigation. */

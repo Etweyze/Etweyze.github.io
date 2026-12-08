@@ -9,34 +9,34 @@
   - Les attributs data-ia="attribut:clé" font pareil pour les attributs (placeholder, aria-label, alt).
   - Le design est dans css/, le comportement est dans js/ (point d'entrée : js/main.js).
 -->
-<!-- langue de la page ; le script la passe à "en" quand on clique sur EN -->
 <html lang="fr">
+  <!-- langue de la page ; le script la passe à "en" quand on clique sur EN -->
   <head>
-    <!-- encodage des caractères : permet les accents -->
     <meta charset="utf-8" />
-    <!-- affichage correct sur téléphone -->
+    <!-- encodage des caractères : permet les accents -->
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <!-- titre de l'onglet -->
+    <!-- affichage correct sur téléphone -->
     <title>Mattéo Delacourt</title>
-    <!-- texte affiché par Google -->
+    <!-- titre de l'onglet -->
     <meta
       name="description"
       content="Portfolio de Mattéo Delacourt, étudiant en BTS SIO option SLAM, à la recherche d'un stage en développement web ou logiciel."
     />
+    <!-- texte affiché par Google -->
     <meta name="author" content="Mattéo Delacourt" />
-    <!-- le navigateur sait que le site existe en clair et en sombre -->
     <meta name="color-scheme" content="light dark" />
-    <!-- couleur de la barre du navigateur sur téléphone -->
+    <!-- le navigateur sait que le site existe en clair et en sombre -->
     <meta name="theme-color" content="#080e1c" />
+    <!-- couleur de la barre du navigateur sur téléphone -->
 
     <!-- Icônes : onglet du navigateur et écran d'accueil du téléphone -->
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-    <!-- adresse officielle de la page -->
     <link rel="canonical" href="https://etweyze.github.io/" />
+    <!-- adresse officielle de la page -->
 
     <!-- Aperçu quand on partage le lien (LinkedIn, WhatsApp, Discord…) : protocole « Open Graph » -->
     <meta property="og:type" content="website" />
@@ -50,11 +50,11 @@
       property="og:description"
       content="Étudiant en BTS SIO option SLAM, je cherche un stage en développement web ou logiciel. Découvrez mes projets, dont Melin'AI, mon assistante IA de bureau."
     />
-    <!-- image de l'aperçu (1200 x 630) -->
     <meta
       property="og:image"
       content="https://etweyze.github.io/assets/img/og-image.jpg"
     />
+    <!-- image de l'aperçu (1200 x 630) -->
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -63,8 +63,8 @@
     />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_US" />
-    <!-- même chose pour X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- même chose pour X / Twitter -->
     <meta
       name="twitter:title"
       content="Mattéo Delacourt, développeur en devenir"
@@ -138,32 +138,32 @@
     </script>
 
     <!-- Feuilles de style : chacune a un rôle précis (l'ordre compte, la dernière est prioritaire) -->
-    <!-- couleurs et polices -->
     <link rel="stylesheet" href="css/tokens.css" />
-    <!-- bases du texte et de la page -->
+    <!-- couleurs et polices -->
     <link rel="stylesheet" href="css/base.css" />
-    <!-- barre de navigation -->
+    <!-- bases du texte et de la page -->
     <link rel="stylesheet" href="css/nav.css" />
-    <!-- boutons -->
+    <!-- barre de navigation -->
     <link rel="stylesheet" href="css/buttons.css" />
-    <!-- accueil -->
+    <!-- boutons -->
     <link rel="stylesheet" href="css/hero.css" />
-    <!-- à propos et compétences -->
+    <!-- accueil -->
     <link rel="stylesheet" href="css/sections.css" />
-    <!-- projets -->
+    <!-- à propos et compétences -->
     <link rel="stylesheet" href="css/projects.css" />
-    <!-- mini-jeu -->
+    <!-- projets -->
     <link rel="stylesheet" href="css/game.css" />
-    <!-- parcours -->
+    <!-- mini-jeu -->
     <link rel="stylesheet" href="css/timeline.css" />
-    <!-- contact et formulaire -->
+    <!-- parcours -->
     <link rel="stylesheet" href="css/contact.css" />
-    <!-- pied de page -->
+    <!-- contact et formulaire -->
     <link rel="stylesheet" href="css/footer.css" />
-    <!-- chat Melin'AI -->
+    <!-- pied de page -->
     <link rel="stylesheet" href="css/chat.css" />
-    <!-- mouvement réduit : toujours en dernier -->
+    <!-- chat Melin'AI -->
     <link rel="stylesheet" href="css/reduced-motion.css" />
+    <!-- mouvement réduit : toujours en dernier -->
   </head>
 
   <body>
@@ -178,8 +178,8 @@
       data-ia="aria-label:nav.label"
     >
       <div class="wrap">
-        <!-- logo : renvoie en haut de page -->
         <a class="brand" href="#top">matteo<span>.dev</span></a>
+        <!-- logo : renvoie en haut de page -->
 
         <!-- Liens vers les sections ; sur téléphone cette liste devient un menu déroulant -->
         <ul class="links" id="links">
@@ -244,17 +244,18 @@
         </div>
       </div>
 
-      <!-- barre de progression de lecture (largeur pilotée par js/nav.js) -->
       <div id="progress" aria-hidden="true"></div>
+      <!-- barre de progression de lecture (largeur pilotée par js/nav.js) -->
     </nav>
 
     <!-- ====================== ACCUEIL ====================== -->
     <header class="hero" id="top">
-      <!-- halos de couleur décoratifs derrière le texte -->
       <div class="aurora" aria-hidden="true"></div>
+      <!-- halos de couleur décoratifs derrière le texte -->
 
-      <!-- deux colonnes : texte à gauche, Melina à droite -->
       <div class="wrap hero-grid">
+        <!-- deux colonnes : texte à gauche, Melina à droite -->
+
         <!-- Colonne de gauche : présentation -->
         <div class="hero-text">
           <!-- La classe "reveal" fait apparaître l'élément en douceur quand on arrive dessus -->
@@ -288,21 +289,21 @@
           <div class="actions reveal">
             <a class="btn primary" href="#projets">
               <span data-i="hero.projects">Voir mes projets</span>
-              <!-- flèche vers la droite -->
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14m0 0l-6-6m6 6l-6 6" />
               </svg>
+              <!-- flèche vers la droite -->
             </a>
             <a class="btn ghost" href="#contact" data-i="hero.contact"
               >Me contacter</a
             >
-            <!-- s'ouvre dans un nouvel onglet -->
             <a
               class="btn ghost"
               href="https://github.com/Etweyze"
               target="_blank"
               rel="noopener"
             >
+              <!-- s'ouvre dans un nouvel onglet -->
               <!-- logo GitHub -->
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -325,8 +326,8 @@
         </div>
 
         <!-- Colonne de droite : Melina animée -->
-        <!-- --d = délai de l'animation d'apparition -->
         <div class="hero-visual reveal" style="--d: 0.15s">
+          <!-- --d = délai de l'animation d'apparition -->
           <div class="stage">
             <!--
             Canvas : zone de dessin où js/melina/ dessine Melina.
@@ -340,10 +341,10 @@
               aria-label="Melina, l'avatar animé du projet Melin'AI"
               data-ia="aria-label:stage.label"
             ></canvas>
-            <!-- bulle affichée quand elle fait coucou -->
             <div class="bubble stage-bubble" hidden data-i="stage.bubble">
               Salut ! Je suis Melina.
             </div>
+            <!-- bulle affichée quand elle fait coucou -->
           </div>
           <p class="stage-hint" data-i="stage.hint">
             Clique sur Melina pour la faire réagir
@@ -358,8 +359,8 @@
       <section class="block" id="a-propos">
         <div class="wrap">
           <div class="head reveal">
-            <!-- &lt; et &gt; affichent les signes < et > -->
             <span class="tag">&lt;about /&gt;</span>
+            <!-- &lt; et &gt; affichent les signes < et > -->
             <h2 data-i="about.h2">À propos</h2>
           </div>
 
@@ -389,8 +390,8 @@
 
             <!-- Colonne de droite : fiche d'infos + carte de code -->
             <div class="about-side">
-              <!-- "glowable" : halo qui suit la souris -->
               <ul class="facts glowable reveal" style="--d: 0.1s">
+                <!-- "glowable" : halo qui suit la souris -->
                 <li>
                   <span data-i="facts.edu">Formation</span
                   ><b data-i="facts.edu.v">BTS SIO · SLAM</b>
@@ -440,8 +441,8 @@
       </section>
 
       <!-- ---------- Compétences ---------- -->
-      <!-- "alt" = fond légèrement différent -->
       <section class="block alt" id="competences">
+        <!-- "alt" = fond légèrement différent -->
         <div class="wrap">
           <div class="head reveal">
             <span class="tag">&lt;skills /&gt;</span>
@@ -487,8 +488,8 @@
           <!-- Ce qu'il est en train d'apprendre -->
           <div class="learning reveal">
             <span data-i="skills.learn">En cours d'apprentissage</span>
-            <!-- &amp; affiche le signe & -->
             <span class="tagm">Git &amp; GitHub</span>
+            <!-- &amp; affiche le signe & -->
             <span class="tagm" data-i="skills.ai">IA locale (Ollama)</span>
           </div>
         </div>
@@ -626,15 +627,15 @@
               <!-- Mini-jeu : js/game/ dessine dans le canvas et remplit le score, les vies et le niveau -->
               <div class="visual">
                 <div class="arcade">
-                  <!-- tabindex="0" : le jeu peut recevoir le clavier -->
                   <canvas
                     id="game"
                     width="340"
                     height="255"
                     tabindex="0"
                   ></canvas>
-                  <!-- bandeau d'infos -->
+                  <!-- tabindex="0" : le jeu peut recevoir le clavier -->
                   <div class="hud">
+                    <!-- bandeau d'infos -->
                     <span>SCORE <span id="score">0</span></span>
                     <span id="lives" class="lives"></span>
                     <span id="lvl"></span>
@@ -678,10 +679,10 @@
                     target="_blank"
                     rel="noopener"
                   >
-                    <!-- icône « code » -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
                     </svg>
+                    <!-- icône « code » -->
                     <span data-i="p3.code">Voir le code</span>
                   </a>
                 </div>
@@ -755,13 +756,14 @@
 
       <!-- ---------- Contact ---------- -->
       <section class="block" id="contact">
-        <!-- deux colonnes : infos à gauche, formulaire à droite -->
         <div class="wrap contact">
+          <!-- deux colonnes : infos à gauche, formulaire à droite -->
+
           <div>
-            <!-- &nbsp; = espace insécable -->
             <h2 class="reveal" data-i="contact.h2">
               Vous cherchez un stagiaire motivé&nbsp;?
             </h2>
+            <!-- &nbsp; = espace insécable -->
             <p class="reveal" data-i="contact.p">
               Je suis disponible pour un stage en développement web ou logiciel.
               Écrivez-moi, je réponds rapidement.
@@ -792,7 +794,6 @@
                 <small>E-mail</small>
                 <div class="mail">
                   <strong id="email">delacourtmatteopro@gmail.com</strong>
-                  <!-- copie l'adresse (js/contact.js) -->
                   <button
                     class="btn ghost copy"
                     id="copy"
@@ -801,6 +802,7 @@
                   >
                     Copier
                   </button>
+                  <!-- copie l'adresse (js/contact.js) -->
                 </div>
               </div>
               <div class="row">
@@ -822,10 +824,10 @@
                   download
                   style="justify-self: start; width: max-content"
                 >
-                  <!-- flèche de téléchargement -->
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
                   </svg>
+                  <!-- flèche de téléchargement -->
                   <span data-i="contact.cv">Télécharger mon CV (PDF)</span>
                 </a>
               </div>
@@ -914,13 +916,13 @@
             >
               Envoyer
             </button>
-            <!-- message « envoyé » ou erreur, lu par les lecteurs d'écran -->
             <p
               class="cf-status"
               id="cf-status"
               role="status"
               aria-live="polite"
             ></p>
+            <!-- message « envoyé » ou erreur, lu par les lecteurs d'écran -->
           </form>
         </div>
       </section>
@@ -948,7 +950,6 @@
             </li>
           </ul>
           <a class="to-top" href="#top">
-            <!-- flèche vers le haut -->
             <svg
               viewBox="0 0 24 24"
               width="14"
@@ -962,12 +963,13 @@
             >
               <path d="M12 19V5m0 0l-6 6m6-6l6 6" />
             </svg>
+            <!-- flèche vers le haut -->
             <span data-i="foot.top">Retour en haut</span>
           </a>
         </div>
         <div class="copy-line">
-          <!-- l'année est mise à jour par js/main.js -->
           <span>© <span id="year">2026</span> Mattéo Delacourt</span>
+          <!-- l'année est mise à jour par js/main.js -->
           <code data-i="foot.made">fait main en HTML, CSS et JS</code>
         </div>
       </div>
@@ -990,8 +992,8 @@
         hidden
       >
         <div class="mai-head">
-          <!-- le visage est inséré ici par js/chat/ -->
           <span class="face"></span>
+          <!-- le visage est inséré ici par js/chat/ -->
           <div>
             <strong data-i="mai.title"
               >Melin'AI <span class="demo">DÉMO</span></strong
@@ -1008,10 +1010,10 @@
             ×
           </button>
         </div>
-        <!-- les messages s'affichent ici -->
         <div class="mai-log" id="mai-log" aria-live="polite"></div>
-        <!-- boutons de questions toutes prêtes -->
+        <!-- les messages s'affichent ici -->
         <div class="mai-chips" id="mai-chips"></div>
+        <!-- boutons de questions toutes prêtes -->
         <form class="mai-form" id="mai-form">
           <input
             id="mai-input"
