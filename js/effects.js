@@ -10,10 +10,16 @@ export function initScrollReveal() {
 
   // Petit décalage automatique entre éléments frères, pour qu'ils n'arrivent pas tous en même temps.
   items.forEach((item) => {
-    if (item.style.getPropertyValue('--d')) return; // un délai est déjà écrit dans le HTML : on le garde
-    const siblings = [...item.parentElement.children].filter((child) => child.classList.contains('reveal'));
-    const position = siblings.indexOf(item); // 0 pour le premier, 1 pour le deuxième…
-    if (position > 0) item.style.setProperty('--d', Math.min(position, 5) * 0.08 + 's'); // 0,08 s par rang, 0,4 s maximum
+    // un délai est déjà écrit dans le HTML : on le garde
+    if (item.style.getPropertyValue('--d')) return;
+    const siblings = [...item.parentElement.children].filter((child) =>
+      child.classList.contains('reveal'),
+    );
+    // 0 pour le premier, 1 pour le deuxième…
+    const position = siblings.indexOf(item);
+    // 0,08 s par rang, 0,4 s maximum
+    if (position > 0)
+      item.style.setProperty('--d', Math.min(position, 5) * 0.08 + 's');
   });
 
   // Vieux navigateur sans IntersectionObserver : on affiche tout directement.
@@ -27,11 +33,13 @@ export function initScrollReveal() {
     (entries, obs) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('in'); // le CSS fait alors apparaître l'élément
-        obs.unobserve(entry.target);      // une fois apparu, inutile de le surveiller encore
+        // le CSS fait alors apparaître l'élément
+        entry.target.classList.add('in');
+        // une fois apparu, inutile de le surveiller encore
+        obs.unobserve(entry.target);
       });
     },
-    { rootMargin: '0px 0px -2% 0px', threshold: 0 }
+    { rootMargin: '0px 0px -2% 0px', threshold: 0 },
   );
   items.forEach((item) => observer.observe(item));
 }
@@ -40,7 +48,8 @@ export function initScrollReveal() {
 export function initCardGlow() {
   document.querySelectorAll('.glowable').forEach((card) => {
     card.addEventListener('pointermove', (event) => {
-      const box = card.getBoundingClientRect(); // position et taille de la carte à l'écran
+      // position et taille de la carte à l'écran
+      const box = card.getBoundingClientRect();
       // Position de la souris DANS la carte (et non dans la page).
       card.style.setProperty('--mx', event.clientX - box.left + 'px');
       card.style.setProperty('--my', event.clientY - box.top + 'px');

@@ -35,7 +35,8 @@ export function t(fr, en) {
 function collectTranslatableItems() {
   // 1) Les textes : <p data-i="about.p3">…</p>
   document.querySelectorAll('[data-i]').forEach((element) => {
-    const key = element.dataset.i; // la valeur de data-i
+    // la valeur de data-i
+    const key = element.dataset.i;
     if (key in EN) {
       // On garde le HTML français d'origine pour pouvoir le remettre plus tard.
       textItems.push({ element, fr: element.innerHTML, en: EN[key] });
@@ -45,9 +46,15 @@ function collectTranslatableItems() {
   // 2) Les attributs : data-ia="placeholder:form.name.ph" ou plusieurs séparés par « ; »
   document.querySelectorAll('[data-ia]').forEach((element) => {
     element.dataset.ia.split(';').forEach((pair) => {
-      const [attribute, key] = pair.split(':'); // "placeholder" et "form.name.ph"
+      // "placeholder" et "form.name.ph"
+      const [attribute, key] = pair.split(':');
       if (key in EN) {
-        attributeItems.push({ element, attribute, fr: element.getAttribute(attribute), en: EN[key] });
+        attributeItems.push({
+          element,
+          attribute,
+          fr: element.getAttribute(attribute),
+          en: EN[key],
+        });
       }
     });
   });
@@ -74,7 +81,10 @@ function applyLang(lang) {
   // Le bouton de langue propose toujours l'AUTRE langue.
   const button = document.getElementById('lang-btn');
   button.textContent = t('EN', 'FR');
-  button.setAttribute('aria-label', t('Switch to English', 'Passer en français'));
+  button.setAttribute(
+    'aria-label',
+    t('Switch to English', 'Passer en français'),
+  );
 
   // On retient le choix pour la prochaine visite.
   writeStorage('lang', currentLang);

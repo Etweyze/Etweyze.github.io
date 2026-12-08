@@ -21,11 +21,16 @@ export function createCanvas(width, height) {
 
 /** État partagé : les autres fichiers le lisent (import { scene }) et le modifient. */
 export const scene = {
-  time: 0,        // horloge de la scène, en secondes (n'avance que si Melina est visible à l'écran)
-  scale: 0.4,     // échelle du canvas de travail par rapport au repère d'origine
-  canvas: null,   // le canvas de travail
-  ctx: null,      // son « crayon » : l'objet avec lequel on dessine (drawImage, translate…)
-  hasBlur: false, // le navigateur sait-il flouter dans un canvas ? (ctx.filter n'existe pas partout)
+  // horloge de la scène, en secondes (n'avance que si Melina est visible à l'écran)
+  time: 0,
+  // échelle du canvas de travail par rapport au repère d'origine
+  scale: 0.4,
+  // le canvas de travail
+  canvas: null,
+  // son « crayon » : l'objet avec lequel on dessine (drawImage, translate…)
+  ctx: null,
+  // le navigateur sait-il flouter dans un canvas ? (ctx.filter n'existe pas partout)
+  hasBlur: false,
 };
 
 /**
@@ -38,6 +43,8 @@ export function setupScene(width, height, scale) {
   scene.scale = scale;
   scene.canvas = createCanvas(width, height);
   scene.ctx = scene.canvas.getContext('2d');
-  scene.ctx.imageSmoothingQuality = 'high';      // lissage de qualité quand on redimensionne
-  scene.hasBlur = 'filter' in scene.ctx;         // Safari ancien : pas de flou, on garde juste la pulsation
+  // lissage de qualité quand on redimensionne
+  scene.ctx.imageSmoothingQuality = 'high';
+  // Safari ancien : pas de flou, on garde juste la pulsation
+  scene.hasBlur = 'filter' in scene.ctx;
 }

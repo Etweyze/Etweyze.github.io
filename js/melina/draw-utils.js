@@ -15,11 +15,20 @@ import { images, pieces } from './assets.js';
 export function drawPiece(name) {
   const piece = pieces[name];
   const image = images[name];
-  if (!image?.naturalWidth) return; // l'image n'est pas encore chargée : on ne dessine rien
+  // l'image n'est pas encore chargée : on ne dessine rien
+  if (!image?.naturalWidth) return;
   scene.ctx.drawImage(
     image,
-    0, 0, image.naturalWidth, image.naturalHeight, // on prend toute l'image
-    piece.x, piece.y, piece.width, piece.height    // et on la place à sa position, à sa taille d'origine
+    // on prend toute l'image
+    0,
+    0,
+    image.naturalWidth,
+    image.naturalHeight,
+    // et on la place à sa position, à sa taille d'origine
+    piece.x,
+    piece.y,
+    piece.width,
+    piece.height,
   );
 }
 
@@ -31,11 +40,20 @@ export function drawPiece(name) {
  */
 export function drawPieceRows(name, fromY, toY) {
   const image = images[name];
-  const ratio = image.naturalHeight / FRAME.height; // combien de pixels de l'image pour 1 pixel du cadre
+  // combien de pixels de l'image pour 1 pixel du cadre
+  const ratio = image.naturalHeight / FRAME.height;
   scene.ctx.drawImage(
     image,
-    0, fromY * ratio, image.naturalWidth, (toY - fromY) * ratio, // la bande, dans l'image
-    0, fromY, FRAME.width, toY - fromY                           // où la poser dans le cadre
+    // la bande, dans l'image
+    0,
+    fromY * ratio,
+    image.naturalWidth,
+    (toY - fromY) * ratio,
+    // où la poser dans le cadre
+    0,
+    fromY,
+    FRAME.width,
+    toY - fromY,
   );
 }
 
@@ -49,8 +67,14 @@ export function drawCanvasRows(source, fromY, toY) {
   const ratio = source.height / FRAME.height;
   scene.ctx.drawImage(
     source,
-    0, fromY * ratio, source.width, (toY - fromY) * ratio,
-    0, fromY, FRAME.width, toY - fromY
+    0,
+    fromY * ratio,
+    source.width,
+    (toY - fromY) * ratio,
+    0,
+    fromY,
+    FRAME.width,
+    toY - fromY,
   );
 }
 
@@ -69,13 +93,21 @@ export function createFadedCopy(name, fadeStart, fadeEnd, keepTop) {
   const ctx = copy.getContext('2d');
   const ratio = copy.height / FRAME.height;
 
-  ctx.drawImage(image, 0, 0); // on recopie l'image
+  // on recopie l'image
+  ctx.drawImage(image, 0, 0);
   // « destination-in » : l'image ne reste visible que là où le dégradé suivant est opaque.
   ctx.globalCompositeOperation = 'destination-in';
 
-  const gradient = ctx.createLinearGradient(0, fadeStart * ratio, 0, fadeEnd * ratio);
-  gradient.addColorStop(0, `rgba(0,0,0,${keepTop ? 1 : 0})`); // en haut du dégradé : opaque (tête) ou transparent (corps)
-  gradient.addColorStop(1, `rgba(0,0,0,${keepTop ? 0 : 1})`); // en bas : l'inverse
+  const gradient = ctx.createLinearGradient(
+    0,
+    fadeStart * ratio,
+    0,
+    fadeEnd * ratio,
+  );
+  // en haut du dégradé : opaque (tête) ou transparent (corps)
+  gradient.addColorStop(0, `rgba(0,0,0,${keepTop ? 1 : 0})`);
+  // en bas : l'inverse
+  gradient.addColorStop(1, `rgba(0,0,0,${keepTop ? 0 : 1})`);
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, copy.width, copy.height);
   return copy;

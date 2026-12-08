@@ -4,7 +4,13 @@
  * Ce fichier gère l'AFFICHAGE : ouvrir et fermer la fenêtre, afficher les messages, les boutons de questions.
  * Le contenu des réponses est dans knowledge.js, la recherche de la bonne réponse dans matcher.js.
  */
-import { BUTTON_COUNT, FALLBACKS, FAQ, GREETING, SURPRISE_IDS } from './knowledge.js';
+import {
+  BUTTON_COUNT,
+  FALLBACKS,
+  FAQ,
+  GREETING,
+  SURPRISE_IDS,
+} from './knowledge.js';
 import { findEntry } from './matcher.js';
 import { t } from '../i18n.js';
 import { melina } from '../melina/index.js';
@@ -15,21 +21,32 @@ export function initChat() {
   /* ---------------------------------------------------------------------------------------------
      1. Éléments de la page
      --------------------------------------------------------------------------------------------- */
-  const $ = (id) => document.getElementById(id); // raccourci : $('mai-panel') = document.getElementById('mai-panel')
-  const panel = $('mai-panel');       // la fenêtre du chat
-  const log = $('mai-log');           // la zone des messages
-  const chips = $('mai-chips');       // la rangée de boutons de questions
-  const teaser = $('mai-teaser');     // la petite bulle d'invitation
-  const launcher = $('mai-launch');   // le bouton rond qui ouvre le chat
-  const input = $('mai-input');       // le champ où l'on tape
+  // raccourci : $('mai-panel') = document.getElementById('mai-panel')
+  const $ = (id) => document.getElementById(id);
+  // la fenêtre du chat
+  const panel = $('mai-panel');
+  // la zone des messages
+  const log = $('mai-log');
+  // la rangée de boutons de questions
+  const chips = $('mai-chips');
+  // la petite bulle d'invitation
+  const teaser = $('mai-teaser');
+  // le bouton rond qui ouvre le chat
+  const launcher = $('mai-launch');
+  // le champ où l'on tape
+  const input = $('mai-input');
 
   // Le visage de Melina : on copie le modèle <template> à tous les endroits marqués « .face ».
   const faceHtml = $('mai-face').innerHTML;
-  document.querySelectorAll('.mai .face').forEach((element) => { element.outerHTML = faceHtml; });
+  document.querySelectorAll('.mai .face').forEach((element) => {
+    element.outerHTML = faceHtml;
+  });
 
   const reducedMotion = prefersReducedMotion();
-  let fallbackIndex = 0;  // quelle réponse « je ne sais pas » donner (on les alterne)
-  let hasGreeted = false; // le message de bienvenue n'est affiché qu'une fois
+  // quelle réponse « je ne sais pas » donner (on les alterne)
+  let fallbackIndex = 0;
+  // le message de bienvenue n'est affiché qu'une fois
+  let hasGreeted = false;
 
   /* ---------------------------------------------------------------------------------------------
      2. Messages
@@ -44,9 +61,11 @@ export function initChat() {
   function addMessage(text, who) {
     const bubble = document.createElement('div');
     bubble.className = 'msg ' + who;
-    bubble.textContent = text; // textContent (et non innerHTML) : le texte tapé n'est jamais interprété comme du HTML
+    // textContent (et non innerHTML) : le texte tapé n'est jamais interprété comme du HTML
+    bubble.textContent = text;
     log.appendChild(bubble);
-    log.scrollTop = log.scrollHeight; // on fait défiler vers le bas pour voir le dernier message
+    // on fait défiler vers le bas pour voir le dernier message
+    log.scrollTop = log.scrollHeight;
     return bubble;
   }
 
@@ -57,18 +76,22 @@ export function initChat() {
    */
   function reply(text, { mood = 'happy', spin = false, gesture = null } = {}) {
     const bubble = addMessage('', 'bot');
-    bubble.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; // les trois petits points animés
+    // les trois petits points animés
+    bubble.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
     log.scrollTop = log.scrollHeight;
 
     // Délai avant la réponse : plus le texte est long, plus c'est long (entre 0,6 s et 1,5 s).
     const delay = reducedMotion ? 0 : 600 + Math.min(text.length * 6, 900);
     setTimeout(() => {
-      bubble.textContent = text; // les points sont remplacés par le texte
+      // les points sont remplacés par le texte
+      bubble.textContent = text;
       log.scrollTop = log.scrollHeight;
 
       // Melina (sur la page) réagit à sa propre réponse.
-      melina.setGhostMood(mood, 2.2);                    // humeur des petits fantômes
-      melina.talk(Math.min(5, 0.8 + text.length / 24));  // sa bouche bouge pendant qu'elle « parle »
+      // humeur des petits fantômes
+      melina.setGhostMood(mood, 2.2);
+      // sa bouche bouge pendant qu'elle « parle »
+      melina.talk(Math.min(5, 0.8 + text.length / 24));
       if (spin) melina.spinGhosts();
       if (gesture) melina.gesture(gesture);
     }, delay);
@@ -77,13 +100,19 @@ export function initChat() {
   /** Le visiteur pose une question (en tapant ou avec un bouton). */
   function ask(text) {
     const question = text.trim();
-    if (!question) return; // champ vide : on ignore
+    // champ vide : on ignore
+    if (!question) return;
     addMessage(question, 'me');
 
     const entry = findEntry(question);
     if (entry) {
-      const answer = pickRandom(entry.answers); // s'il y a plusieurs réponses, on en prend une au hasard
-      reply(t(answer.fr, answer.en), { mood: entry.mood, spin: entry.spin, gesture: entry.gesture });
+      // s'il y a plusieurs réponses, on en prend une au hasard
+      const answer = pickRandom(entry.answers);
+      reply(t(answer.fr, answer.en), {
+        mood: entry.mood,
+        spin: entry.spin,
+        gesture: entry.gesture,
+      });
     } else {
       // Rien de reconnu : on alterne les réponses de secours.
       const fallback = FALLBACKS[fallbackIndex++ % FALLBACKS.length];
@@ -106,13 +135,16 @@ export function initChat() {
 
   /** (Re)construit la rangée de boutons, dans la langue actuelle. */
   function buildChips() {
-    chips.innerHTML = ''; // on vide la rangée
+    // on vide la rangée
+    chips.innerHTML = '';
 
     // Les premières questions de la FAQ.
-    FAQ.filter((entry) => entry.question).slice(0, BUTTON_COUNT).forEach((entry) => {
-      const label = t(entry.question.fr, entry.question.en);
-      createChip(label, () => ask(label));
-    });
+    FAQ.filter((entry) => entry.question)
+      .slice(0, BUTTON_COUNT)
+      .forEach((entry) => {
+        const label = t(entry.question.fr, entry.question.en);
+        createChip(label, () => ask(label));
+      });
 
     // Bouton « Surprends-moi » : pose une question au hasard parmi une liste.
     createChip(t('Surprends-moi', 'Surprise me'), () => {
@@ -121,7 +153,8 @@ export function initChat() {
     });
   }
   buildChips();
-  document.addEventListener('langchange', buildChips); // les boutons suivent la langue
+  // les boutons suivent la langue
+  document.addEventListener('langchange', buildChips);
 
   /* ---------------------------------------------------------------------------------------------
      4. Ouvrir et fermer la fenêtre
@@ -131,27 +164,32 @@ export function initChat() {
   function openChat() {
     panel.hidden = false;
     teaser.hidden = true;
-    teaser.dataset.off = '1'; // la bulle d'invitation ne reviendra plus
+    // la bulle d'invitation ne reviendra plus
+    teaser.dataset.off = '1';
     launcher.hidden = true;
     if (!hasGreeted) {
       hasGreeted = true;
-      reply(t(GREETING.fr, GREETING.en), { mood: 'happy' }); // message de bienvenue
+      // message de bienvenue
+      reply(t(GREETING.fr, GREETING.en), { mood: 'happy' });
     }
-    input.focus({ preventScroll: true }); // le curseur est directement dans le champ
+    // le curseur est directement dans le champ
+    input.focus({ preventScroll: true });
   }
 
   /** Ferme le chat. */
   function closeChat() {
     panel.hidden = true;
     launcher.hidden = false;
-    launcher.focus(); // on rend le focus au bouton rond (utile au clavier)
+    // on rend le focus au bouton rond (utile au clavier)
+    launcher.focus();
   }
 
   launcher.addEventListener('click', openChat);
   teaser.addEventListener('click', openChat);
   $('mai-close').addEventListener('click', closeChat);
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !panel.hidden) closeChat(); // la touche Échap ferme la fenêtre
+    // la touche Échap ferme la fenêtre
+    if (event.key === 'Escape' && !panel.hidden) closeChat();
   });
 
   // Croix de la bulle d'invitation : on la ferme sans ouvrir le chat (stopPropagation évite le clic sur la bulle).
@@ -168,11 +206,15 @@ export function initChat() {
 
   // Envoi du formulaire du chat (touche Entrée ou bouton).
   $('mai-form').addEventListener('submit', (event) => {
-    event.preventDefault(); // pas de rechargement de page
+    // pas de rechargement de page
+    event.preventDefault();
     ask(input.value);
-    input.value = ''; // on vide le champ
+    // on vide le champ
+    input.value = '';
   });
 
   // Les boutons « Essayer la démo » de la page ouvrent aussi le chat.
-  document.querySelectorAll('[data-open-mai]').forEach((button) => button.addEventListener('click', openChat));
+  document
+    .querySelectorAll('[data-open-mai]')
+    .forEach((button) => button.addEventListener('click', openChat));
 }

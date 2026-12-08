@@ -7,35 +7,58 @@
  *   - cligne des yeux, change d'humeur, et fait parfois un tour sur lui-même ;
  *   - participe de temps en temps à un petit jeu : orbite, poursuite ou cache-cache.
  */
-import { GHOSTS, GHOST_MOODS, GHOST_RANDOM_MOODS, GHOST_REFERENCE_HEIGHT, GHOST_TAIL, SCENE, SIDE_PAD, FRAME, TOP_PAD } from './config.js';
+import {
+  GHOSTS,
+  GHOST_MOODS,
+  GHOST_RANDOM_MOODS,
+  GHOST_REFERENCE_HEIGHT,
+  GHOST_TAIL,
+  SCENE,
+  SIDE_PAD,
+  FRAME,
+  TOP_PAD,
+} from './config.js';
 import { createCanvas, scene } from './scene.js';
 import { images, scales } from './assets.js';
 import { pickRandom, randomBetween } from '../utils.js';
 
 // Les 8 images de rotation d'un fantôme, dans l'ordre d'un tour complet (on revient à l'image 0 à la fin).
 const SPIN_FRAMES = [0, 1, 2, 3, 4, 5, 6, 7, 0];
-const SPIN_STEP = 0.11; // durée d'une image du tour, en secondes (un tour complet dure environ 1 s)
+// durée d'une image du tour, en secondes (un tour complet dure environ 1 s)
+const SPIN_STEP = 0.11;
 
 /** Humeur et clignement de chaque fantôme (un objet par fantôme, dans le même ordre que GHOSTS). */
 const looks = GHOSTS.map(() => ({
-  mood: 'neutral',                      // humeur actuelle
-  moodUntil: 0,                         // jusqu'à quand on la garde
-  forced: false,                        // vrai si elle a été imposée de l'extérieur (donc pas de changement au hasard)
-  nextMood: randomBetween(4, 9),        // prochain changement d'humeur au hasard
-  blinkUntil: 0,                        // fin du clignement en cours
-  nextBlink: randomBetween(1.5, 4),     // prochain clignement
-  spinStart: -1,                        // début du tour en cours (-1 = pas de tour)
-  nextSpin: randomBetween(6, 14),       // prochain tour sur lui-même
+  // humeur actuelle
+  mood: 'neutral',
+  // jusqu'à quand on la garde
+  moodUntil: 0,
+  // vrai si elle a été imposée de l'extérieur (donc pas de changement au hasard)
+  forced: false,
+  // prochain changement d'humeur au hasard
+  nextMood: randomBetween(4, 9),
+  // fin du clignement en cours
+  blinkUntil: 0,
+  // prochain clignement
+  nextBlink: randomBetween(1.5, 4),
+  // début du tour en cours (-1 = pas de tour)
+  spinStart: -1,
+  // prochain tour sur lui-même
+  nextSpin: randomBetween(6, 14),
 }));
 
 /** Position et vitesse de chaque fantôme dans la scène. */
 const bodies = GHOSTS.map((ghost) => ({
   x: ghost.x,
   y: ghost.y,
-  vx: 0,         // vitesse horizontale
-  vy: 0,         // vitesse verticale
-  inFront: false, // vrai = dessiné devant Melina (pendant l'orbite par exemple)
-  calm: 1,       // 1 = mouvement normal, moins = flotte plus doucement
+  // vitesse horizontale
+  vx: 0,
+  // vitesse verticale
+  vy: 0,
+  // vrai = dessiné devant Melina (pendant l'orbite par exemple)
+  inFront: false,
+  // 1 = mouvement normal, moins = flotte plus doucement
+  calm: 1,
 }));
 
 /** Petit jeu en cours entre les fantômes. */
@@ -50,12 +73,16 @@ const CENTER_X = SIDE_PAD + FRAME.width / 2;
  */
 function getFrameName(ghost, look, time) {
   // Un tour sur lui-même démarre quand c'est l'heure et que le fantôme n'est pas occupé à autre chose.
-  if (look.spinStart < 0 && time >= look.nextSpin && time >= look.moodUntil) look.spinStart = time;
+  if (look.spinStart < 0 && time >= look.nextSpin && time >= look.moodUntil)
+    look.spinStart = time;
 
   if (look.spinStart >= 0) {
-    const step = Math.floor((time - look.spinStart) / SPIN_STEP); // à quelle image du tour on en est
-    if (step < SPIN_FRAMES.length) return `${ghost.id}_spin_${SPIN_FRAMES[step]}`;
-    look.spinStart = -1; // tour terminé : on prévoit le suivant dans 10 à 20 secondes
+    // à quelle image du tour on en est
+    const step = Math.floor((time - look.spinStart) / SPIN_STEP);
+    if (step < SPIN_FRAMES.length)
+      return `${ghost.id}_spin_${SPIN_FRAMES[step]}`;
+    // tour terminé : on prévoit le suivant dans 10 à 20 secondes
+    look.spinStart = -1;
     look.nextSpin = time + randomBetween(10, 20);
   }
 
@@ -76,7 +103,8 @@ function getFrameName(ghost, look, time) {
     look.blinkUntil = time + 0.14;
     look.nextBlink = time + randomBetween(2.5, 5.5);
   }
-  const isBlinking = time < look.blinkUntil && look.mood !== 'sleepy' && look.mood !== 'happy';
+  const isBlinking =
+    time < look.blinkUntil && look.mood !== 'sleepy' && look.mood !== 'happy';
 
   return `${ghost.id}_mood_${GHOST_MOODS[isBlinking ? 'blink' : look.mood]}`;
 }
@@ -90,17 +118,23 @@ function getTarget(index, time) {
 
   if (game.name === 'orbit') {
     // Les trois fantômes tournent en cercle autour de Melina, régulièrement répartis.
-    const angle = (time - game.start) * 1.3 + (index * 2 * Math.PI) / GHOSTS.length;
+    const angle =
+      (time - game.start) * 1.3 + (index * 2 * Math.PI) / GHOSTS.length;
     return {
       x: CENTER_X + 520 * Math.cos(angle),
       y: 760 + 260 * Math.sin(angle),
-      inFront: Math.sin(angle) > 0.15, // quand ils passent « devant » elle, on les dessine par-dessus
+      // quand ils passent « devant » elle, on les dessine par-dessus
+      inFront: Math.sin(angle) > 0.15,
     };
   }
   if (game.name === 'chase' && index < 2) {
     // Les deux premiers se courent après en dessinant un huit (le troisième regarde).
     const u = (time - game.start) * 1.6 - index * 0.55;
-    return { x: CENTER_X + 470 * Math.sin(u), y: 760 + 230 * Math.sin(2 * u), inFront: Math.cos(u) > 0 };
+    return {
+      x: CENTER_X + 470 * Math.sin(u),
+      y: 760 + 230 * Math.sin(2 * u),
+      inFront: Math.cos(u) > 0,
+    };
   }
   if (game.name === 'hide' && index === game.who) {
     // Cache-cache : le fantôme choisi se cache derrière Melina, puis jette un œil sur le côté.
@@ -108,7 +142,8 @@ function getTarget(index, time) {
     if (progress < 0.55) return { x: CENTER_X, y: 760, calm: 0.6 };
     return { x: CENTER_X + (index === 1 ? 300 : -300), y: 560, calm: 0.6 };
   }
-  return { x: ghost.x, y: ghost.y }; // par défaut : sa place d'origine
+  // par défaut : sa place d'origine
+  return { x: ghost.x, y: ghost.y };
 }
 
 /** Lance de temps en temps un petit jeu entre les fantômes. */
@@ -118,15 +153,24 @@ function updateGame(time) {
     game.name = null;
     game.nextAt = time + randomBetween(25, 50);
   }
-  if (game.name || time < game.nextAt) return; // un jeu est en cours, ou ce n'est pas encore l'heure
+  // un jeu est en cours, ou ce n'est pas encore l'heure
+  if (game.name || time < game.nextAt) return;
 
   const name = pickRandom(['orbit', 'chase', 'hide']);
-  Object.assign(game, { name, start: time, duration: name === 'hide' ? 4.5 : 5.5, who: Math.floor(Math.random() * GHOSTS.length) });
-  if (name === 'hide') setGhostMood('shy', 2.5, GHOSTS[game.who].id); // le fantôme qui se cache est timide
-  else setGhostMood('laugh', game.duration);                          // les autres rient
+  Object.assign(game, {
+    name,
+    start: time,
+    duration: name === 'hide' ? 4.5 : 5.5,
+    who: Math.floor(Math.random() * GHOSTS.length),
+  });
+  // le fantôme qui se cache est timide
+  if (name === 'hide') setGhostMood('shy', 2.5, GHOSTS[game.who].id);
+  // les autres rient
+  else setGhostMood('laugh', game.duration);
 }
 
-let lastTime = null; // l'heure du dernier calcul, pour savoir combien de temps s'est écoulé
+// l'heure du dernier calcul, pour savoir combien de temps s'est écoulé
+let lastTime = null;
 
 /**
  * Fait avancer les fantômes d'un petit pas de temps (à appeler à chaque image).
@@ -134,7 +178,8 @@ let lastTime = null; // l'heure du dernier calcul, pour savoir combien de temps 
  */
 export function updateGhosts(time) {
   // dt = temps écoulé depuis la dernière image (plafonné à 0,05 s pour éviter les sauts après une pause).
-  const dt = lastTime === null ? 0 : Math.min(0.05, Math.max(0, time - lastTime));
+  const dt =
+    lastTime === null ? 0 : Math.min(0.05, Math.max(0, time - lastTime));
   lastTime = time;
   if (!dt) return;
 
@@ -157,17 +202,33 @@ export function updateGhosts(time) {
     const ghost = GHOSTS[index];
     const marginX = ghost.height * 0.55 + 40;
     const marginY = ghost.height * 0.5 + ghost.bob + 40;
-    if (body.x < marginX) { body.x = marginX; body.vx = Math.max(0, body.vx); }
-    if (body.x > SCENE.width - marginX) { body.x = SCENE.width - marginX; body.vx = Math.min(0, body.vx); }
-    if (body.y < -TOP_PAD + marginY) { body.y = -TOP_PAD + marginY; body.vy = Math.max(0, body.vy); }
-    if (body.y > FRAME.height - marginY) { body.y = FRAME.height - marginY; body.vy = Math.min(0, body.vy); }
+    if (body.x < marginX) {
+      body.x = marginX;
+      body.vx = Math.max(0, body.vx);
+    }
+    if (body.x > SCENE.width - marginX) {
+      body.x = SCENE.width - marginX;
+      body.vx = Math.min(0, body.vx);
+    }
+    if (body.y < -TOP_PAD + marginY) {
+      body.y = -TOP_PAD + marginY;
+      body.vy = Math.max(0, body.vy);
+    }
+    if (body.y > FRAME.height - marginY) {
+      body.y = FRAME.height - marginY;
+      body.vy = Math.min(0, body.vy);
+    }
   });
 }
 
 /** Les trois fantômes sautent de joie, l'un après l'autre (appelé quand Melina fait coucou ou saute). */
 export function makeGhostsJump() {
   // Une impulsion vers le haut (vitesse négative = vers le haut), décalée de 0,12 s entre chaque fantôme.
-  bodies.forEach((body, index) => setTimeout(() => { body.vy -= 650; }, index * 120));
+  bodies.forEach((body, index) =>
+    setTimeout(() => {
+      body.vy -= 650;
+    }, index * 120),
+  );
   setGhostMood('happy', 2);
 }
 
@@ -180,13 +241,19 @@ export function makeGhostsJump() {
 export function setGhostMood(mood, seconds = 2, id = null) {
   GHOSTS.forEach((ghost, index) => {
     if (id && ghost.id !== id) return;
-    Object.assign(looks[index], { mood: GHOST_MOODS[mood] === undefined ? 'neutral' : mood, moodUntil: scene.time + seconds, forced: true });
+    Object.assign(looks[index], {
+      mood: GHOST_MOODS[mood] === undefined ? 'neutral' : mood,
+      moodUntil: scene.time + seconds,
+      forced: true,
+    });
   });
 }
 
 /** Fait faire un tour sur lui-même à chaque fantôme. */
 export function spinGhosts() {
-  looks.forEach((look) => { look.spinStart = scene.time; });
+  looks.forEach((look) => {
+    look.spinStart = scene.time;
+  });
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -211,21 +278,47 @@ const waveCtx = waveCanvas.getContext('2d');
  */
 function makeWavyGhost(image, width, height, time, phase, margin) {
   sourceCtx.clearRect(0, 0, sourceCanvas.width, sourceCanvas.height);
-  sourceCtx.drawImage(image, 0, 0, width, height); // on redimensionne l'image à la taille voulue
+  // on redimensionne l'image à la taille voulue
+  sourceCtx.drawImage(image, 0, 0, width, height);
   waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
 
   // Le haut du corps ne bouge pas : on le recopie tel quel.
   const tailTop = Math.round(height * GHOST_TAIL.start);
-  waveCtx.drawImage(sourceCanvas, 0, 0, width, tailTop, margin, 0, width, tailTop);
+  waveCtx.drawImage(
+    sourceCanvas,
+    0,
+    0,
+    width,
+    tailTop,
+    margin,
+    0,
+    width,
+    tailTop,
+  );
 
   // Le bas (la queue) est recopié par rangées de 2 pixels, chacune décalée de côté :
   // plus on descend, plus le décalage est grand et en retard, ce qui donne une ondulation.
   for (let y = tailTop; y < height; y += 2) {
-    const depth = (y - tailTop) / (height - tailTop); // 0 au début de la queue, 1 au bout
-    const angle = (2 * Math.PI * time) / GHOST_TAIL.period + phase - GHOST_TAIL.lag * depth;
-    const offsetX = GHOST_TAIL.amplitude * width * Math.pow(depth, 1.4) * Math.sin(angle); // décalage de la rangée
-    const narrow = 1 - 0.18 * depth * (0.5 - 0.5 * Math.cos(2 * angle));                  // léger rétrécissement (perspective)
-    waveCtx.drawImage(sourceCanvas, 0, y, width, 2, margin + offsetX + (width - width * narrow) / 2, y, width * narrow, 2);
+    // 0 au début de la queue, 1 au bout
+    const depth = (y - tailTop) / (height - tailTop);
+    const angle =
+      (2 * Math.PI * time) / GHOST_TAIL.period + phase - GHOST_TAIL.lag * depth;
+    // décalage de la rangée
+    const offsetX =
+      GHOST_TAIL.amplitude * width * Math.pow(depth, 1.4) * Math.sin(angle);
+    // léger rétrécissement (perspective)
+    const narrow = 1 - 0.18 * depth * (0.5 - 0.5 * Math.cos(2 * angle));
+    waveCtx.drawImage(
+      sourceCanvas,
+      0,
+      y,
+      width,
+      2,
+      margin + offsetX + (width - width * narrow) / 2,
+      y,
+      width * narrow,
+      2,
+    );
   }
   return waveCanvas;
 }
@@ -241,36 +334,74 @@ export function drawGhosts(inFront) {
 
   GHOSTS.forEach((ghost, index) => {
     const body = bodies[index];
-    if (body.inFront !== inFront) return; // ce fantôme est dans l'autre couche
+    // ce fantôme est dans l'autre couche
+    if (body.inFront !== inFront) return;
 
     const image = images[getFrameName(ghost, looks[index], scene.time)];
-    if (!image?.naturalWidth) return; // pas encore chargé
+    // pas encore chargé
+    if (!image?.naturalWidth) return;
 
     // Taille à l'écran : la hauteur voulue, et la largeur qui garde les proportions de l'image.
-    const height = (ghost.height * (image.naturalHeight / scales.ghosts)) / GHOST_REFERENCE_HEIGHT;
+    const height =
+      (ghost.height * (image.naturalHeight / scales.ghosts)) /
+      GHOST_REFERENCE_HEIGHT;
     const width = (image.naturalWidth * height) / image.naturalHeight;
-    const widthPx = Math.round(width * scale);   // en pixels du canvas de travail
+    // en pixels du canvas de travail
+    const widthPx = Math.round(width * scale);
     const heightPx = Math.round(height * scale);
 
     // Variables du flottement : u avance avec le temps, k adoucit le mouvement (cache-cache).
     const u = (2 * Math.PI * scene.time) / ghost.period + ghost.phase;
     const k = body.calm;
-    const wavy = makeWavyGhost(image, widthPx, heightPx, scene.time, ghost.phase, margin);
+    const wavy = makeWavyGhost(
+      image,
+      widthPx,
+      heightPx,
+      scene.time,
+      ghost.phase,
+      margin,
+    );
     const wavyWidth = widthPx + 2 * margin;
 
     ctx.save();
     // On place le fantôme : sa position, plus un petit flottement (haut/bas et gauche/droite).
-    ctx.translate(body.x + 6 * k * Math.sin(u * 0.5), body.y + ghost.bob * k * Math.sin(u));
+    ctx.translate(
+      body.x + 6 * k * Math.sin(u * 0.5),
+      body.y + ghost.bob * k * Math.sin(u),
+    );
     // On l'incline : balancement naturel + penché dans le sens où il vole (limité à ±0,25 rad).
-    ctx.rotate(((ghost.tilt * Math.PI) / 180) * Math.sin(u + 0.9) * k + Math.max(-0.25, Math.min(0.25, body.vx / 4000)));
-    ctx.drawImage(wavy, 0, 0, wavyWidth, heightPx, -wavyWidth / scale / 2, -height / 2, wavyWidth / scale, height);
+    ctx.rotate(
+      ((ghost.tilt * Math.PI) / 180) * Math.sin(u + 0.9) * k +
+        Math.max(-0.25, Math.min(0.25, body.vx / 4000)),
+    );
+    ctx.drawImage(
+      wavy,
+      0,
+      0,
+      wavyWidth,
+      heightPx,
+      -wavyWidth / scale / 2,
+      -height / 2,
+      wavyWidth / scale,
+      height,
+    );
 
     // Lueur néon qui pulse (seulement si le navigateur sait flouter).
     if (scene.hasBlur) {
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = 0.18 + 0.22 * (0.5 + 0.5 * Math.sin(u * 1.3));
       ctx.filter = `blur(${9 * scale}px)`;
-      ctx.drawImage(wavy, 0, 0, wavyWidth, heightPx, -wavyWidth / scale / 2, -height / 2, wavyWidth / scale, height);
+      ctx.drawImage(
+        wavy,
+        0,
+        0,
+        wavyWidth,
+        heightPx,
+        -wavyWidth / scale / 2,
+        -height / 2,
+        wavyWidth / scale,
+        height,
+      );
     }
     ctx.restore();
   });

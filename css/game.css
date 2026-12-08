@@ -3,117 +3,173 @@
    ============================================================================ */
 /* Cadre du mini-jeu (proportions 4/3) */
 .arcade {
-  width: 100%;  /* largeur */
-  max-width: 360px;  /* largeur maximale */
-  aspect-ratio: 4 / 3;  /* proportions largeur / hauteur */
-  border-radius: 14px;  /* coins arrondis */
-  background: var(--code-bg);  /* fond (couleur, dégradé ou image) */
-  position: relative;  /* reste à sa place, sert de repère aux enfants */
-  overflow: hidden;  /* ce qui dépasse du bloc (caché ou défilant) */
-  box-shadow: var(--shadow);  /* ombre autour du bloc */
-  border: 1px solid rgba(255, 255, 255, .06);  /* bordure (épaisseur, style, couleur) */
+  /* largeur */
+  width: 100%;
+  /* largeur maximale */
+  max-width: 360px;
+  /* proportions largeur / hauteur */
+  aspect-ratio: 4 / 3;
+  /* coins arrondis */
+  border-radius: 14px;
+  /* fond (couleur, dégradé ou image) */
+  background: var(--code-bg);
+  /* reste à sa place, sert de repère aux enfants */
+  position: relative;
+  /* ce qui dépasse du bloc (caché ou défilant) */
+  overflow: hidden;
+  /* ombre autour du bloc */
+  box-shadow: var(--shadow);
+  /* bordure (épaisseur, style, couleur) */
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* Zone de dessin du jeu ; le défilement vertical reste possible au doigt */
 .arcade canvas {
-  width: 100%;  /* largeur */
-  height: 100%;  /* hauteur */
-  display: block;  /* l'élément prend toute la largeur */
-  touch-action: pan-y;  /* gestes tactiles autorisés */
-  cursor: crosshair;  /* curseur en croix (zone de jeu) */
+  /* largeur */
+  width: 100%;
+  /* hauteur */
+  height: 100%;
+  /* l'élément prend toute la largeur */
+  display: block;
+  /* gestes tactiles autorisés */
+  touch-action: pan-y;
+  /* curseur en croix (zone de jeu) */
+  cursor: crosshair;
 }
 
 /* Contour quand le jeu a le focus clavier */
 .arcade canvas:focus-visible {
-  outline: 2px solid var(--code-key);  /* contour (utilisé pour le focus au clavier) */
-  outline-offset: -2px;  /* distance entre le contour et le bloc */
+  /* contour (utilisé pour le focus au clavier) */
+  outline: 2px solid var(--code-key);
+  /* distance entre le contour et le bloc */
+  outline-offset: -2px;
 }
 
 /* Cœurs des vies restantes (rouge) */
 .lives {
-  color: #ff6b6b;  /* couleur du texte */
-  letter-spacing: 2px;  /* espace entre les lettres */
+  /* couleur du texte */
+  color: #ff6b6b;
+  /* espace entre les lettres */
+  letter-spacing: 2px;
 }
 
 /* Écran de départ / de fin posé par-dessus le jeu */
 .overlay {
-  position: absolute;  /* placé librement dans le bloc parent */
-  inset: 0;  /* distance aux 4 bords (haut, droite, bas, gauche) */
-  display: flex;  /* les enfants se rangent en ligne (flexbox) */
-  flex-direction: column;  /* sens du rangement des enfants */
-  align-items: center;  /* alignement vertical des enfants */
-  justify-content: center;  /* alignement horizontal des enfants */
-  gap: 8px;  /* espace entre les enfants */
-  padding: 16px;  /* espace à l'intérieur du bloc */
-  text-align: center;  /* alignement du texte */
-  background: rgba(6, 11, 23, .76);  /* fond (couleur, dégradé ou image) */
-  color: var(--code-ink);  /* couleur du texte */
+  /* placé librement dans le bloc parent */
+  position: absolute;
+  /* distance aux 4 bords (haut, droite, bas, gauche) */
+  inset: 0;
+  /* les enfants se rangent en ligne (flexbox) */
+  display: flex;
+  /* sens du rangement des enfants */
+  flex-direction: column;
+  /* alignement vertical des enfants */
+  align-items: center;
+  /* alignement horizontal des enfants */
+  justify-content: center;
+  /* espace entre les enfants */
+  gap: 8px;
+  /* espace à l'intérieur du bloc */
+  padding: 16px;
+  /* alignement du texte */
+  text-align: center;
+  /* fond (couleur, dégradé ou image) */
+  background: rgba(6, 11, 23, 0.76);
+  /* couleur du texte */
+  color: var(--code-ink);
 }
 
 /* Titre de cet écran */
 .ov-title {
-  margin: 0;  /* espace extérieur autour du bloc */
-  font-family: var(--display);  /* police utilisée */
-  font-weight: 700;  /* épaisseur du texte */
-  font-size: 17px;  /* taille du texte */
-  text-wrap: balance;  /* répartition du texte sur les lignes */
+  /* espace extérieur autour du bloc */
+  margin: 0;
+  /* police utilisée */
+  font-family: var(--display);
+  /* épaisseur du texte */
+  font-weight: 700;
+  /* taille du texte */
+  font-size: 17px;
+  /* répartition du texte sur les lignes */
+  text-wrap: balance;
 }
 
 /* Sous-titre (score, règles) */
 .ov-sub {
-  margin: 0;  /* espace extérieur autour du bloc */
-  font-size: 13px;  /* taille du texte */
-  color: var(--code-key);  /* couleur du texte */
-  font-variant-numeric: tabular-nums;  /* chiffres de même largeur (colonnes alignées) */
+  /* espace extérieur autour du bloc */
+  margin: 0;
+  /* taille du texte */
+  font-size: 13px;
+  /* couleur du texte */
+  color: var(--code-key);
+  /* chiffres de même largeur (colonnes alignées) */
+  font-variant-numeric: tabular-nums;
 }
 
 /* Sous-titre vide : on le cache */
 .ov-sub:empty {
-  display: none;  /* l'élément est caché */
+  /* l'élément est caché */
+  display: none;
 }
 
 /* Bouton Jouer / Rejouer */
 .overlay .btn {
-  padding: 9px 22px;  /* espace à l'intérieur du bloc */
-  margin-top: 4px;  /* espace extérieur en haut */
+  /* espace à l'intérieur du bloc */
+  padding: 9px 22px;
+  /* espace extérieur en haut */
+  margin-top: 4px;
 }
 
 /* Rappel des commandes (souris, doigt, flèches) */
 .ov-hint {
-  margin: 0;  /* espace extérieur autour du bloc */
-  font-family: var(--mono);  /* police utilisée */
-  font-size: 11px;  /* taille du texte */
-  color: var(--code-dim);  /* couleur du texte */
+  /* espace extérieur autour du bloc */
+  margin: 0;
+  /* police utilisée */
+  font-family: var(--mono);
+  /* taille du texte */
+  font-size: 11px;
+  /* couleur du texte */
+  color: var(--code-dim);
 }
 
 /* Bandeau du haut : score, vies, niveau */
 .arcade .hud {
-  position: absolute;  /* placé librement dans le bloc parent */
-  top: 10px;  /* distance par rapport au haut */
-  left: 12px;  /* distance par rapport à la gauche */
-  right: 12px;  /* distance par rapport à la droite */
-  display: flex;  /* les enfants se rangent en ligne (flexbox) */
-  justify-content: space-between;  /* alignement horizontal des enfants */
-  font-family: var(--mono);  /* police utilisée */
-  font-size: 11px;  /* taille du texte */
-  color: var(--code-dim);  /* couleur du texte */
+  /* placé librement dans le bloc parent */
+  position: absolute;
+  /* distance par rapport au haut */
+  top: 10px;
+  /* distance par rapport à la gauche */
+  left: 12px;
+  /* distance par rapport à la droite */
+  right: 12px;
+  /* les enfants se rangent en ligne (flexbox) */
+  display: flex;
+  /* alignement horizontal des enfants */
+  justify-content: space-between;
+  /* police utilisée */
+  font-family: var(--mono);
+  /* taille du texte */
+  font-size: 11px;
+  /* couleur du texte */
+  color: var(--code-dim);
 }
 
 /* Très petits écrans */
 @media (max-width: 520px) {
   /* Titre de cet écran */
   .ov-title {
-    font-size: 15px;  /* taille du texte */
+    /* taille du texte */
+    font-size: 15px;
   }
 
   /* Sous-titre (score, règles) */
   .ov-sub {
-    font-size: 11.5px;  /* taille du texte */
+    /* taille du texte */
+    font-size: 11.5px;
   }
 
   /* Écran de départ / de fin posé par-dessus le jeu */
   .overlay {
-    gap: 6px;  /* espace entre les enfants */
+    /* espace entre les enfants */
+    gap: 6px;
   }
-
 }

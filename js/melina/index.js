@@ -12,9 +12,18 @@ import { GESTURES, SCENE, SIDE_PAD, TOP_PAD } from './config.js';
 import { loadCore, loadExtra, loadGhosts, scales } from './assets.js';
 import { scene, setupScene } from './scene.js';
 import { drawBody, warmUpMasks } from './body.js';
-import { drawGhosts, setGhostMood, spinGhosts, updateGhosts } from './ghosts.js';
+import {
+  drawGhosts,
+  setGhostMood,
+  spinGhosts,
+  updateGhosts,
+} from './ghosts.js';
 import { setEmotion, startTalking } from './face.js';
-import { getRandomClickGesture, isGestureRunning, startGesture } from './gestures.js';
+import {
+  getRandomClickGesture,
+  isGestureRunning,
+  startGesture,
+} from './gestures.js';
 import { prefersReducedMotion } from '../utils.js';
 
 /**
@@ -45,23 +54,30 @@ function renderScene() {
   ctx.clearRect(0, 0, scene.canvas.width, scene.canvas.height);
   ctx.setTransform(scene.scale, 0, 0, scene.scale, 0, TOP_PAD * scene.scale);
 
-  updateGhosts(scene.time);   // les fantômes avancent d'un pas
-  drawGhosts(false);          // d'abord ceux qui sont derrière Melina
+  // les fantômes avancent d'un pas
+  updateGhosts(scene.time);
+  // d'abord ceux qui sont derrière Melina
+  drawGhosts(false);
   ctx.save();
-  ctx.translate(SIDE_PAD, 0); // Melina est au centre, entre les marges des fantômes
+  // Melina est au centre, entre les marges des fantômes
+  ctx.translate(SIDE_PAD, 0);
   drawBody();
   ctx.restore();
-  drawGhosts(true);           // puis ceux qui passent devant elle
+  // puis ceux qui passent devant elle
+  drawGhosts(true);
 }
 
 /** Démarre Melina : charge les images, dessine, anime. À appeler une fois. */
 export async function initMelina() {
   // Les canvas de la page : chacun reçoit une copie de la scène.
-  const targets = [...document.querySelectorAll('canvas[data-melina]')].map((canvas) => ({
-    canvas,
-    ctx: canvas.getContext('2d'),
-    visible: false, // mis à jour par l'observateur de visibilité plus bas
-  }));
+  const targets = [...document.querySelectorAll('canvas[data-melina]')].map(
+    (canvas) => ({
+      canvas,
+      ctx: canvas.getContext('2d'),
+      // mis à jour par l'observateur de visibilité plus bas
+      visible: false,
+    }),
+  );
   if (!targets.length) return;
 
   // 1) Chargement du premier paquet d'images (corps, visage…). Si ça échoue, on abandonne sans bruit.
@@ -72,26 +88,42 @@ export async function initMelina() {
   }
 
   // 2) Préparation du canvas de travail : à l'échelle des images réduites.
-  setupScene(Math.round(SCENE.width * scales.pieces), Math.round(SCENE.height * scales.pieces), scales.pieces);
-  setTimeout(warmUpMasks, 0); // on prépare les masques juste après, sans bloquer l'affichage
+  setupScene(
+    Math.round(SCENE.width * scales.pieces),
+    Math.round(SCENE.height * scales.pieces),
+    scales.pieces,
+  );
+  // on prépare les masques juste après, sans bloquer l'affichage
+  setTimeout(warmUpMasks, 0);
 
   /** Ajuste la taille de chaque canvas visible à sa taille d'affichage (et à la netteté de l'écran). */
   function resizeTargets() {
-    const pixelRatio = Math.min(2, window.devicePixelRatio || 1); // écrans « retina » : 2 pixels par pixel CSS
+    // écrans « retina » : 2 pixels par pixel CSS
+    const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
     targets.forEach((target) => {
       const cssWidth = target.canvas.getBoundingClientRect().width || 400;
       target.canvas.width = Math.round(cssWidth * pixelRatio);
-      target.canvas.height = Math.round((cssWidth * pixelRatio * SCENE.height) / SCENE.width); // mêmes proportions que la scène
+      // mêmes proportions que la scène
+      target.canvas.height = Math.round(
+        (cssWidth * pixelRatio * SCENE.height) / SCENE.width,
+      );
     });
   }
 
   /** Recopie le canvas de travail sur les canvas visibles de la page. */
   function copyToTargets() {
     targets.forEach((target) => {
-      if (!target.visible && scene.time > 0) return; // invisible : inutile de dessiner
+      // invisible : inutile de dessiner
+      if (!target.visible && scene.time > 0) return;
       target.ctx.setTransform(1, 0, 0, 1, 0, 0);
       target.ctx.clearRect(0, 0, target.canvas.width, target.canvas.height);
-      target.ctx.drawImage(scene.canvas, 0, 0, target.canvas.width, target.canvas.height);
+      target.ctx.drawImage(
+        scene.canvas,
+        0,
+        0,
+        target.canvas.width,
+        target.canvas.height,
+      );
     });
   }
 
@@ -103,21 +135,30 @@ export async function initMelina() {
   });
 
   // 3) Première image : on l'affiche tout de suite (même si la page est encore en train de se placer).
-  targets.forEach((target) => { target.visible = true; });
+  targets.forEach((target) => {
+    target.visible = true;
+  });
   renderScene();
   copyToTargets();
-  targets.forEach((target) => { target.visible = false; });
+  targets.forEach((target) => {
+    target.visible = false;
+  });
 
   // 4) La suite des images arrive en arrière-plan, sans gêner l'affichage.
-  loadGhosts().catch(() => {}); // les petits fantômes tout de suite
+  // les petits fantômes tout de suite
+  loadGhosts().catch(() => {});
   // Les poses (danse…) quand le navigateur est au repos ; sinon au bout de 1,8 s.
-  (window.requestIdleCallback || ((callback) => setTimeout(callback, 1800)))(() => {
-    loadExtra().catch(() => {});
-  });
+  (window.requestIdleCallback || ((callback) => setTimeout(callback, 1800)))(
+    () => {
+      loadExtra().catch(() => {});
+    },
+  );
 
   // 5) Visiteur qui préfère moins d'animations : on affiche une image fixe et on s'arrête là.
   if (prefersReducedMotion()) {
-    targets.forEach((target) => { target.visible = true; });
+    targets.forEach((target) => {
+      target.visible = true;
+    });
     renderScene();
     copyToTargets();
     return;
@@ -131,7 +172,8 @@ export async function initMelina() {
   });
 
   // 7) On ne dessine que ce qui est visible. L'observateur nous prévient quand un canvas apparaît ou disparaît.
-  let hasGreeted = false; // Melina ne dit bonjour qu'une seule fois
+  // Melina ne dit bonjour qu'une seule fois
+  let hasGreeted = false;
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -140,15 +182,20 @@ export async function initMelina() {
           target.visible = entry.isIntersecting;
           if (entry.isIntersecting && !hasGreeted) {
             hasGreeted = true;
-            setTimeout(() => melina.gesture('wave'), 900); // elle fait coucou quand on arrive sur elle
+            // elle fait coucou quand on arrive sur elle
+            setTimeout(() => melina.gesture('wave'), 900);
           }
         });
       },
-      { threshold: 0.2 } // « visible » = au moins 20 % du canvas à l'écran
+      // « visible » = au moins 20 % du canvas à l'écran
+      { threshold: 0.2 },
     );
     targets.forEach((target) => observer.observe(target.canvas));
   } else {
-    targets.forEach((target) => { target.visible = true; }); // vieux navigateur : on dessine toujours
+    // vieux navigateur : on dessine toujours
+    targets.forEach((target) => {
+      target.visible = true;
+    });
   }
 
   // 8) La boucle d'animation : à chaque image affichée par le navigateur (environ 60 fois par seconde).
@@ -162,7 +209,8 @@ export async function initMelina() {
       copyToTargets();
     }
     lastFrameTime = now;
-    requestAnimationFrame(loop); // on programme l'image suivante
+    // on programme l'image suivante
+    requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 }

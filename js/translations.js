@@ -11,9 +11,8 @@
  * (Le HTML est autorisé dans les valeurs, par exemple <strong>…</strong>.)
  */
 export const EN = {
-
   // ----- Lien d'accessibilité -----
-  'skip': 'Skip to content',
+  skip: 'Skip to content',
 
   // ----- Barre de navigation -----
   'nav.label': 'Main navigation',
@@ -33,7 +32,8 @@ export const EN = {
   // ----- Accueil -----
   'hero.badge': 'Available for an internship, May 31 – June 25, 2027',
   'hero.h1': 'Mattéo Delacourt,<br>aspiring <em>developer</em>.',
-  'hero.lead': "Student in a <strong>BTS SIO, software development track (SLAM)</strong>. I built video games during my internships and I'm creating <strong>Melin'AI</strong>, a desktop AI assistant with an animated 2D avatar.",
+  'hero.lead':
+    "Student in a <strong>BTS SIO, software development track (SLAM)</strong>. I built video games during my internships and I'm creating <strong>Melin'AI</strong>, a desktop AI assistant with an animated 2D avatar.",
   'hero.projects': 'See my projects',
   'hero.contact': 'Contact me',
 
@@ -47,11 +47,15 @@ export const EN = {
   'tech.line': '// languages: HTML · CSS · Java · C# · learning: Git, local AI',
 
   // ----- Section « À propos » -----
-  'about.code': '<span class="k">public class</span> Matteo : Developer\n{\n    Education = <span class="s">"BTS SIO · SLAM track"</span>;\n    Languages = [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"Java"</span>, <span class="s">"C#"</span>];\n    Project   = <span class="s">"Melin\'AI"</span>;\n\n    <span class="c">// Currently learning: Git, local AI</span>\n}',
+  'about.code':
+    '<span class="k">public class</span> Matteo : Developer\n{\n    Education = <span class="s">"BTS SIO · SLAM track"</span>;\n    Languages = [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"Java"</span>, <span class="s">"C#"</span>];\n    Project   = <span class="s">"Melin\'AI"</span>;\n\n    <span class="c">// Currently learning: Git, local AI</span>\n}',
   'about.h2': 'About',
-  'about.p1': "I'm studying for a <strong>BTS SIO</strong>, a two-year French IT degree, and I specialise in software development through the <strong>SLAM</strong> track (software solutions and business applications).",
-  'about.p2': "I started by doing: during my internships at MD Consulting, I built <strong>Flash video games</strong> used in-house and discovered web development. Today I'm working on an ambitious personal project, <strong>Melin'AI</strong>, an AI assistant for Windows.",
-  'about.p3': 'I like learning by building, solving technical problems and seeing my projects through.',
+  'about.p1':
+    "I'm studying for a <strong>BTS SIO</strong>, a two-year French IT degree, and I specialise in software development through the <strong>SLAM</strong> track (software solutions and business applications).",
+  'about.p2':
+    "I started by doing: during my internships at MD Consulting, I built <strong>Flash video games</strong> used in-house and discovered web development. Today I'm working on an ambitious personal project, <strong>Melin'AI</strong>, an AI assistant for Windows.",
+  'about.p3':
+    'I like learning by building, solving technical problems and seeing my projects through.',
 
   // ----- Fiche d'infos -----
   'facts.edu': 'Education',
@@ -85,7 +89,8 @@ export const EN = {
   // ----- Projet Melin'AI -----
   'p1.pill': 'In progress',
   'p.personal': 'Personal project',
-  'p1.text': 'A desktop AI assistant with an animated 2D avatar that lives on your screen. Melina comes in two forms, ghost and legged: she walks, sits, dances and reacts to what you do. Next step: give her a voice with a local AI.',
+  'p1.text':
+    'A desktop AI assistant with an animated 2D avatar that lives on your screen. Melina comes in two forms, ghost and legged: she walks, sits, dances and reacts to what you do. Next step: give her a voice with a local AI.',
   'p1.s1': 'Complete 2D avatar: two forms, expressions, poses and gestures',
   'p1.s2': 'Animated desktop app for Mac, written in Swift',
   'p1.s3': 'Windows version, built with Electron (in progress)',
@@ -99,14 +104,17 @@ export const EN = {
   'p2.pill': 'Done',
   'p2.meta': 'Internship · MD Consulting · 2022–2024',
   'p2.h3': 'Flash video games',
-  'p2.text': 'During my internships, I built Flash video games used in-house by the company. I learned to make a game from start to finish: gameplay, graphics, testing and fixes.',
-  'p2.hint': 'Want to try? Play the mini-game, coded in JavaScript in the same spirit as my internship games.',
+  'p2.text':
+    'During my internships, I built Flash video games used in-house by the company. I learned to make a game from start to finish: gameplay, graphics, testing and fixes.',
+  'p2.hint':
+    'Want to try? Play the mini-game, coded in JavaScript in the same spirit as my internship games.',
   'p2.t3': 'Testing',
 
   // ----- Projet portfolio -----
   'p3.pill': 'Version 2',
   'p3.h3': 'This portfolio',
-  'p3.text': 'A handmade site, no framework: French and English, light and dark themes, a contact form, a mini-game, and an animated Melina in a canvas. It grows with my projects.',
+  'p3.text':
+    'A handmade site, no framework: French and English, light and dark themes, a contact form, a mini-game, and an animated Melina in a canvas. It grows with my projects.',
   'p3.code': 'View the code',
 
   // ----- Section « Parcours » -----
@@ -125,7 +133,8 @@ export const EN = {
 
   // ----- Section contact -----
   'contact.h2': 'Looking for a motivated intern?',
-  'contact.p': "I'm available for a web or software development internship. Write to me, I reply quickly.",
+  'contact.p':
+    "I'm available for a web or software development internship. Write to me, I reply quickly.",
 
   // ----- Encadré des disponibilités -----
   'dispo.h3': 'My availability',
@@ -161,7 +170,8 @@ export const EN = {
   'mai.ph': 'Ask a question…',
   'mai.q': 'Your question',
   'mai.send': 'Send',
-  'mai.note': "Demo: pre-written answers. The real Melin'AI will run locally on Windows with Ollama.",
+  'mai.note':
+    "Demo: pre-written answers. The real Melin'AI will run locally on Windows with Ollama.",
   'mai.teaser': "Hi, I'm Melin'AI! Any questions about Mattéo?",
   'mai.hide': 'Hide',
   'mai.open': "Open Melin'AI",

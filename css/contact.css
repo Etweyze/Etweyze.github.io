@@ -3,243 +3,352 @@
    ============================================================================ */
 /* Section contact : masque ce qui dépasse */
 #contact {
-  overflow: hidden;  /* ce qui dépasse du bloc (caché ou défilant) */
+  /* ce qui dépasse du bloc (caché ou défilant) */
+  overflow: hidden;
 }
 
 /* Aura violette et turquoise en bas de la section */
 #contact::before {
-  content: "";  /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  position: absolute;  /* placé librement dans le bloc parent */
-  inset: auto -10% -30% -10%;  /* distance aux 4 bords (haut, droite, bas, gauche) */
-  height: 80%;  /* hauteur */
-  pointer-events: none;  /* laisse passer (none) ou non les clics */
-  background: radial-gradient(600px 320px at 30% 100%, var(--glow), transparent 70%), radial-gradient(500px 280px at 85% 100%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);  /* fond (couleur, dégradé ou image) */
+  /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+  content: '';
+  /* placé librement dans le bloc parent */
+  position: absolute;
+  /* distance aux 4 bords (haut, droite, bas, gauche) */
+  inset: auto -10% -30% -10%;
+  /* hauteur */
+  height: 80%;
+  /* laisse passer (none) ou non les clics */
+  pointer-events: none;
+  /* fond (couleur, dégradé ou image) */
+  background:
+    radial-gradient(600px 320px at 30% 100%, var(--glow), transparent 70%),
+    radial-gradient(
+      500px 280px at 85% 100%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 70%
+    );
 }
 
 /* Contact en deux colonnes : infos à gauche, formulaire à droite */
 .contact {
-  position: relative;  /* reste à sa place, sert de repère aux enfants */
-  display: grid;  /* les enfants se rangent dans une grille */
-  grid-template-columns: 1.1fr 1fr;  /* nombre et largeur des colonnes */
-  gap: 48px;  /* espace entre les enfants */
-  align-items: start;  /* alignement vertical des enfants */
+  /* reste à sa place, sert de repère aux enfants */
+  position: relative;
+  /* les enfants se rangent dans une grille */
+  display: grid;
+  /* nombre et largeur des colonnes */
+  grid-template-columns: 1.1fr 1fr;
+  /* espace entre les enfants */
+  gap: 48px;
+  /* alignement vertical des enfants */
+  align-items: start;
 }
 
 /* Grand titre « Vous cherchez un stagiaire motivé ? » */
 .contact h2 {
-  font-size: clamp(32px, 4.6vw, 52px);  /* taille du texte */
-  font-weight: 800;  /* épaisseur du texte */
-  letter-spacing: -0.03em;  /* espace entre les lettres */
+  /* taille du texte */
+  font-size: clamp(32px, 4.6vw, 52px);
+  /* épaisseur du texte */
+  font-weight: 800;
+  /* espace entre les lettres */
+  letter-spacing: -0.03em;
 }
 
 /* Phrase sous le titre */
 .contact > div > p {
-  color: var(--muted);  /* couleur du texte */
-  font-size: 18px;  /* taille du texte */
-  margin: 16px 0 0;  /* espace extérieur autour du bloc */
-  max-width: 40ch;  /* largeur maximale */
+  /* couleur du texte */
+  color: var(--muted);
+  /* taille du texte */
+  font-size: 18px;
+  /* espace extérieur autour du bloc */
+  margin: 16px 0 0;
+  /* largeur maximale */
+  max-width: 40ch;
 }
 
 /* Encadré « Mes disponibilités » */
 .dispo {
-  margin-top: 26px;  /* espace extérieur en haut */
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);  /* bordure (épaisseur, style, couleur) */
-  border-radius: 18px;  /* coins arrondis */
-  padding: 20px 22px;  /* espace à l'intérieur du bloc */
-  background: var(--accent-soft);  /* fond (couleur, dégradé ou image) */
+  /* espace extérieur en haut */
+  margin-top: 26px;
+  /* bordure (épaisseur, style, couleur) */
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  /* coins arrondis */
+  border-radius: 18px;
+  /* espace à l'intérieur du bloc */
+  padding: 20px 22px;
+  /* fond (couleur, dégradé ou image) */
+  background: var(--accent-soft);
 }
 
 /* Titre de l’encadré */
 .dispo h3 {
-  font-size: 13.5px;  /* taille du texte */
-  font-family: var(--mono);  /* police utilisée */
-  font-weight: 500;  /* épaisseur du texte */
-  color: var(--accent);  /* couleur du texte */
-  margin: 0 0 14px;  /* espace extérieur autour du bloc */
-  letter-spacing: .02em;  /* espace entre les lettres */
+  /* taille du texte */
+  font-size: 13.5px;
+  /* police utilisée */
+  font-family: var(--mono);
+  /* épaisseur du texte */
+  font-weight: 500;
+  /* couleur du texte */
+  color: var(--accent);
+  /* espace extérieur autour du bloc */
+  margin: 0 0 14px;
+  /* espace entre les lettres */
+  letter-spacing: 0.02em;
 }
 
 /* Liste des 3 infos (dates, durée, lieu) en colonnes */
 .dispo dl {
-  display: grid;  /* les enfants se rangent dans une grille */
-  grid-template-columns: repeat(3, auto);  /* nombre et largeur des colonnes */
-  justify-content: start;  /* alignement horizontal des enfants */
-  gap: 12px 32px;  /* espace entre les enfants */
-  margin: 0;  /* espace extérieur autour du bloc */
+  /* les enfants se rangent dans une grille */
+  display: grid;
+  /* nombre et largeur des colonnes */
+  grid-template-columns: repeat(3, auto);
+  /* alignement horizontal des enfants */
+  justify-content: start;
+  /* espace entre les enfants */
+  gap: 12px 32px;
+  /* espace extérieur autour du bloc */
+  margin: 0;
 }
 
 /* Libellé (Dates, Durée, Lieu) */
 .dispo dt {
-  font-size: 12.5px;  /* taille du texte */
-  color: var(--muted);  /* couleur du texte */
+  /* taille du texte */
+  font-size: 12.5px;
+  /* couleur du texte */
+  color: var(--muted);
 }
 
 /* Valeur correspondante */
 .dispo dd {
-  margin: 3px 0 0;  /* espace extérieur autour du bloc */
-  font-weight: 650;  /* épaisseur du texte */
-  font-variant-numeric: tabular-nums;  /* chiffres de même largeur (colonnes alignées) */
+  /* espace extérieur autour du bloc */
+  margin: 3px 0 0;
+  /* épaisseur du texte */
+  font-weight: 650;
+  /* chiffres de même largeur (colonnes alignées) */
+  font-variant-numeric: tabular-nums;
 }
 
 /* Très petits écrans */
 @media (max-width: 520px) {
   /* Dates, durée et lieu sur 2 colonnes */
   .dispo dl {
-    grid-template-columns: 1fr 1fr;  /* nombre et largeur des colonnes */
+    /* nombre et largeur des colonnes */
+    grid-template-columns: 1fr 1fr;
   }
 
   /* Sur téléphone : les dates occupent toute la largeur */
   .dispo dl div:first-child {
-    grid-column: 1 / -1;  /* colonnes occupées dans la grille */
+    /* colonnes occupées dans la grille */
+    grid-column: 1 / -1;
   }
-
 }
 
 /* Carte générique (infos de contact, formulaire) */
 .card {
-  background: var(--surface);  /* fond (couleur, dégradé ou image) */
-  border: 1px solid var(--line);  /* bordure (épaisseur, style, couleur) */
-  border-radius: 20px;  /* coins arrondis */
-  padding: 26px;  /* espace à l'intérieur du bloc */
-  display: grid;  /* les enfants se rangent dans une grille */
-  gap: 16px;  /* espace entre les enfants */
-  box-shadow: var(--shadow);  /* ombre autour du bloc */
+  /* fond (couleur, dégradé ou image) */
+  background: var(--surface);
+  /* bordure (épaisseur, style, couleur) */
+  border: 1px solid var(--line);
+  /* coins arrondis */
+  border-radius: 20px;
+  /* espace à l'intérieur du bloc */
+  padding: 26px;
+  /* les enfants se rangent dans une grille */
+  display: grid;
+  /* espace entre les enfants */
+  gap: 16px;
+  /* ombre autour du bloc */
+  box-shadow: var(--shadow);
 }
 
 /* Carte d’infos : sans ombre, un peu d’espace au-dessus */
 .contact .info {
-  margin-top: 16px;  /* espace extérieur en haut */
-  box-shadow: none;  /* ombre autour du bloc */
+  /* espace extérieur en haut */
+  margin-top: 16px;
+  /* ombre autour du bloc */
+  box-shadow: none;
 }
 
 /* Une ligne d’info : petit libellé puis valeur */
 .row {
-  display: flex;  /* les enfants se rangent en ligne (flexbox) */
-  flex-direction: column;  /* sens du rangement des enfants */
-  gap: 4px;  /* espace entre les enfants */
+  /* les enfants se rangent en ligne (flexbox) */
+  display: flex;
+  /* sens du rangement des enfants */
+  flex-direction: column;
+  /* espace entre les enfants */
+  gap: 4px;
 }
 
 /* Petit libellé (E-mail, GitHub, CV) */
 .row small {
-  font-size: 12.5px;  /* taille du texte */
-  color: var(--muted);  /* couleur du texte */
-  font-family: var(--mono);  /* police utilisée */
+  /* taille du texte */
+  font-size: 12.5px;
+  /* couleur du texte */
+  color: var(--muted);
+  /* police utilisée */
+  font-family: var(--mono);
 }
 
 /* Ligne de l’adresse e-mail et du bouton Copier */
 .mail {
-  display: flex;  /* les enfants se rangent en ligne (flexbox) */
-  align-items: center;  /* alignement vertical des enfants */
-  gap: 10px;  /* espace entre les enfants */
-  flex-wrap: wrap;  /* passage à la ligne quand il n'y a plus de place */
+  /* les enfants se rangent en ligne (flexbox) */
+  display: flex;
+  /* alignement vertical des enfants */
+  align-items: center;
+  /* espace entre les enfants */
+  gap: 10px;
+  /* passage à la ligne quand il n'y a plus de place */
+  flex-wrap: wrap;
 }
 
 /* Adresse e-mail (sélectionnable en un clic) */
 .mail strong {
-  font-weight: 600;  /* épaisseur du texte */
-  user-select: all;  /* sélection du texte à la souris */
-  word-break: break-all;  /* coupe les mots trop longs */
+  /* épaisseur du texte */
+  font-weight: 600;
+  /* sélection du texte à la souris */
+  user-select: all;
+  /* coupe les mots trop longs */
+  word-break: break-all;
 }
 
 /* Bouton « Copier » : plus petit que les autres */
 .copy {
-  padding: 6px 12px;  /* espace à l'intérieur du bloc */
-  font-size: 13.5px;  /* taille du texte */
-  border-radius: 10px;  /* coins arrondis */
+  /* espace à l'intérieur du bloc */
+  padding: 6px 12px;
+  /* taille du texte */
+  font-size: 13.5px;
+  /* coins arrondis */
+  border-radius: 10px;
 }
 
 /* Lien GitHub en couleur accent */
 .gh {
-  color: var(--accent);  /* couleur du texte */
-  font-weight: 600;  /* épaisseur du texte */
-  text-decoration: none;  /* soulignement du texte */
+  /* couleur du texte */
+  color: var(--accent);
+  /* épaisseur du texte */
+  font-weight: 600;
+  /* soulignement du texte */
+  text-decoration: none;
 }
 
 /* Au survol : souligné */
 .gh:hover {
-  text-decoration: underline;  /* soulignement du texte */
+  /* soulignement du texte */
+  text-decoration: underline;
 }
 
 /* Titre du formulaire */
 .form h3 {
-  font-size: 22px;  /* taille du texte */
+  /* taille du texte */
+  font-size: 22px;
 }
 
 /* Un champ du formulaire (libellé + zone de saisie) */
 .field {
-  display: grid;  /* les enfants se rangent dans une grille */
-  gap: 6px;  /* espace entre les enfants */
+  /* les enfants se rangent dans une grille */
+  display: grid;
+  /* espace entre les enfants */
+  gap: 6px;
 }
 
 /* Libellé du champ */
 .field label {
-  font-size: 13px;  /* taille du texte */
-  font-weight: 600;  /* épaisseur du texte */
-  color: var(--muted);  /* couleur du texte */
+  /* taille du texte */
+  font-size: 13px;
+  /* épaisseur du texte */
+  font-weight: 600;
+  /* couleur du texte */
+  color: var(--muted);
 }
 
 /* Zone de saisie (ligne ou paragraphe) */
 .field input,
 .field textarea {
-  font: inherit;  /* police, taille et épaisseur en une ligne */
-  font-size: 15px;  /* taille du texte */
-  color: var(--ink);  /* couleur du texte */
-  background: var(--bg);  /* fond (couleur, dégradé ou image) */
-  border: 1px solid var(--line);  /* bordure (épaisseur, style, couleur) */
-  border-radius: 12px;  /* coins arrondis */
-  padding: 12px 14px;  /* espace à l'intérieur du bloc */
-  width: 100%;  /* largeur */
-  resize: vertical;  /* poignée pour agrandir le champ */
-  transition: border-color .2s, box-shadow .2s;  /* animation douce lors des changements */
+  /* police, taille et épaisseur en une ligne */
+  font: inherit;
+  /* taille du texte */
+  font-size: 15px;
+  /* couleur du texte */
+  color: var(--ink);
+  /* fond (couleur, dégradé ou image) */
+  background: var(--bg);
+  /* bordure (épaisseur, style, couleur) */
+  border: 1px solid var(--line);
+  /* coins arrondis */
+  border-radius: 12px;
+  /* espace à l'intérieur du bloc */
+  padding: 12px 14px;
+  /* largeur */
+  width: 100%;
+  /* poignée pour agrandir le champ */
+  resize: vertical;
+  /* animation douce lors des changements */
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 /* Champ actif : bordure et halo turquoise */
 .field input:focus,
 .field textarea:focus {
-  outline: none;  /* contour (utilisé pour le focus au clavier) */
-  border-color: var(--accent);  /* couleur de la bordure */
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);  /* ombre autour du bloc */
+  /* contour (utilisé pour le focus au clavier) */
+  outline: none;
+  /* couleur de la bordure */
+  border-color: var(--accent);
+  /* ombre autour du bloc */
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 /* Champ invalide : bordure rouge */
 .field.bad input,
 .field.bad textarea {
-  border-color: var(--danger);  /* couleur de la bordure */
+  /* couleur de la bordure */
+  border-color: var(--danger);
 }
 
 /* Bouton Envoyer aligné à gauche */
 .form .btn {
-  justify-self: start;  /* alignement horizontal de cet élément */
+  /* alignement horizontal de cet élément */
+  justify-self: start;
 }
 
 /* Bouton désactivé pendant l’envoi */
 .form .btn[disabled] {
-  opacity: .6;  /* transparence (0 = invisible, 1 = opaque) */
-  cursor: wait;  /* curseur d'attente */
+  /* transparence (0 = invisible, 1 = opaque) */
+  opacity: 0.6;
+  /* curseur d'attente */
+  cursor: wait;
 }
 
 /* Piège à robots : champ caché très loin à gauche (les humains ne le voient pas) */
 .hp {
-  position: absolute;  /* placé librement dans le bloc parent */
-  left: -9999px;  /* distance par rapport à la gauche */
+  /* placé librement dans le bloc parent */
+  position: absolute;
+  /* distance par rapport à la gauche */
+  left: -9999px;
 }
 
 /* Message sous le formulaire (envoyé / erreur) */
 .cf-status {
-  margin: 0;  /* espace extérieur autour du bloc */
-  font-size: 14.5px;  /* taille du texte */
-  min-height: 1.4em;  /* hauteur minimale */
+  /* espace extérieur autour du bloc */
+  margin: 0;
+  /* taille du texte */
+  font-size: 14.5px;
+  /* hauteur minimale */
+  min-height: 1.4em;
 }
 
 /* Message de réussite */
 .cf-status.ok {
-  color: var(--accent);  /* couleur du texte */
-  font-weight: 600;  /* épaisseur du texte */
+  /* couleur du texte */
+  color: var(--accent);
+  /* épaisseur du texte */
+  font-weight: 600;
 }
 
 /* Message d’erreur */
 .cf-status.err {
-  color: var(--danger);  /* couleur du texte */
+  /* couleur du texte */
+  color: var(--danger);
 }
 
 /* Tablettes et téléphones : une seule colonne */
@@ -247,17 +356,18 @@
   /* Sur écrans moyens : les deux colonnes passent l’une sous l’autre */
   .about,
   .contact {
-    grid-template-columns: 1fr;  /* nombre et largeur des colonnes */
-    gap: 36px;  /* espace entre les enfants */
+    /* nombre et largeur des colonnes */
+    grid-template-columns: 1fr;
+    /* espace entre les enfants */
+    gap: 36px;
   }
-
 }
 
 /* Très petits écrans */
 @media (max-width: 520px) {
   /* Cartes avec moins de marge intérieure */
   .card {
-    padding: 20px;  /* espace à l'intérieur du bloc */
+    /* espace à l'intérieur du bloc */
+    padding: 20px;
   }
-
 }

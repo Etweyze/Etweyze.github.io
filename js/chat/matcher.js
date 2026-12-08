@@ -15,10 +15,14 @@ import { FAQ } from './knowledge.js';
  * @returns {string}
  */
 export function normalize(text) {
-  return text
-    .toLowerCase()
-    .normalize('NFD')                 // sépare les lettres de leurs accents (é devient e + ´)
-    .replace(/[̀-ͯ]/g, ''); // supprime les accents séparés
+  return (
+    text
+      .toLowerCase()
+      // sépare les lettres de leurs accents (é devient e + ´)
+      .normalize('NFD')
+      // supprime les accents séparés
+      .replace(/[̀-ͯ]/g, '')
+  );
 }
 
 /**
@@ -28,7 +32,11 @@ export function normalize(text) {
  */
 export function findEntry(text) {
   // 1) Texte identique à celui d'un bouton (en français ou en anglais).
-  const byButton = FAQ.find((entry) => entry.question && (entry.question.fr === text || entry.question.en === text));
+  const byButton = FAQ.find(
+    (entry) =>
+      entry.question &&
+      (entry.question.fr === text || entry.question.en === text),
+  );
   if (byButton) return byButton;
 
   // 2) Recherche par mots-clés. On entoure le texte d'espaces et on remplace la ponctuation par des espaces,
@@ -41,7 +49,9 @@ export function findEntry(text) {
     // Nombre de mots-clés présents dans le texte.
     const score = entry.keywords.filter((word) => {
       const keyword = normalize(word);
-      return entry.wholeWord ? cleaned.includes(' ' + keyword + ' ') : cleaned.includes(keyword);
+      return entry.wholeWord
+        ? cleaned.includes(' ' + keyword + ' ')
+        : cleaned.includes(keyword);
     }).length;
     if (score > bestScore) {
       best = entry;

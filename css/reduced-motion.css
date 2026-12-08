@@ -6,21 +6,25 @@
 @media (prefers-reduced-motion: reduce) {
   /* Page entière : défilement doux vers les ancres, avec une marge pour ne pas passer sous le menu fixe */
   html {
-    scroll-behavior: auto;  /* défilement doux vers les ancres */
+    /* défilement doux vers les ancres */
+    scroll-behavior: auto;
   }
 
   /* On coupe toutes les animations et transitions (le contenu reste visible) */
   *,
   *::before,
   *::after {
-    animation: none !important;  /* lance une animation (nom, durée, répétition) */
-    transition: none !important;  /* animation douce lors des changements */
+    /* lance une animation (nom, durée, répétition) */
+    animation: none !important;
+    /* animation douce lors des changements */
+    transition: none !important;
   }
 
   /* Éléments qui apparaissent au défilement : invisibles et décalés vers le bas au départ (seulement si JavaScript tourne) */
   html.js .reveal {
-    opacity: 1;  /* transparence (0 = invisible, 1 = opaque) */
-    transform: none;  /* déplace, tourne ou agrandit l'élément */
+    /* transparence (0 = invisible, 1 = opaque) */
+    opacity: 1;
+    /* déplace, tourne ou agrandit l'élément */
+    transform: none;
   }
-
 }

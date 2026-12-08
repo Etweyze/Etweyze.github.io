@@ -23,7 +23,9 @@ function initMobileMenu() {
   });
 
   // Cliquer sur un lien du menu le referme (on a atteint sa destination).
-  document.querySelectorAll('#links a').forEach((link) => link.addEventListener('click', closeMenu));
+  document
+    .querySelectorAll('#links a')
+    .forEach((link) => link.addEventListener('click', closeMenu));
 
   // La touche Échap ferme le menu.
   addEventListener('keydown', (event) => {
@@ -32,7 +34,8 @@ function initMobileMenu() {
 
   // Cliquer ailleurs sur la page ferme aussi le menu.
   document.addEventListener('click', (event) => {
-    if (nav.classList.contains('open') && !nav.contains(event.target)) closeMenu();
+    if (nav.classList.contains('open') && !nav.contains(event.target))
+      closeMenu();
   });
 
   // Si l'écran devient large (rotation d'un téléphone), le menu mobile n'a plus de sens : on le ferme.
@@ -41,7 +44,8 @@ function initMobileMenu() {
 
 /** Scrollspy : le lien de la section visible à l'écran reçoit aria-current="true" (le CSS le souligne). */
 function initScrollSpy() {
-  if (!('IntersectionObserver' in window)) return; // très vieux navigateur : on laisse tomber
+  // très vieux navigateur : on laisse tomber
+  if (!('IntersectionObserver' in window)) return;
 
   const links = [...document.querySelectorAll('#links a[href^="#"]')];
 
@@ -51,25 +55,32 @@ function initScrollSpy() {
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        links.forEach((link) => link.removeAttribute('aria-current')); // on retire l'ancien lien actif
-        const active = links.find((link) => link.getAttribute('href') === '#' + entry.target.id);
-        if (active) active.setAttribute('aria-current', 'true'); // et on marque le nouveau
+        // on retire l'ancien lien actif
+        links.forEach((link) => link.removeAttribute('aria-current'));
+        const active = links.find(
+          (link) => link.getAttribute('href') === '#' + entry.target.id,
+        );
+        // et on marque le nouveau
+        if (active) active.setAttribute('aria-current', 'true');
       });
     },
-    { rootMargin: '-40% 0px -55% 0px' }
+    { rootMargin: '-40% 0px -55% 0px' },
   );
 
   // Les sections à surveiller (« top » est l'accueil : il n'a pas de lien, donc il efface juste le soulignement).
-  ['top', 'a-propos', 'competences', 'projets', 'parcours', 'contact'].forEach((id) => {
-    const section = document.getElementById(id);
-    if (section) observer.observe(section);
-  });
+  ['top', 'a-propos', 'competences', 'projets', 'parcours', 'contact'].forEach(
+    (id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    },
+  );
 }
 
 /** Barre de progression : sa largeur suit l'avancement du défilement. */
 function initProgressBar() {
   const bar = document.getElementById('progress');
-  let waiting = false; // vrai quand une mise à jour est déjà prévue (évite de recalculer trop souvent)
+  // vrai quand une mise à jour est déjà prévue (évite de recalculer trop souvent)
+  let waiting = false;
 
   const update = () => {
     waiting = false;
@@ -89,10 +100,12 @@ function initProgressBar() {
         requestAnimationFrame(update);
       }
     },
-    { passive: true } // promet au navigateur qu'on ne bloque pas le défilement
+    // promet au navigateur qu'on ne bloque pas le défilement
+    { passive: true },
   );
 
-  update(); // état de départ
+  // état de départ
+  update();
 }
 
 /** Démarre toute la navigation. */
