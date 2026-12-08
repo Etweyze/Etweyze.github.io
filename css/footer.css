@@ -1,0 +1,82 @@
+/* ============================================================================
+   footer.css : Pied de page.
+   ============================================================================ */
+/* Pied de page : trait en haut et texte gris */
+.footer {
+  border-top: 1px solid var(--line);  /* bordure du haut */
+  padding-block: 44px 28px;  /* espace intérieur en haut et en bas */
+  color: var(--muted);  /* couleur du texte */
+  font-size: 14.5px;  /* taille du texte */
+  background: var(--bg);  /* fond (couleur, dégradé ou image) */
+}
+
+/* Rangée logo, liens et bouton « Retour en haut » */
+.foot {
+  display: flex;  /* les enfants se rangent en ligne (flexbox) */
+  justify-content: space-between;  /* alignement horizontal des enfants */
+  align-items: flex-start;  /* alignement vertical des enfants */
+  gap: 28px;  /* espace entre les enfants */
+  flex-wrap: wrap;  /* passage à la ligne quand il n'y a plus de place */
+}
+
+/* Phrase sous le logo */
+.foot p {
+  margin: 8px 0 0;  /* espace extérieur autour du bloc */
+}
+
+/* Liste des liens du pied de page */
+.foot-links {
+  list-style: none;  /* puces des listes */
+  display: flex;  /* les enfants se rangent en ligne (flexbox) */
+  flex-wrap: wrap;  /* passage à la ligne quand il n'y a plus de place */
+  gap: 6px 22px;  /* espace entre les enfants */
+  margin: 0;  /* espace extérieur autour du bloc */
+  padding: 0;  /* espace à l'intérieur du bloc */
+}
+
+/* Un lien du pied de page */
+.foot-links a {
+  text-decoration: none;  /* soulignement du texte */
+}
+
+/* Au survol : couleur accent */
+.foot-links a:hover {
+  color: var(--accent);  /* couleur du texte */
+}
+
+/* Bouton « Retour en haut » */
+.to-top {
+  display: inline-flex;  /* comme flex, mais en ligne avec le texte */
+  align-items: center;  /* alignement vertical des enfants */
+  gap: 8px;  /* espace entre les enfants */
+  text-decoration: none;  /* soulignement du texte */
+  font-family: var(--mono);  /* police utilisée */
+  font-size: 13px;  /* taille du texte */
+  border: 1px solid var(--line);  /* bordure (épaisseur, style, couleur) */
+  padding: 8px 14px;  /* espace à l'intérieur du bloc */
+  border-radius: 10px;  /* coins arrondis */
+}
+
+/* Au survol : bordure et texte en couleur accent */
+.to-top:hover {
+  border-color: var(--accent);  /* couleur de la bordure */
+  color: var(--accent);  /* couleur du texte */
+}
+
+/* Dernière ligne : copyright et mention « fait main » */
+.copy-line {
+  margin-top: 30px;  /* espace extérieur en haut */
+  padding-top: 20px;  /* espace intérieur en haut */
+  border-top: 1px solid var(--line);  /* bordure du haut */
+  display: flex;  /* les enfants se rangent en ligne (flexbox) */
+  justify-content: space-between;  /* alignement horizontal des enfants */
+  gap: 12px;  /* espace entre les enfants */
+  flex-wrap: wrap;  /* passage à la ligne quand il n'y a plus de place */
+  font-size: 13px;  /* taille du texte */
+}
+
+/* Texte « fait main en HTML, CSS et JS » en police à chasse fixe */
+.copy-line code {
+  font-family: var(--mono);  /* police utilisée */
+  font-size: 12.5px;  /* taille du texte */
+}

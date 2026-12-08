@@ -1,15 +1,76 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page introuvable · Mattéo Delacourt</title><meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="/favicon.png">
-<style>
-  :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
-    background: radial-gradient(600px 400px at 50% 40%, rgba(150, 90, 235, .35), transparent 70%), #080e1c; color: #eaf0f8; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .n { font: 800 clamp(80px, 22vw, 160px)/1 system-ui, sans-serif; letter-spacing: -.04em; background: linear-gradient(100deg, #5fd2da, #b78fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  h1 { margin: 8px 0 6px; font-size: clamp(22px, 5vw, 32px); } p { margin: 0 0 26px; color: #9bacc3; }
-  a { display: inline-block; padding: 13px 24px; border-radius: 12px; background: #5fd2da; color: #04121a; font-weight: 700; text-decoration: none; }
-</style></head>
-<body><main><div class="n">404</div><h1 id="t">Cette page n'existe pas.</h1><p id="s">Mais Melina, elle, est toujours sur le portfolio.</p><a id="b" href="/">Retour au portfolio</a></main>
-<script>if (!/^fr/i.test(navigator.language || 'fr')) { t.textContent = "This page doesn't exist."; s.textContent = 'But Melina is still waiting on the portfolio.'; b.textContent = 'Back to the portfolio'; document.documentElement.lang = 'en'; }</script>
-</body></html>
+<!DOCTYPE html>
+<!--
+  Page d'erreur 404 : GitHub Pages l'affiche automatiquement quand on demande une adresse qui n'existe pas.
+  Elle est volontairement autonome (son style est écrit ici) : les chemins relatifs ne marcheraient pas
+  depuis une adresse comme /une/page/inexistante, c'est pourquoi les liens commencent par « / ».
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable · Mattéo Delacourt</title>
+  <meta name="robots" content="noindex"> <!-- demande à Google de ne pas référencer cette page d'erreur -->
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+
+  <style>
+    /* Cette page est toujours en thème sombre. */
+    :root { color-scheme: dark; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;       /* au moins toute la hauteur de l'écran */
+      display: grid;
+      place-items: center;     /* centre le contenu horizontalement et verticalement */
+      text-align: center;
+      padding: 24px;
+      /* fond sombre avec une aura violette au centre */
+      background: radial-gradient(600px 400px at 50% 40%, rgba(150, 90, 235, .35), transparent 70%), #080e1c;
+      color: #eaf0f8;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    /* Le gros « 404 » : texte en dégradé turquoise vers violet */
+    .number {
+      font: 800 clamp(80px, 22vw, 160px) / 1 system-ui, sans-serif; /* taille qui s'adapte à l'écran */
+      letter-spacing: -.04em;
+      background: linear-gradient(100deg, #5fd2da, #b78fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h1 { margin: 8px 0 6px; font-size: clamp(22px, 5vw, 32px); }
+    p { margin: 0 0 26px; color: #9bacc3; }
+
+    /* Bouton de retour */
+    a {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: #5fd2da;
+      color: #04121a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="number">404</div>
+    <h1 id="title">Cette page n'existe pas.</h1>
+    <p id="subtitle">Mais Melina, elle, est toujours sur le portfolio.</p>
+    <a id="back" href="/">Retour au portfolio</a>
+  </main>
+
+  <script>
+    // Si le navigateur n'est pas en français, on affiche la page en anglais.
+    if (!/^fr/i.test(navigator.language || 'fr')) {
+      document.getElementById('title').textContent = "This page doesn't exist.";
+      document.getElementById('subtitle').textContent = 'But Melina is still waiting on the portfolio.';
+      document.getElementById('back').textContent = 'Back to the portfolio';
+      document.documentElement.lang = 'en';
+    }
+  </script>
+</body>
+</html>

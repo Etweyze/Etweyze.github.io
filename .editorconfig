@@ -1,0 +1,18 @@
+# Réglages de mise en forme partagés par les éditeurs de code (VS Code, etc.)
+root = true
+
+[*]
+# accents et caractères spéciaux
+charset = utf-8
+# retours à la ligne identiques sur Mac, Windows et Linux
+end_of_line = lf
+# des espaces, pas de tabulations
+indent_style = space
+# 2 espaces par niveau d'indentation
+indent_size = 2
+# une ligne vide à la fin de chaque fichier
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false

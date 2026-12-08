@@ -1,0 +1,26 @@
+/* ============================================================================
+   reduced-motion.css : Mouvement réduit : on coupe les animations pour les personnes qui le demandent.
+   Ce fichier doit rester le DERNIER chargé, pour l'emporter sur les autres règles.
+   ============================================================================ */
+/* Pour les personnes qui ont demandé moins d’animations dans leur système */
+@media (prefers-reduced-motion: reduce) {
+  /* Page entière : défilement doux vers les ancres, avec une marge pour ne pas passer sous le menu fixe */
+  html {
+    scroll-behavior: auto;  /* défilement doux vers les ancres */
+  }
+
+  /* On coupe toutes les animations et transitions (le contenu reste visible) */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;  /* lance une animation (nom, durée, répétition) */
+    transition: none !important;  /* animation douce lors des changements */
+  }
+
+  /* Éléments qui apparaissent au défilement : invisibles et décalés vers le bas au départ (seulement si JavaScript tourne) */
+  html.js .reveal {
+    opacity: 1;  /* transparence (0 = invisible, 1 = opaque) */
+    transform: none;  /* déplace, tourne ou agrandit l'élément */
+  }
+
+}
