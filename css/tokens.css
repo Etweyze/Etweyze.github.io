@@ -6,46 +6,66 @@
    ============================================================================ */
 /* Variables de couleur et de police : on les change ici, et tout le site suit (thème CLAIR par défaut) */
 :root {
-  --bg: #f5f3fb; /* couleur de fond de la page */
-  --bg-2: #ece9f8; /* fond des sections alternées (un peu différent) */
-  --surface: #ffffff; /* fond des cartes */
-  --surface-2: #f1effb; /* fond des zones secondaires */
-  --ink: #14172b; /* couleur du texte principal */
-  --muted: #566079; /* couleur du texte secondaire (gris) */
-  --line: #dcd9ee; /* couleur des bordures et des traits */
-  --accent: #0f7a89; /* couleur d'accent (turquoise) */
-  --accent-ink: #ffffff; /* couleur du texte posé sur un fond accent */
-  --accent-soft: #ddf0f2; /* version très claire de l'accent (fonds) */
-  --violet: #6a3fd0; /* violet de Melina */
-  --violet-soft: #ebe4fb; /* version très claire du violet */
-  --pink: #c2338f; /* rose de Melina */
-  --lime: #4a8400; /* vert citron (voyant « disponible ») */
-  --amber: #b25f00; /* ambre (réserve) */
-  --code-bg: #10162a; /* fond des fenêtres de code */
-  --code-ink: #dbe3f0; /* couleur du texte dans le code */
-  --code-key: #8fd0d6; /* couleur des mots-clés dans le code */
-  --code-str: #f3c98b; /* couleur des chaînes de texte dans le code */
-  --code-dim: #8794b0; /* couleur des commentaires dans le code */
-  --glow: rgba(
-    130,
-    80,
-    230,
-    0.3
-  ); /* couleur de l'aura violette autour de Melina */
-  --shadow: 0 28px 60px -34px rgba(40, 25, 110, 0.42); /* ombre portée des cartes */
-  --danger: #d23a40; /* couleur des erreurs */
-  --display:
-    'Sora', 'Avenir Next', 'Segoe UI', sans-serif; /* police des titres */
-  --body:
-    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; /* police du texte */
-  --mono:
-    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; /* police à chasse fixe (code) */
+    --bg: #f5f3fb; /* couleur de fond de la page */
+    --bg-2: #ece9f8; /* fond des sections alternées (un peu différent) */
+    --surface: #ffffff; /* fond des cartes */
+    --surface-2: #f1effb; /* fond des zones secondaires */
+    --ink: #14172b; /* couleur du texte principal */
+    --muted: #566079; /* couleur du texte secondaire (gris) */
+    --line: #dcd9ee; /* couleur des bordures et des traits */
+    --accent: #0f7a89; /* couleur d'accent (turquoise) */
+    --accent-ink: #ffffff; /* couleur du texte posé sur un fond accent */
+    --accent-soft: #ddf0f2; /* version très claire de l'accent (fonds) */
+    --violet: #6a3fd0; /* violet de Melina */
+    --violet-soft: #ebe4fb; /* version très claire du violet */
+    --pink: #c2338f; /* rose de Melina */
+    --lime: #4a8400; /* vert citron (voyant « disponible ») */
+    --amber: #b25f00; /* ambre (réserve) */
+    --code-bg: #10162a; /* fond des fenêtres de code */
+    --code-ink: #dbe3f0; /* couleur du texte dans le code */
+    --code-key: #8fd0d6; /* couleur des mots-clés dans le code */
+    --code-str: #f3c98b; /* couleur des chaînes de texte dans le code */
+    --code-dim: #8794b0; /* couleur des commentaires dans le code */
+    --glow: rgba(130, 80, 230, 0.3); /* couleur de l'aura violette autour de Melina */
+    --shadow: 0 28px 60px -34px rgba(40, 25, 110, 0.42); /* ombre portée des cartes */
+    --danger: #d23a40; /* couleur des erreurs */
+    --display: "Sora", "Avenir Next", "Segoe UI", sans-serif; /* police des titres */
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; /* police du texte */
+    --mono:
+        "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; /* police à chasse fixe (code) */
 }
 
 /* Quand l'ordinateur du visiteur est réglé en mode sombre */
 @media (prefers-color-scheme: dark) {
-  /* Thème SOMBRE automatique, sauf si le visiteur a choisi « clair » avec le bouton */
-  :root:not([data-theme='light']) {
+    /* Thème SOMBRE automatique, sauf si le visiteur a choisi « clair » avec le bouton */
+    :root:not([data-theme="light"]) {
+        --bg: #080e1c; /* couleur de fond de la page */
+        --bg-2: #0b1325; /* fond des sections alternées (un peu différent) */
+        --surface: #0f192d; /* fond des cartes */
+        --surface-2: #14223b; /* fond des zones secondaires */
+        --ink: #eaf0f8; /* couleur du texte principal */
+        --muted: #9bacc3; /* couleur du texte secondaire (gris) */
+        --line: #1d2e4d; /* couleur des bordures et des traits */
+        --accent: #5fd2da; /* couleur d'accent (turquoise) */
+        --accent-ink: #04121a; /* couleur du texte posé sur un fond accent */
+        --accent-soft: rgba(95, 210, 218, 0.12); /* version très claire de l'accent (fonds) */
+        --violet: #b78fff; /* violet de Melina */
+        --violet-soft: rgba(183, 143, 255, 0.14); /* version très claire du violet */
+        --pink: #ff6fcf; /* rose de Melina */
+        --lime: #b9f24c; /* vert citron (voyant « disponible ») */
+        --amber: #f3c98b; /* ambre (réserve) */
+        --code-bg: #060b17; /* fond des fenêtres de code */
+        --code-ink: #d8e2ef; /* couleur du texte dans le code */
+        --code-dim: #7d8da6; /* couleur des commentaires dans le code */
+        --glow: rgba(150, 90, 235, 0.42); /* couleur de l'aura violette autour de Melina */
+        --shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85); /* ombre portée des cartes */
+        --danger: #ff7a7f; /* couleur des erreurs */
+        color-scheme: dark; /* thème du navigateur (champs, barres de défilement) */
+    }
+}
+
+/* Thème SOMBRE choisi par le visiteur avec le bouton (mêmes valeurs que ci-dessus) */
+:root[data-theme="dark"] {
     --bg: #080e1c; /* couleur de fond de la page */
     --bg-2: #0b1325; /* fond des sections alternées (un peu différent) */
     --surface: #0f192d; /* fond des cartes */
@@ -55,69 +75,17 @@
     --line: #1d2e4d; /* couleur des bordures et des traits */
     --accent: #5fd2da; /* couleur d'accent (turquoise) */
     --accent-ink: #04121a; /* couleur du texte posé sur un fond accent */
-    --accent-soft: rgba(
-      95,
-      210,
-      218,
-      0.12
-    ); /* version très claire de l'accent (fonds) */
+    --accent-soft: rgba(95, 210, 218, 0.12); /* version très claire de l'accent (fonds) */
     --violet: #b78fff; /* violet de Melina */
-    --violet-soft: rgba(
-      183,
-      143,
-      255,
-      0.14
-    ); /* version très claire du violet */
+    --violet-soft: rgba(183, 143, 255, 0.14); /* version très claire du violet */
     --pink: #ff6fcf; /* rose de Melina */
     --lime: #b9f24c; /* vert citron (voyant « disponible ») */
     --amber: #f3c98b; /* ambre (réserve) */
     --code-bg: #060b17; /* fond des fenêtres de code */
     --code-ink: #d8e2ef; /* couleur du texte dans le code */
     --code-dim: #7d8da6; /* couleur des commentaires dans le code */
-    --glow: rgba(
-      150,
-      90,
-      235,
-      0.42
-    ); /* couleur de l'aura violette autour de Melina */
+    --glow: rgba(150, 90, 235, 0.42); /* couleur de l'aura violette autour de Melina */
     --shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85); /* ombre portée des cartes */
     --danger: #ff7a7f; /* couleur des erreurs */
     color-scheme: dark; /* thème du navigateur (champs, barres de défilement) */
-  }
-}
-
-/* Thème SOMBRE choisi par le visiteur avec le bouton (mêmes valeurs que ci-dessus) */
-:root[data-theme='dark'] {
-  --bg: #080e1c; /* couleur de fond de la page */
-  --bg-2: #0b1325; /* fond des sections alternées (un peu différent) */
-  --surface: #0f192d; /* fond des cartes */
-  --surface-2: #14223b; /* fond des zones secondaires */
-  --ink: #eaf0f8; /* couleur du texte principal */
-  --muted: #9bacc3; /* couleur du texte secondaire (gris) */
-  --line: #1d2e4d; /* couleur des bordures et des traits */
-  --accent: #5fd2da; /* couleur d'accent (turquoise) */
-  --accent-ink: #04121a; /* couleur du texte posé sur un fond accent */
-  --accent-soft: rgba(
-    95,
-    210,
-    218,
-    0.12
-  ); /* version très claire de l'accent (fonds) */
-  --violet: #b78fff; /* violet de Melina */
-  --violet-soft: rgba(183, 143, 255, 0.14); /* version très claire du violet */
-  --pink: #ff6fcf; /* rose de Melina */
-  --lime: #b9f24c; /* vert citron (voyant « disponible ») */
-  --amber: #f3c98b; /* ambre (réserve) */
-  --code-bg: #060b17; /* fond des fenêtres de code */
-  --code-ink: #d8e2ef; /* couleur du texte dans le code */
-  --code-dim: #7d8da6; /* couleur des commentaires dans le code */
-  --glow: rgba(
-    150,
-    90,
-    235,
-    0.42
-  ); /* couleur de l'aura violette autour de Melina */
-  --shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85); /* ombre portée des cartes */
-  --danger: #ff7a7f; /* couleur des erreurs */
-  color-scheme: dark; /* thème du navigateur (champs, barres de défilement) */
 }

@@ -13,19 +13,19 @@
  * @returns {HTMLCanvasElement}
  */
 export function createCanvas(width, height) {
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  return canvas;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    return canvas;
 }
 
 /** État partagé : les autres fichiers le lisent (import { scene }) et le modifient. */
 export const scene = {
-  time: 0, // horloge de la scène, en secondes (n'avance que si Melina est visible à l'écran)
-  scale: 0.4, // échelle du canvas de travail par rapport au repère d'origine
-  canvas: null, // le canvas de travail
-  ctx: null, // son « crayon » : l'objet avec lequel on dessine (drawImage, translate…)
-  hasBlur: false, // le navigateur sait-il flouter dans un canvas ? (ctx.filter n'existe pas partout)
+    time: 0, // horloge de la scène, en secondes (n'avance que si Melina est visible à l'écran)
+    scale: 0.4, // échelle du canvas de travail par rapport au repère d'origine
+    canvas: null, // le canvas de travail
+    ctx: null, // son « crayon » : l'objet avec lequel on dessine (drawImage, translate…)
+    hasBlur: false, // le navigateur sait-il flouter dans un canvas ? (ctx.filter n'existe pas partout)
 };
 
 /**
@@ -35,9 +35,9 @@ export const scene = {
  * @param {number} scale - échelle (0,4 = 40 % de la taille d'origine)
  */
 export function setupScene(width, height, scale) {
-  scene.scale = scale;
-  scene.canvas = createCanvas(width, height);
-  scene.ctx = scene.canvas.getContext('2d');
-  scene.ctx.imageSmoothingQuality = 'high'; // lissage de qualité quand on redimensionne
-  scene.hasBlur = 'filter' in scene.ctx; // Safari ancien : pas de flou, on garde juste la pulsation
+    scene.scale = scale;
+    scene.canvas = createCanvas(width, height);
+    scene.ctx = scene.canvas.getContext("2d");
+    scene.ctx.imageSmoothingQuality = "high"; // lissage de qualité quand on redimensionne
+    scene.hasBlur = "filter" in scene.ctx; // Safari ancien : pas de flou, on garde juste la pulsation
 }

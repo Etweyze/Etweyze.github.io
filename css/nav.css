@@ -4,310 +4,310 @@
    ============================================================================ */
 /* Barre de navigation : collée en haut, fond semi-transparent flouté, trait en bas */
 .nav {
-  position: sticky; /* reste collé en haut pendant le défilement */
-  top: 0; /* distance par rapport au haut */
-  z-index: 30; /* ordre d'empilement (plus grand = devant) */
-  padding-top: env(safe-area-inset-top, 0px); /* espace intérieur en haut */
-  background: color-mix(
-    in srgb,
-    var(--bg) 78%,
-    transparent
-  ); /* fond (couleur, dégradé ou image) */
-  backdrop-filter: blur(14px) saturate(1.3); /* floute ce qui se trouve derrière l'élément */
-  -webkit-backdrop-filter: blur(14px) saturate(1.3); /* idem pour Safari */
-  border-bottom: 1px solid var(--line); /* bordure du bas */
+    position: sticky; /* reste collé en haut pendant le défilement */
+    top: 0; /* distance par rapport au haut */
+    z-index: 30; /* ordre d'empilement (plus grand = devant) */
+    padding-top: env(safe-area-inset-top, 0px); /* espace intérieur en haut */
+    background: color-mix(
+        in srgb,
+        var(--bg) 78%,
+        transparent
+    ); /* fond (couleur, dégradé ou image) */
+    backdrop-filter: blur(14px) saturate(1.3); /* floute ce qui se trouve derrière l'élément */
+    -webkit-backdrop-filter: blur(14px) saturate(1.3); /* idem pour Safari */
+    border-bottom: 1px solid var(--line); /* bordure du bas */
 }
 
 /* Barre de progression de lecture sous le menu : sa largeur suit le défilement (variable --p) */
 #progress {
-  position: absolute; /* placé librement dans le bloc parent */
-  left: 0; /* distance par rapport à la gauche */
-  right: 0; /* distance par rapport à la droite */
-  bottom: -1px; /* distance par rapport au bas */
-  height: 2px; /* hauteur */
-  transform-origin: 0 50%; /* point autour duquel se fait la transformation */
-  transform: scaleX(var(--p, 0)); /* déplace, tourne ou agrandit l'élément */
-  background: linear-gradient(
-    90deg,
-    var(--accent),
-    var(--violet),
-    var(--pink)
-  ); /* fond (couleur, dégradé ou image) */
+    position: absolute; /* placé librement dans le bloc parent */
+    left: 0; /* distance par rapport à la gauche */
+    right: 0; /* distance par rapport à la droite */
+    bottom: -1px; /* distance par rapport au bas */
+    height: 2px; /* hauteur */
+    transform-origin: 0 50%; /* point autour duquel se fait la transformation */
+    transform: scaleX(var(--p, 0)); /* déplace, tourne ou agrandit l'élément */
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--violet),
+        var(--pink)
+    ); /* fond (couleur, dégradé ou image) */
 }
 
 /* Contenu du menu : logo à gauche, outils à droite, hauteur fixe */
 .nav .wrap {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  align-items: center; /* alignement vertical des enfants */
-  justify-content: space-between; /* alignement horizontal des enfants */
-  gap: 16px; /* espace entre les enfants */
-  height: 64px; /* hauteur */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    align-items: center; /* alignement vertical des enfants */
+    justify-content: space-between; /* alignement horizontal des enfants */
+    gap: 16px; /* espace entre les enfants */
+    height: 64px; /* hauteur */
 }
 
 /* Logo « matteo.dev » en police à chasse fixe */
 .brand {
-  font-family: var(--mono); /* police utilisée */
-  font-weight: 500; /* épaisseur du texte */
-  font-size: 16px; /* taille du texte */
-  text-decoration: none; /* soulignement du texte */
-  white-space: nowrap; /* retours à la ligne du texte */
+    font-family: var(--mono); /* police utilisée */
+    font-weight: 500; /* épaisseur du texte */
+    font-size: 16px; /* taille du texte */
+    text-decoration: none; /* soulignement du texte */
+    white-space: nowrap; /* retours à la ligne du texte */
 }
 
 /* Le « .dev » du logo en couleur accent */
 .brand span {
-  color: var(--accent); /* couleur du texte */
+    color: var(--accent); /* couleur du texte */
 }
 
 /* Liste des liens du menu (en ligne sur ordinateur) */
 .links {
-  list-style: none; /* puces des listes */
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  align-items: center; /* alignement vertical des enfants */
-  gap: 2px; /* espace entre les enfants */
-  margin: 0 auto 0 28px; /* espace extérieur autour du bloc */
-  padding: 0; /* espace à l'intérieur du bloc */
+    list-style: none; /* puces des listes */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    align-items: center; /* alignement vertical des enfants */
+    gap: 2px; /* espace entre les enfants */
+    margin: 0 auto 0 28px; /* espace extérieur autour du bloc */
+    padding: 0; /* espace à l'intérieur du bloc */
 }
 
 /* Un lien du menu : gris, il devient plus foncé au survol */
 .links a {
-  position: relative; /* reste à sa place, sert de repère aux enfants */
-  display: block; /* l'élément prend toute la largeur */
-  padding: 8px 12px; /* espace à l'intérieur du bloc */
-  border-radius: 9px; /* coins arrondis */
-  text-decoration: none; /* soulignement du texte */
-  font-size: 14.5px; /* taille du texte */
-  font-weight: 500; /* épaisseur du texte */
-  color: var(--muted); /* couleur du texte */
-  transition: color 0.2s; /* animation douce lors des changements */
+    position: relative; /* reste à sa place, sert de repère aux enfants */
+    display: block; /* l'élément prend toute la largeur */
+    padding: 8px 12px; /* espace à l'intérieur du bloc */
+    border-radius: 9px; /* coins arrondis */
+    text-decoration: none; /* soulignement du texte */
+    font-size: 14.5px; /* taille du texte */
+    font-weight: 500; /* épaisseur du texte */
+    color: var(--muted); /* couleur du texte */
+    transition: color 0.2s; /* animation douce lors des changements */
 }
 
 /* Lien survolé ou section actuellement affichée : texte plus marqué */
 .links a:hover,
-.links a[aria-current='true'] {
-  color: var(--ink); /* couleur du texte */
+.links a[aria-current="true"] {
+    color: var(--ink); /* couleur du texte */
 }
 
 /* Petit trait coloré sous le lien de la section actuelle */
-.links a[aria-current='true']::after {
-  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  position: absolute; /* placé librement dans le bloc parent */
-  left: 12px; /* distance par rapport à la gauche */
-  right: 12px; /* distance par rapport à la droite */
-  bottom: 2px; /* distance par rapport au bas */
-  height: 2px; /* hauteur */
-  border-radius: 2px; /* coins arrondis */
-  background: linear-gradient(
-    90deg,
-    var(--accent),
-    var(--violet)
-  ); /* fond (couleur, dégradé ou image) */
+.links a[aria-current="true"]::after {
+    content: ""; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+    position: absolute; /* placé librement dans le bloc parent */
+    left: 12px; /* distance par rapport à la gauche */
+    right: 12px; /* distance par rapport à la droite */
+    bottom: 2px; /* distance par rapport au bas */
+    height: 2px; /* hauteur */
+    border-radius: 2px; /* coins arrondis */
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--violet)
+    ); /* fond (couleur, dégradé ou image) */
 }
 
 /* Le bouton « Me contacter » dans le menu garde son texte foncé */
 .links a.btn-cta,
 .links a.btn-cta:hover {
-  color: var(--accent-ink); /* couleur du texte */
+    color: var(--accent-ink); /* couleur du texte */
 }
 
 /* Le bouton « Me contacter » du menu n'existe que sur téléphone (caché sur ordinateur) */
 .links .only-mobile {
-  display: none; /* l'élément est caché */
+    display: none; /* l'élément est caché */
 }
 
 /* Groupe de boutons à droite : thème, langue, contact, menu */
 .tools {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  align-items: center; /* alignement vertical des enfants */
-  gap: 8px; /* espace entre les enfants */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    align-items: center; /* alignement vertical des enfants */
+    gap: 8px; /* espace entre les enfants */
 }
 
 /* Boutons carrés à bordure fine (thème, langue, menu) */
 .icon-btn,
 .lang-toggle {
-  height: 38px; /* hauteur */
-  min-width: 38px; /* largeur minimale */
-  display: inline-grid; /* grille en ligne avec le texte */
-  place-items: center; /* centre le contenu dans les cellules */
-  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
-  background: transparent; /* fond (couleur, dégradé ou image) */
-  color: var(--ink); /* couleur du texte */
-  border-radius: 10px; /* coins arrondis */
-  cursor: pointer; /* curseur en forme de main (élément cliquable) */
-  transition:
-    border-color 0.2s,
-    color 0.2s,
-    background 0.2s; /* animation douce lors des changements */
+    height: 38px; /* hauteur */
+    min-width: 38px; /* largeur minimale */
+    display: inline-grid; /* grille en ligne avec le texte */
+    place-items: center; /* centre le contenu dans les cellules */
+    border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+    background: transparent; /* fond (couleur, dégradé ou image) */
+    color: var(--ink); /* couleur du texte */
+    border-radius: 10px; /* coins arrondis */
+    cursor: pointer; /* curseur en forme de main (élément cliquable) */
+    transition:
+        border-color 0.2s,
+        color 0.2s,
+        background 0.2s; /* animation douce lors des changements */
 }
 
 /* Au survol : bordure et texte en couleur accent */
 .icon-btn:hover,
 .lang-toggle:hover {
-  border-color: var(--accent); /* couleur de la bordure */
-  color: var(--accent); /* couleur du texte */
-  background: var(--accent-soft); /* fond (couleur, dégradé ou image) */
+    border-color: var(--accent); /* couleur de la bordure */
+    color: var(--accent); /* couleur du texte */
+    background: var(--accent-soft); /* fond (couleur, dégradé ou image) */
 }
 
 /* Bouton de langue : lettres en police à chasse fixe */
 .lang-toggle {
-  font-family: var(--mono); /* police utilisée */
-  font-size: 13px; /* taille du texte */
-  font-weight: 500; /* épaisseur du texte */
-  padding: 0 10px; /* espace à l'intérieur du bloc */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 13px; /* taille du texte */
+    font-weight: 500; /* épaisseur du texte */
+    padding: 0 10px; /* espace à l'intérieur du bloc */
 }
 
 /* Icônes dessinées en traits fins (pas de remplissage) */
 .icon-btn svg {
-  width: 18px; /* largeur */
-  height: 18px; /* hauteur */
-  fill: none; /* couleur de remplissage d'une icône SVG */
-  stroke: currentColor; /* couleur du trait d'une icône SVG */
-  stroke-width: 1.8; /* épaisseur des traits SVG */
-  stroke-linecap: round; /* extrémités des traits SVG */
-  stroke-linejoin: round; /* jonctions des traits SVG */
+    width: 18px; /* largeur */
+    height: 18px; /* hauteur */
+    fill: none; /* couleur de remplissage d'une icône SVG */
+    stroke: currentColor; /* couleur du trait d'une icône SVG */
+    stroke-width: 1.8; /* épaisseur des traits SVG */
+    stroke-linecap: round; /* extrémités des traits SVG */
+    stroke-linejoin: round; /* jonctions des traits SVG */
 }
 
 /* Par défaut on cache le soleil et on montre la lune (thème sombre) */
 .icon-btn .sun {
-  display: none; /* l'élément est caché */
+    display: none; /* l'élément est caché */
 }
 
 /* En thème clair : on cache la lune... */
-html[data-eff='light'] .icon-btn .moon {
-  display: none; /* l'élément est caché */
+html[data-eff="light"] .icon-btn .moon {
+    display: none; /* l'élément est caché */
 }
 
 /* ...et on montre le soleil */
-html[data-eff='light'] .icon-btn .sun {
-  display: block; /* l'élément prend toute la largeur */
+html[data-eff="light"] .icon-btn .sun {
+    display: block; /* l'élément prend toute la largeur */
 }
 
 /* Bouton « Me contacter » du menu : fond accent */
 .btn-cta {
-  display: inline-flex; /* comme flex, mais en ligne avec le texte */
-  align-items: center; /* alignement vertical des enfants */
-  height: 38px; /* hauteur */
-  padding: 0 16px; /* espace à l'intérieur du bloc */
-  border-radius: 10px; /* coins arrondis */
-  background: var(--accent); /* fond (couleur, dégradé ou image) */
-  color: var(--accent-ink); /* couleur du texte */
-  font-weight: 600; /* épaisseur du texte */
-  font-size: 14.5px; /* taille du texte */
-  text-decoration: none; /* soulignement du texte */
-  transition:
-    transform 0.15s,
-    box-shadow 0.2s; /* animation douce lors des changements */
+    display: inline-flex; /* comme flex, mais en ligne avec le texte */
+    align-items: center; /* alignement vertical des enfants */
+    height: 38px; /* hauteur */
+    padding: 0 16px; /* espace à l'intérieur du bloc */
+    border-radius: 10px; /* coins arrondis */
+    background: var(--accent); /* fond (couleur, dégradé ou image) */
+    color: var(--accent-ink); /* couleur du texte */
+    font-weight: 600; /* épaisseur du texte */
+    font-size: 14.5px; /* taille du texte */
+    text-decoration: none; /* soulignement du texte */
+    transition:
+        transform 0.15s,
+        box-shadow 0.2s; /* animation douce lors des changements */
 }
 
 /* Au survol : il monte légèrement et une lueur apparaît */
 .btn-cta:hover {
-  transform: translateY(-1px); /* déplace, tourne ou agrandit l'élément */
-  box-shadow: 0 10px 24px -10px var(--accent); /* ombre autour du bloc */
+    transform: translateY(-1px); /* déplace, tourne ou agrandit l'élément */
+    box-shadow: 0 10px 24px -10px var(--accent); /* ombre autour du bloc */
 }
 
 /* Bouton à 3 traits du menu mobile (caché sur ordinateur) */
 .burger {
-  display: none; /* l'élément est caché */
-  flex-direction: column; /* sens du rangement des enfants */
-  justify-content: center; /* alignement horizontal des enfants */
-  align-items: center; /* alignement vertical des enfants */
-  gap: 4px; /* espace entre les enfants */
+    display: none; /* l'élément est caché */
+    flex-direction: column; /* sens du rangement des enfants */
+    justify-content: center; /* alignement horizontal des enfants */
+    align-items: center; /* alignement vertical des enfants */
+    gap: 4px; /* espace entre les enfants */
 }
 
 /* Un des 3 traits du bouton menu */
 .burger i {
-  display: block; /* l'élément prend toute la largeur */
-  width: 18px; /* largeur */
-  height: 2px; /* hauteur */
-  border-radius: 2px; /* coins arrondis */
-  background: currentColor; /* fond (couleur, dégradé ou image) */
-  transition:
-    transform 0.25s,
-    opacity 0.2s; /* animation douce lors des changements */
+    display: block; /* l'élément prend toute la largeur */
+    width: 18px; /* largeur */
+    height: 2px; /* hauteur */
+    border-radius: 2px; /* coins arrondis */
+    background: currentColor; /* fond (couleur, dégradé ou image) */
+    transition:
+        transform 0.25s,
+        opacity 0.2s; /* animation douce lors des changements */
 }
 
 /* Menu ouvert : le 1er trait descend et pivote... */
 .nav.open .burger i:nth-child(1) {
-  transform: translateY(6px) rotate(45deg); /* déplace, tourne ou agrandit l'élément */
+    transform: translateY(6px) rotate(45deg); /* déplace, tourne ou agrandit l'élément */
 }
 
 /* ...le 2e trait disparaît... */
 .nav.open .burger i:nth-child(2) {
-  opacity: 0; /* invisible */
+    opacity: 0; /* invisible */
 }
 
 /* ...et le 3e monte et pivote : ça forme une croix */
 .nav.open .burger i:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg); /* déplace, tourne ou agrandit l'élément */
+    transform: translateY(-6px) rotate(-45deg); /* déplace, tourne ou agrandit l'élément */
 }
 
 /* Sur téléphone et petite tablette : menu burger à la place des liens */
 @media (max-width: 820px) {
-  /* Bouton à 3 traits du menu mobile (caché sur ordinateur) */
-  .burger {
-    display: inline-flex; /* comme flex, mais en ligne avec le texte */
-  }
+    /* Bouton à 3 traits du menu mobile (caché sur ordinateur) */
+    .burger {
+        display: inline-flex; /* comme flex, mais en ligne avec le texte */
+    }
 
-  /* Le bouton « Me contacter » de la barre est caché (il est dans le menu) */
-  .tools .btn-cta {
-    display: none; /* l'élément est caché */
-  }
+    /* Le bouton « Me contacter » de la barre est caché (il est dans le menu) */
+    .tools .btn-cta {
+        display: none; /* l'élément est caché */
+    }
 
-  /* Liste des liens du menu (en ligne sur ordinateur) */
-  .links {
-    position: absolute; /* placé librement dans le bloc parent */
-    left: 0; /* distance par rapport à la gauche */
-    right: 0; /* distance par rapport à la droite */
-    top: 100%; /* distance par rapport au haut */
-    margin: 0; /* espace extérieur autour du bloc */
-    padding: 10px max(20px, env(safe-area-inset-left, 0px)) 18px; /* espace à l'intérieur du bloc */
-    flex-direction: column; /* sens du rangement des enfants */
-    align-items: stretch; /* alignement vertical des enfants */
-    gap: 2px; /* espace entre les enfants */
-    background: var(--bg); /* fond (couleur, dégradé ou image) */
-    border-bottom: 1px solid var(--line); /* bordure du bas */
-    box-shadow: 0 30px 40px -30px rgba(0, 0, 0, 0.5); /* ombre autour du bloc */
-    transform: translateY(-8px); /* déplace, tourne ou agrandit l'élément */
-    opacity: 0; /* invisible */
-    visibility: hidden; /* visible ou caché sans changer la mise en page */
-    transition:
-      opacity 0.2s,
-      transform 0.2s,
-      visibility 0.2s; /* animation douce lors des changements */
-  }
+    /* Liste des liens du menu (en ligne sur ordinateur) */
+    .links {
+        position: absolute; /* placé librement dans le bloc parent */
+        left: 0; /* distance par rapport à la gauche */
+        right: 0; /* distance par rapport à la droite */
+        top: 100%; /* distance par rapport au haut */
+        margin: 0; /* espace extérieur autour du bloc */
+        padding: 10px max(20px, env(safe-area-inset-left, 0px)) 18px; /* espace à l'intérieur du bloc */
+        flex-direction: column; /* sens du rangement des enfants */
+        align-items: stretch; /* alignement vertical des enfants */
+        gap: 2px; /* espace entre les enfants */
+        background: var(--bg); /* fond (couleur, dégradé ou image) */
+        border-bottom: 1px solid var(--line); /* bordure du bas */
+        box-shadow: 0 30px 40px -30px rgba(0, 0, 0, 0.5); /* ombre autour du bloc */
+        transform: translateY(-8px); /* déplace, tourne ou agrandit l'élément */
+        opacity: 0; /* invisible */
+        visibility: hidden; /* visible ou caché sans changer la mise en page */
+        transition:
+            opacity 0.2s,
+            transform 0.2s,
+            visibility 0.2s; /* animation douce lors des changements */
+    }
 
-  /* Menu ouvert : le panneau devient visible et glisse vers sa place */
-  .nav.open .links {
-    opacity: 1; /* transparence (0 = invisible, 1 = opaque) */
-    transform: none; /* déplace, tourne ou agrandit l'élément */
-    visibility: visible; /* visible ou caché sans changer la mise en page */
-  }
+    /* Menu ouvert : le panneau devient visible et glisse vers sa place */
+    .nav.open .links {
+        opacity: 1; /* transparence (0 = invisible, 1 = opaque) */
+        transform: none; /* déplace, tourne ou agrandit l'élément */
+        visibility: visible; /* visible ou caché sans changer la mise en page */
+    }
 
-  /* Un lien du menu : gris, il devient plus foncé au survol */
-  .links a {
-    padding: 13px 12px; /* espace à l'intérieur du bloc */
-    font-size: 16px; /* taille du texte */
-  }
+    /* Un lien du menu : gris, il devient plus foncé au survol */
+    .links a {
+        padding: 13px 12px; /* espace à l'intérieur du bloc */
+        font-size: 16px; /* taille du texte */
+    }
 
-  /* Petit trait coloré sous le lien de la section actuelle */
-  .links a[aria-current='true']::after {
-    display: none; /* l'élément est caché */
-  }
+    /* Petit trait coloré sous le lien de la section actuelle */
+    .links a[aria-current="true"]::after {
+        display: none; /* l'élément est caché */
+    }
 
-  /* Dans le menu mobile : la section actuelle a un fond coloré */
-  .links a[aria-current='true'] {
-    background: var(--accent-soft); /* fond (couleur, dégradé ou image) */
-    color: var(--accent); /* couleur du texte */
-  }
+    /* Dans le menu mobile : la section actuelle a un fond coloré */
+    .links a[aria-current="true"] {
+        background: var(--accent-soft); /* fond (couleur, dégradé ou image) */
+        color: var(--accent); /* couleur du texte */
+    }
 
-  /* Le bouton « Me contacter » du menu n'existe que sur téléphone (caché sur ordinateur) */
-  .links .only-mobile {
-    display: block; /* l'élément prend toute la largeur */
-    margin-top: 8px; /* espace extérieur en haut */
-  }
+    /* Le bouton « Me contacter » du menu n'existe que sur téléphone (caché sur ordinateur) */
+    .links .only-mobile {
+        display: block; /* l'élément prend toute la largeur */
+        margin-top: 8px; /* espace extérieur en haut */
+    }
 
-  /* Bouton « Me contacter » du menu mobile : pleine largeur */
-  .links .only-mobile .btn-cta {
-    height: 46px; /* hauteur */
-    justify-content: center; /* alignement horizontal des enfants */
-  }
+    /* Bouton « Me contacter » du menu mobile : pleine largeur */
+    .links .only-mobile .btn-cta {
+        height: 46px; /* hauteur */
+        justify-content: center; /* alignement horizontal des enfants */
+    }
 }

@@ -3,257 +3,252 @@
    ============================================================================ */
 /* Liste des projets, les uns sous les autres */
 .projects {
-  display: grid; /* les enfants se rangent dans une grille */
-  gap: 24px; /* espace entre les enfants */
+    display: grid; /* les enfants se rangent dans une grille */
+    gap: 24px; /* espace entre les enfants */
 }
 
 /* Carte de projet en deux colonnes : texte et visuel */
 .project {
-  display: grid; /* les enfants se rangent dans une grille */
-  grid-template-columns: 1.02fr 1fr; /* nombre et largeur des colonnes */
-  background: var(--surface); /* fond (couleur, dégradé ou image) */
-  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
-  border-radius: 22px; /* coins arrondis */
-  overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s; /* animation douce lors des changements */
+    display: grid; /* les enfants se rangent dans une grille */
+    grid-template-columns: 1.02fr 1fr; /* nombre et largeur des colonnes */
+    background: var(--surface); /* fond (couleur, dégradé ou image) */
+    border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+    border-radius: 22px; /* coins arrondis */
+    overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s; /* animation douce lors des changements */
 }
 
 /* Au survol : bordure violette et ombre */
 .project:hover {
-  border-color: color-mix(
-    in srgb,
-    var(--violet) 40%,
-    var(--line)
-  ); /* couleur de la bordure */
-  box-shadow: var(--shadow); /* ombre autour du bloc */
+    border-color: color-mix(in srgb, var(--violet) 40%, var(--line)); /* couleur de la bordure */
+    box-shadow: var(--shadow); /* ombre autour du bloc */
 }
 
 /* Carte inversée : le visuel passe à gauche */
 .project.flip {
-  grid-template-columns: 1fr 1.02fr; /* nombre et largeur des colonnes */
+    grid-template-columns: 1fr 1.02fr; /* nombre et largeur des colonnes */
 }
 
 /* Dans la carte inversée, le texte est affiché en second */
 .project.flip .project-body {
-  order: 2; /* ordre d'affichage */
+    order: 2; /* ordre d'affichage */
 }
 
 /* Colonne de texte du projet */
 .project-body {
-  padding: 36px; /* espace à l'intérieur du bloc */
-  min-width: 0; /* largeur minimale */
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  flex-direction: column; /* sens du rangement des enfants */
-  gap: 16px; /* espace entre les enfants */
+    padding: 36px; /* espace à l'intérieur du bloc */
+    min-width: 0; /* largeur minimale */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    flex-direction: column; /* sens du rangement des enfants */
+    gap: 16px; /* espace entre les enfants */
 }
 
 /* Ligne « En cours · Projet personnel » */
 .project-meta {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
-  align-items: center; /* alignement vertical des enfants */
-  gap: 10px; /* espace entre les enfants */
-  font-size: 13.5px; /* taille du texte */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+    align-items: center; /* alignement vertical des enfants */
+    gap: 10px; /* espace entre les enfants */
+    font-size: 13.5px; /* taille du texte */
 }
 
 /* Pastille de statut (En cours) */
 .pill {
-  font-weight: 600; /* épaisseur du texte */
-  padding: 4px 12px; /* espace à l'intérieur du bloc */
-  border-radius: 99px; /* coins arrondis */
-  background: var(--accent-soft); /* fond (couleur, dégradé ou image) */
-  color: var(--accent); /* couleur du texte */
+    font-weight: 600; /* épaisseur du texte */
+    padding: 4px 12px; /* espace à l'intérieur du bloc */
+    border-radius: 99px; /* coins arrondis */
+    background: var(--accent-soft); /* fond (couleur, dégradé ou image) */
+    color: var(--accent); /* couleur du texte */
 }
 
 /* Pastille d’un projet terminé : fond transparent, bordure fine */
 .pill.done {
-  background: transparent; /* fond (couleur, dégradé ou image) */
-  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
-  color: var(--muted); /* couleur du texte */
+    background: transparent; /* fond (couleur, dégradé ou image) */
+    border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+    color: var(--muted); /* couleur du texte */
 }
 
 /* Nom du projet */
 .project h3 {
-  font-size: clamp(26px, 3vw, 34px); /* taille du texte */
-  font-weight: 800; /* épaisseur du texte */
-  letter-spacing: -0.02em; /* espace entre les lettres */
+    font-size: clamp(26px, 3vw, 34px); /* taille du texte */
+    font-weight: 800; /* épaisseur du texte */
+    letter-spacing: -0.02em; /* espace entre les lettres */
 }
 
 /* Description du projet */
 .project p {
-  margin: 0; /* espace extérieur autour du bloc */
-  color: var(--muted); /* couleur du texte */
+    margin: 0; /* espace extérieur autour du bloc */
+    color: var(--muted); /* couleur du texte */
 }
 
 /* Rangée des technologies utilisées */
 .stack {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
-  gap: 8px; /* espace entre les enfants */
-  margin-top: auto; /* espace extérieur en haut */
-  padding-top: 6px; /* espace intérieur en haut */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+    gap: 8px; /* espace entre les enfants */
+    margin-top: auto; /* espace extérieur en haut */
+    padding-top: 6px; /* espace intérieur en haut */
 }
 
 /* Une technologie dans un petit cadre */
 .stack code {
-  font-family: var(--mono); /* police utilisée */
-  font-size: 12.5px; /* taille du texte */
-  padding: 4px 10px; /* espace à l'intérieur du bloc */
-  border-radius: 8px; /* coins arrondis */
-  background: var(--bg); /* fond (couleur, dégradé ou image) */
-  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 12.5px; /* taille du texte */
+    padding: 4px 10px; /* espace à l'intérieur du bloc */
+    border-radius: 8px; /* coins arrondis */
+    background: var(--bg); /* fond (couleur, dégradé ou image) */
+    border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
 }
 
 /* Texte gris (type de projet) */
 .soon {
-  color: var(--muted); /* couleur du texte */
+    color: var(--muted); /* couleur du texte */
 }
 
 /* Barre d’avancement (le fond gris) */
 .meter {
-  height: 6px; /* hauteur */
-  border-radius: 6px; /* coins arrondis */
-  background: var(--line); /* fond (couleur, dégradé ou image) */
-  overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
+    height: 6px; /* hauteur */
+    border-radius: 6px; /* coins arrondis */
+    background: var(--line); /* fond (couleur, dégradé ou image) */
+    overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
 }
 
 /* Partie remplie de la barre (largeur donnée par --v dans le HTML) */
 .meter span {
-  display: block; /* l'élément prend toute la largeur */
-  height: 100%; /* hauteur */
-  width: var(--v, 50%); /* largeur */
-  border-radius: 6px; /* coins arrondis */
-  background: linear-gradient(
-    90deg,
-    var(--accent),
-    var(--violet)
-  ); /* fond (couleur, dégradé ou image) */
+    display: block; /* l'élément prend toute la largeur */
+    height: 100%; /* hauteur */
+    width: var(--v, 50%); /* largeur */
+    border-radius: 6px; /* coins arrondis */
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--violet)
+    ); /* fond (couleur, dégradé ou image) */
 }
 
 /* Légende sous la barre : « 2 étapes sur 4 » */
 .meter-cap {
-  font-family: var(--mono); /* police utilisée */
-  font-size: 12px; /* taille du texte */
-  color: var(--muted); /* couleur du texte */
-  margin: -8px 0 0; /* espace extérieur autour du bloc */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 12px; /* taille du texte */
+    color: var(--muted); /* couleur du texte */
+    margin: -8px 0 0; /* espace extérieur autour du bloc */
 }
 
 /* Liste des étapes du projet */
 .progress {
-  list-style: none; /* puces des listes */
-  margin: 2px 0 0; /* espace extérieur autour du bloc */
-  padding: 0; /* espace à l'intérieur du bloc */
-  display: grid; /* les enfants se rangent dans une grille */
-  gap: 10px; /* espace entre les enfants */
-  font-size: 15px; /* taille du texte */
+    list-style: none; /* puces des listes */
+    margin: 2px 0 0; /* espace extérieur autour du bloc */
+    padding: 0; /* espace à l'intérieur du bloc */
+    display: grid; /* les enfants se rangent dans une grille */
+    gap: 10px; /* espace entre les enfants */
+    font-size: 15px; /* taille du texte */
 }
 
 /* Une étape : pastille + texte */
 .progress li {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  gap: 12px; /* espace entre les enfants */
-  align-items: flex-start; /* alignement vertical des enfants */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    gap: 12px; /* espace entre les enfants */
+    align-items: flex-start; /* alignement vertical des enfants */
 }
 
 /* Pastille ronde d'une étape (vide = à faire) */
 .progress i {
-  flex: none; /* taille de l'élément dans une rangée flex */
-  width: 17px; /* largeur */
-  height: 17px; /* hauteur */
-  margin-top: 3px; /* espace extérieur en haut */
-  border-radius: 50%; /* coins arrondis */
-  border: 2px solid var(--accent); /* bordure (épaisseur, style, couleur) */
+    flex: none; /* taille de l'élément dans une rangée flex */
+    width: 17px; /* largeur */
+    height: 17px; /* hauteur */
+    margin-top: 3px; /* espace extérieur en haut */
+    border-radius: 50%; /* coins arrondis */
+    border: 2px solid var(--accent); /* bordure (épaisseur, style, couleur) */
 }
 
 /* Étape terminée : pastille pleine avec une coche (image SVG intégrée) */
 .progress li.ok i {
-  background: var(--accent)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 100% no-repeat; /* fond (couleur, dégradé ou image) */
+    background: var(--accent)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / 100% no-repeat; /* fond (couleur, dégradé ou image) */
 }
 
 /* Étape à venir : texte grisé */
 .progress li:not(.ok) {
-  color: var(--muted); /* couleur du texte */
+    color: var(--muted); /* couleur du texte */
 }
 
 /* Rangée de boutons du projet */
 .project-actions {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
-  gap: 10px; /* espace entre les enfants */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+    gap: 10px; /* espace entre les enfants */
 }
 
 /* Boutons du projet un peu plus petits */
 .project-actions .btn {
-  padding: 10px 18px; /* espace à l'intérieur du bloc */
-  font-size: 14.5px; /* taille du texte */
+    padding: 10px 18px; /* espace à l'intérieur du bloc */
+    font-size: 14.5px; /* taille du texte */
 }
 
 /* Phrase « Envie d’essayer ? » en couleur accent */
 .play-hint {
-  font-size: 14.5px; /* taille du texte */
-  color: var(--accent) !important; /* couleur du texte */
+    font-size: 14.5px; /* taille du texte */
+    color: var(--accent) !important; /* couleur du texte */
 }
 
 /* Colonne du visuel (Melina, jeu ou code) */
 .visual {
-  background: var(--surface-2); /* fond (couleur, dégradé ou image) */
-  display: grid; /* les enfants se rangent dans une grille */
-  align-content: center; /* alignement vertical du contenu d'une grille */
-  justify-items: center; /* alignement horizontal dans les cellules */
-  padding: 32px; /* espace à l'intérieur du bloc */
-  min-height: 300px; /* hauteur minimale */
-  min-width: 0; /* largeur minimale */
+    background: var(--surface-2); /* fond (couleur, dégradé ou image) */
+    display: grid; /* les enfants se rangent dans une grille */
+    align-content: center; /* alignement vertical du contenu d'une grille */
+    justify-items: center; /* alignement horizontal dans les cellules */
+    padding: 32px; /* espace à l'intérieur du bloc */
+    min-height: 300px; /* hauteur minimale */
+    min-width: 0; /* largeur minimale */
 }
 
 /* Visuel avec aura violette sur fond sombre */
 .visual.aura {
-  background:
-    radial-gradient(circle at 50% 52%, var(--glow), transparent 62%),
-    var(--code-bg); /* fond (couleur, dégradé ou image) */
+    background:
+        radial-gradient(circle at 50% 52%, var(--glow), transparent 62%), var(--code-bg); /* fond (couleur, dégradé ou image) */
 }
 
 /* Dans la carte, la scène de Melina est un peu plus petite */
 .visual .stage {
-  max-width: 360px; /* largeur maximale */
+    max-width: 360px; /* largeur maximale */
 }
 
 /* Phrase sous Melina, couleur adaptée au fond sombre */
 .visual .stage-hint {
-  color: var(--code-dim); /* couleur du texte */
+    color: var(--code-dim); /* couleur du texte */
 }
 
 /* Tablettes et téléphones : une seule colonne */
 @media (max-width: 900px) {
-  /* Les cartes passent sur une colonne */
-  .project,
-  .project.flip {
-    grid-template-columns: 1fr; /* nombre et largeur des colonnes */
-  }
+    /* Les cartes passent sur une colonne */
+    .project,
+    .project.flip {
+        grid-template-columns: 1fr; /* nombre et largeur des colonnes */
+    }
 
-  /* Le visuel passe au-dessus du texte */
-  .project .visual {
-    order: -1; /* ordre d'affichage */
-    min-height: 220px; /* hauteur minimale */
-  }
+    /* Le visuel passe au-dessus du texte */
+    .project .visual {
+        order: -1; /* ordre d'affichage */
+        min-height: 220px; /* hauteur minimale */
+    }
 
-  /* Dans la carte inversée, le texte est affiché en second */
-  .project.flip .project-body {
-    order: 0; /* ordre d'affichage */
-  }
+    /* Dans la carte inversée, le texte est affiché en second */
+    .project.flip .project-body {
+        order: 0; /* ordre d'affichage */
+    }
 
-  /* Moins de marge dans le texte du projet */
-  .project-body {
-    padding: 26px; /* espace à l'intérieur du bloc */
-  }
+    /* Moins de marge dans le texte du projet */
+    .project-body {
+        padding: 26px; /* espace à l'intérieur du bloc */
+    }
 }
 
 /* Fenêtre de code dans un visuel de projet */
 .visual .code {
-  width: 100%; /* largeur */
-  max-width: 360px; /* largeur maximale */
-  font-size: 12.5px; /* taille du texte */
+    width: 100%; /* largeur */
+    max-width: 360px; /* largeur maximale */
+    font-size: 12.5px; /* taille du texte */
 }

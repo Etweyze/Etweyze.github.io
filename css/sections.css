@@ -3,311 +3,307 @@
    ============================================================================ */
 /* Une section de la page : grand espacement vertical */
 .block {
-  position: relative; /* reste à sa place, sert de repère aux enfants */
-  padding-block: 92px; /* espace intérieur en haut et en bas */
+    position: relative; /* reste à sa place, sert de repère aux enfants */
+    padding-block: 92px; /* espace intérieur en haut et en bas */
 }
 
 /* Sections alternées : fond légèrement différent */
 .block.alt {
-  background: var(--bg-2); /* fond (couleur, dégradé ou image) */
+    background: var(--bg-2); /* fond (couleur, dégradé ou image) */
 }
 
 /* En-tête d'une section (petit repère + titre) */
 .head {
-  margin-bottom: 44px; /* espace extérieur en bas */
-  max-width: 46em; /* largeur maximale */
+    margin-bottom: 44px; /* espace extérieur en bas */
+    max-width: 46em; /* largeur maximale */
 }
 
 /* Petit repère en code, par exemple « <about /> » */
 .head .tag {
-  font-family: var(--mono); /* police utilisée */
-  font-size: 13px; /* taille du texte */
-  color: var(--accent); /* couleur du texte */
-  letter-spacing: 0.02em; /* espace entre les lettres */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 13px; /* taille du texte */
+    color: var(--accent); /* couleur du texte */
+    letter-spacing: 0.02em; /* espace entre les lettres */
 }
 
 /* Titre de la section */
 .head h2 {
-  margin-top: 10px; /* espace extérieur en haut */
-  font-size: clamp(30px, 4vw, 46px); /* taille du texte */
-  font-weight: 800; /* épaisseur du texte */
-  letter-spacing: -0.025em; /* espace entre les lettres */
+    margin-top: 10px; /* espace extérieur en haut */
+    font-size: clamp(30px, 4vw, 46px); /* taille du texte */
+    font-weight: 800; /* épaisseur du texte */
+    letter-spacing: -0.025em; /* espace entre les lettres */
 }
 
 /* Phrase d'introduction de la section */
 .head p {
-  margin: 14px 0 0; /* espace extérieur autour du bloc */
-  color: var(--muted); /* couleur du texte */
-  font-size: 17.5px; /* taille du texte */
+    margin: 14px 0 0; /* espace extérieur autour du bloc */
+    color: var(--muted); /* couleur du texte */
+    font-size: 17.5px; /* taille du texte */
 }
 
 /* Petits écrans : sections moins espacées */
 @media (max-width: 700px) {
-  /* Une section de la page : grand espacement vertical */
-  .block {
-    padding-block: 62px; /* espace intérieur en haut et en bas */
-  }
+    /* Une section de la page : grand espacement vertical */
+    .block {
+        padding-block: 62px; /* espace intérieur en haut et en bas */
+    }
 
-  /* En-tête d'une section (petit repère + titre) */
-  .head {
-    margin-bottom: 30px; /* espace extérieur en bas */
-  }
+    /* En-tête d'une section (petit repère + titre) */
+    .head {
+        margin-bottom: 30px; /* espace extérieur en bas */
+    }
 }
 
 /* Éléments avec halo qui suit la souris (on cache ce qui dépasse) */
 .glowable {
-  position: relative; /* reste à sa place, sert de repère aux enfants */
-  overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
+    position: relative; /* reste à sa place, sert de repère aux enfants */
+    overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
 }
 
 /* Le halo : un disque violet centré sur la souris, invisible par défaut */
 .glowable::after {
-  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  position: absolute; /* placé librement dans le bloc parent */
-  inset: 0; /* distance aux 4 bords (haut, droite, bas, gauche) */
-  pointer-events: none; /* laisse passer (none) ou non les clics */
-  opacity: 0; /* invisible */
-  transition: opacity 0.3s; /* animation douce lors des changements */
-  background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--violet) 20%, transparent),
-    transparent 72%
-  ); /* fond (couleur, dégradé ou image) */
+    content: ""; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+    position: absolute; /* placé librement dans le bloc parent */
+    inset: 0; /* distance aux 4 bords (haut, droite, bas, gauche) */
+    pointer-events: none; /* laisse passer (none) ou non les clics */
+    opacity: 0; /* invisible */
+    transition: opacity 0.3s; /* animation douce lors des changements */
+    background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--violet) 20%, transparent),
+        transparent 72%
+    ); /* fond (couleur, dégradé ou image) */
 }
 
 /* Au survol : le halo apparaît */
 .glowable:hover::after {
-  opacity: 1; /* transparence (0 = invisible, 1 = opaque) */
+    opacity: 1; /* transparence (0 = invisible, 1 = opaque) */
 }
 
 /* Section « À propos » en deux colonnes : texte et fiche */
 .about {
-  display: grid; /* les enfants se rangent dans une grille */
-  grid-template-columns: 1.25fr 1fr; /* nombre et largeur des colonnes */
-  gap: 56px; /* espace entre les enfants */
-  align-items: start; /* alignement vertical des enfants */
+    display: grid; /* les enfants se rangent dans une grille */
+    grid-template-columns: 1.25fr 1fr; /* nombre et largeur des colonnes */
+    gap: 56px; /* espace entre les enfants */
+    align-items: start; /* alignement vertical des enfants */
 }
 
 /* Colonne de droite : la fiche et la carte de code, empilées */
 .about-side {
-  display: grid; /* les enfants se rangent dans une grille */
-  gap: 20px; /* espace entre les enfants */
-  min-width: 0; /* largeur minimale */
+    display: grid; /* les enfants se rangent dans une grille */
+    gap: 20px; /* espace entre les enfants */
+    min-width: 0; /* largeur minimale */
 }
 
 /* Paragraphes de présentation */
 .about p {
-  margin: 0 0 18px; /* espace extérieur autour du bloc */
-  max-width: 62ch; /* largeur maximale */
-  font-size: 17.5px; /* taille du texte */
+    margin: 0 0 18px; /* espace extérieur autour du bloc */
+    max-width: 62ch; /* largeur maximale */
+    font-size: 17.5px; /* taille du texte */
 }
 
 /* Mots en gras */
 .about p strong {
-  font-weight: 600; /* épaisseur du texte */
+    font-weight: 600; /* épaisseur du texte */
 }
 
 /* Fiche d'informations (formation, disponibilité…) */
 .facts {
-  list-style: none; /* puces des listes */
-  margin: 0; /* espace extérieur autour du bloc */
-  padding: 8px 24px; /* espace à l'intérieur du bloc */
-  background: var(--surface); /* fond (couleur, dégradé ou image) */
-  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
-  border-radius: 18px; /* coins arrondis */
-  box-shadow: var(--shadow); /* ombre autour du bloc */
+    list-style: none; /* puces des listes */
+    margin: 0; /* espace extérieur autour du bloc */
+    padding: 8px 24px; /* espace à l'intérieur du bloc */
+    background: var(--surface); /* fond (couleur, dégradé ou image) */
+    border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+    border-radius: 18px; /* coins arrondis */
+    box-shadow: var(--shadow); /* ombre autour du bloc */
 }
 
 /* Une ligne de la fiche : libellé à gauche, valeur à droite */
 .facts li {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  justify-content: space-between; /* alignement horizontal des enfants */
-  align-items: baseline; /* alignement vertical des enfants */
-  gap: 18px; /* espace entre les enfants */
-  padding: 15px 0; /* espace à l'intérieur du bloc */
-  border-bottom: 1px solid var(--line); /* bordure du bas */
-  font-size: 15px; /* taille du texte */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    justify-content: space-between; /* alignement horizontal des enfants */
+    align-items: baseline; /* alignement vertical des enfants */
+    gap: 18px; /* espace entre les enfants */
+    padding: 15px 0; /* espace à l'intérieur du bloc */
+    border-bottom: 1px solid var(--line); /* bordure du bas */
+    font-size: 15px; /* taille du texte */
 }
 
 /* La dernière ligne n’a pas de trait en dessous */
 .facts li:last-child {
-  border-bottom: 0; /* bordure du bas */
+    border-bottom: 0; /* bordure du bas */
 }
 
 /* Libellé (gris) */
 .facts span {
-  color: var(--muted); /* couleur du texte */
+    color: var(--muted); /* couleur du texte */
 }
 
 /* Valeur (en gras, alignée à droite) */
 .facts b {
-  font-weight: 600; /* épaisseur du texte */
-  text-align: right; /* alignement du texte */
+    font-weight: 600; /* épaisseur du texte */
+    text-align: right; /* alignement du texte */
 }
 
 /* Valeur mise en avant (la disponibilité) en couleur accent */
 .facts .hot b {
-  color: var(--accent); /* couleur du texte */
+    color: var(--accent); /* couleur du texte */
 }
 
 /* Grille des 4 langages (4 colonnes) */
 .skills {
-  display: grid; /* les enfants se rangent dans une grille */
-  grid-template-columns: repeat(4, 1fr); /* nombre et largeur des colonnes */
-  gap: 16px; /* espace entre les enfants */
+    display: grid; /* les enfants se rangent dans une grille */
+    grid-template-columns: repeat(4, 1fr); /* nombre et largeur des colonnes */
+    gap: 16px; /* espace entre les enfants */
 }
 
 /* Carte d’un langage */
 .lang {
-  --c: var(--accent); /* couleur d'accent propre à cette carte */
-  background: var(--surface); /* fond (couleur, dégradé ou image) */
-  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
-  border-radius: 18px; /* coins arrondis */
-  padding: 24px 22px 22px; /* espace à l'intérieur du bloc */
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  flex-direction: column; /* sens du rangement des enfants */
-  gap: 8px; /* espace entre les enfants */
-  min-height: 176px; /* hauteur minimale */
-  transition:
-    transform 0.25s,
-    border-color 0.25s,
-    box-shadow 0.25s; /* animation douce lors des changements */
+    --c: var(--accent); /* couleur d'accent propre à cette carte */
+    background: var(--surface); /* fond (couleur, dégradé ou image) */
+    border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+    border-radius: 18px; /* coins arrondis */
+    padding: 24px 22px 22px; /* espace à l'intérieur du bloc */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    flex-direction: column; /* sens du rangement des enfants */
+    gap: 8px; /* espace entre les enfants */
+    min-height: 176px; /* hauteur minimale */
+    transition:
+        transform 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s; /* animation douce lors des changements */
 }
 
 /* La 2e carte (CSS) prend la couleur violette */
 .lang:nth-child(2) {
-  --c: var(--violet); /* couleur d'accent propre à cette carte */
+    --c: var(--violet); /* couleur d'accent propre à cette carte */
 }
 
 /* La 3e carte (Java) prend la couleur rose */
 .lang:nth-child(3) {
-  --c: var(--pink); /* couleur d'accent propre à cette carte */
+    --c: var(--pink); /* couleur d'accent propre à cette carte */
 }
 
 /* La 4e carte (C#) prend la couleur citron */
 .lang:nth-child(4) {
-  --c: var(--lime); /* couleur d'accent propre à cette carte */
+    --c: var(--lime); /* couleur d'accent propre à cette carte */
 }
 
 /* Fine bande de couleur en haut de la carte */
 .lang::before {
-  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  position: absolute; /* placé librement dans le bloc parent */
-  left: 0; /* distance par rapport à la gauche */
-  right: 0; /* distance par rapport à la droite */
-  top: 0; /* distance par rapport au haut */
-  height: 3px; /* hauteur */
-  background: var(--c); /* fond (couleur, dégradé ou image) */
-  opacity: 0.85; /* transparence (0 = invisible, 1 = opaque) */
+    content: ""; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+    position: absolute; /* placé librement dans le bloc parent */
+    left: 0; /* distance par rapport à la gauche */
+    right: 0; /* distance par rapport à la droite */
+    top: 0; /* distance par rapport au haut */
+    height: 3px; /* hauteur */
+    background: var(--c); /* fond (couleur, dégradé ou image) */
+    opacity: 0.85; /* transparence (0 = invisible, 1 = opaque) */
 }
 
 /* Au survol : la carte monte et sa bordure se colore */
 .lang:hover {
-  transform: translateY(-5px); /* déplace, tourne ou agrandit l'élément */
-  border-color: color-mix(
-    in srgb,
-    var(--c) 55%,
-    var(--line)
-  ); /* couleur de la bordure */
-  box-shadow: var(--shadow); /* ombre autour du bloc */
+    transform: translateY(-5px); /* déplace, tourne ou agrandit l'élément */
+    border-color: color-mix(in srgb, var(--c) 55%, var(--line)); /* couleur de la bordure */
+    box-shadow: var(--shadow); /* ombre autour du bloc */
 }
 
 /* Gros symbole très pâle en fond de carte (décoration) */
 .lang .ext {
-  position: absolute; /* placé librement dans le bloc parent */
-  right: 14px; /* distance par rapport à la droite */
-  top: 10px; /* distance par rapport au haut */
-  font-family: var(--mono); /* police utilisée */
-  font-size: 54px; /* taille du texte */
-  font-weight: 500; /* épaisseur du texte */
-  line-height: 1; /* hauteur de ligne */
-  color: var(--c); /* couleur du texte */
-  opacity: 0.1; /* transparence (0 = invisible, 1 = opaque) */
-  user-select: none; /* sélection du texte à la souris */
+    position: absolute; /* placé librement dans le bloc parent */
+    right: 14px; /* distance par rapport à la droite */
+    top: 10px; /* distance par rapport au haut */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 54px; /* taille du texte */
+    font-weight: 500; /* épaisseur du texte */
+    line-height: 1; /* hauteur de ligne */
+    color: var(--c); /* couleur du texte */
+    opacity: 0.1; /* transparence (0 = invisible, 1 = opaque) */
+    user-select: none; /* sélection du texte à la souris */
 }
 
 /* Extension du fichier (.html, .css…) en couleur de la carte */
 .lang code {
-  font-family: var(--mono); /* police utilisée */
-  font-size: 13px; /* taille du texte */
-  color: var(--c); /* couleur du texte */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 13px; /* taille du texte */
+    color: var(--c); /* couleur du texte */
 }
 
 /* Nom du langage */
 .lang h3 {
-  font-size: 24px; /* taille du texte */
-  margin-top: auto; /* espace extérieur en haut */
+    font-size: 24px; /* taille du texte */
+    margin-top: auto; /* espace extérieur en haut */
 }
 
 /* Courte description */
 .lang p {
-  margin: 0; /* espace extérieur autour du bloc */
-  color: var(--muted); /* couleur du texte */
-  font-size: 14.5px; /* taille du texte */
+    margin: 0; /* espace extérieur autour du bloc */
+    color: var(--muted); /* couleur du texte */
+    font-size: 14.5px; /* taille du texte */
 }
 
 /* Rangée de bulles (développement web, jeux vidéo…) */
 .domains {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
-  gap: 10px; /* espace entre les enfants */
-  margin-top: 26px; /* espace extérieur en haut */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+    gap: 10px; /* espace entre les enfants */
+    margin-top: 26px; /* espace extérieur en haut */
 }
 
 /* Une bulle */
 .domains span {
-  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
-  background: var(--surface); /* fond (couleur, dégradé ou image) */
-  border-radius: 99px; /* coins arrondis */
-  padding: 7px 15px; /* espace à l'intérieur du bloc */
-  font-size: 14.5px; /* taille du texte */
-  color: var(--muted); /* couleur du texte */
+    border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+    background: var(--surface); /* fond (couleur, dégradé ou image) */
+    border-radius: 99px; /* coins arrondis */
+    padding: 7px 15px; /* espace à l'intérieur du bloc */
+    font-size: 14.5px; /* taille du texte */
+    color: var(--muted); /* couleur du texte */
 }
 
 /* Mot en gras dans une bulle */
 .domains b {
-  color: var(--ink); /* couleur du texte */
-  font-weight: 600; /* épaisseur du texte */
+    color: var(--ink); /* couleur du texte */
+    font-weight: 600; /* épaisseur du texte */
 }
 
 /* Ligne « En cours d'apprentissage » */
 .learning {
-  margin-top: 26px; /* espace extérieur en haut */
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
-  align-items: center; /* alignement vertical des enfants */
-  gap: 10px; /* espace entre les enfants */
-  font-size: 14.5px; /* taille du texte */
-  color: var(--muted); /* couleur du texte */
+    margin-top: 26px; /* espace extérieur en haut */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+    align-items: center; /* alignement vertical des enfants */
+    gap: 10px; /* espace entre les enfants */
+    font-size: 14.5px; /* taille du texte */
+    color: var(--muted); /* couleur du texte */
 }
 
 /* Bulle en pointillés pour une technologie en cours d’apprentissage */
 .learning .tagm {
-  font-family: var(--mono); /* police utilisée */
-  font-size: 12.5px; /* taille du texte */
-  color: var(--violet); /* couleur du texte */
-  border: 1px dashed color-mix(in srgb, var(--violet) 55%, transparent); /* bordure (épaisseur, style, couleur) */
-  border-radius: 99px; /* coins arrondis */
-  padding: 6px 14px; /* espace à l'intérieur du bloc */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 12.5px; /* taille du texte */
+    color: var(--violet); /* couleur du texte */
+    border: 1px dashed color-mix(in srgb, var(--violet) 55%, transparent); /* bordure (épaisseur, style, couleur) */
+    border-radius: 99px; /* coins arrondis */
+    padding: 6px 14px; /* espace à l'intérieur du bloc */
 }
 
 /* Tablettes et téléphones : une seule colonne */
 @media (max-width: 900px) {
-  /* Les langages passent sur 2 colonnes */
-  .skills {
-    grid-template-columns: repeat(2, 1fr); /* nombre et largeur des colonnes */
-  }
+    /* Les langages passent sur 2 colonnes */
+    .skills {
+        grid-template-columns: repeat(2, 1fr); /* nombre et largeur des colonnes */
+    }
 }
 
 /* Très petits écrans */
 @media (max-width: 520px) {
-  /* Les langages passent sur 1 colonne */
-  .skills {
-    grid-template-columns: 1fr; /* nombre et largeur des colonnes */
-  }
+    /* Les langages passent sur 1 colonne */
+    .skills {
+        grid-template-columns: 1fr; /* nombre et largeur des colonnes */
+    }
 
-  /* Cartes de langage moins hautes */
-  .lang {
-    min-height: 140px; /* hauteur minimale */
-  }
+    /* Cartes de langage moins hautes */
+    .lang {
+        min-height: 140px; /* hauteur minimale */
+    }
 }

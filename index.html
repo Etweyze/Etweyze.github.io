@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <!--
   Portfolio de Mattéo Delacourt : page d'accueil.
 
@@ -9,424 +9,334 @@
   - Les attributs data-ia="attribut:clé" font pareil pour les attributs (placeholder, aria-label, alt).
   - Le design est dans css/, le comportement est dans js/ (point d'entrée : js/main.js).
 -->
+<!-- langue de la page ; le script la passe à "en" quand on clique sur EN -->
 <html lang="fr">
-  <!-- langue de la page ; le script la passe à "en" quand on clique sur EN -->
-  <head>
-    <meta charset="utf-8" />
+<head>
     <!-- encodage des caractères : permet les accents -->
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
+    <meta charset="utf-8">
     <!-- affichage correct sur téléphone -->
-    <title>Mattéo Delacourt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <!-- titre de l'onglet -->
-    <meta
-      name="description"
-      content="Portfolio de Mattéo Delacourt, étudiant en BTS SIO option SLAM, à la recherche d'un stage en développement web ou logiciel."
-    />
+    <title>Mattéo Delacourt</title>
     <!-- texte affiché par Google -->
-    <meta name="author" content="Mattéo Delacourt" />
-    <meta name="color-scheme" content="light dark" />
+    <meta
+        name="description"
+        content="Portfolio de Mattéo Delacourt, étudiant en BTS SIO option SLAM, à la recherche d'un stage en développement web ou logiciel.">
+    <meta name="author" content="Mattéo Delacourt">
     <!-- le navigateur sait que le site existe en clair et en sombre -->
-    <meta name="theme-color" content="#080e1c" />
+    <meta name="color-scheme" content="light dark">
     <!-- couleur de la barre du navigateur sur téléphone -->
+    <meta name="theme-color" content="#080e1c">
 
     <!-- Icônes : onglet du navigateur et écran d'accueil du téléphone -->
-    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-    <link rel="canonical" href="https://etweyze.github.io/" />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <!-- adresse officielle de la page -->
+    <link rel="canonical" href="https://etweyze.github.io/">
 
     <!-- Aperçu quand on partage le lien (LinkedIn, WhatsApp, Discord…) : protocole « Open Graph » -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://etweyze.github.io/" />
-    <meta property="og:site_name" content="Mattéo Delacourt" />
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://etweyze.github.io/">
+    <meta property="og:site_name" content="Mattéo Delacourt">
+    <meta property="og:title" content="Mattéo Delacourt, développeur en devenir">
     <meta
-      property="og:title"
-      content="Mattéo Delacourt, développeur en devenir"
-    />
-    <meta
-      property="og:description"
-      content="Étudiant en BTS SIO option SLAM, je cherche un stage en développement web ou logiciel. Découvrez mes projets, dont Melin'AI, mon assistante IA de bureau."
-    />
-    <meta
-      property="og:image"
-      content="https://etweyze.github.io/assets/img/og-image.jpg"
-    />
+        property="og:description"
+        content="Étudiant en BTS SIO option SLAM, je cherche un stage en développement web ou logiciel. Découvrez mes projets, dont Melin'AI, mon assistante IA de bureau.">
     <!-- image de l'aperçu (1200 x 630) -->
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://etweyze.github.io/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta
-      property="og:image:alt"
-      content="Mattéo et Melina, son avatar néon, avec le texte : recherche un stage en développement"
-    />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
+        property="og:image:alt"
+        content="Mattéo et Melina, son avatar néon, avec le texte : recherche un stage en développement">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
     <!-- même chose pour X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mattéo Delacourt, développeur en devenir">
     <meta
-      name="twitter:title"
-      content="Mattéo Delacourt, développeur en devenir"
-    />
-    <meta
-      name="twitter:description"
-      content="Étudiant en BTS SIO option SLAM, je cherche un stage en développement web ou logiciel. Découvrez mes projets, dont Melin'AI, mon assistante IA de bureau."
-    />
-    <meta
-      name="twitter:image"
-      content="https://etweyze.github.io/assets/img/og-image.jpg"
-    />
+        name="twitter:description"
+        content="Étudiant en BTS SIO option SLAM, je cherche un stage en développement web ou logiciel. Découvrez mes projets, dont Melin'AI, mon assistante IA de bureau.">
+    <meta name="twitter:image" content="https://etweyze.github.io/assets/img/og-image.jpg">
 
     <!-- Données structurées pour Google : « cette page présente une personne » -->
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Mattéo Delacourt",
-        "url": "https://etweyze.github.io/",
-        "jobTitle": "Étudiant en BTS SIO option SLAM",
-        "description": "Étudiant en BTS SIO option SLAM, à la recherche d'un stage en développement web ou logiciel.",
-        "sameAs": ["https://github.com/Etweyze"],
-        "knowsAbout": [
-          "HTML",
-          "CSS",
-          "Java",
-          "C#",
-          "Développement web",
-          "Jeux vidéo"
-        ]
-      }
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Mattéo Delacourt",
+            "url": "https://etweyze.github.io/",
+            "jobTitle": "Étudiant en BTS SIO option SLAM",
+            "description": "Étudiant en BTS SIO option SLAM, à la recherche d'un stage en développement web ou logiciel.",
+            "sameAs": ["https://github.com/Etweyze"],
+            "knowsAbout": ["HTML", "CSS", "Java", "C#", "Développement web", "Jeux vidéo"]
+        }
     </script>
 
     <!-- Polices Google : Sora (titres), Inter (texte), JetBrains Mono (code) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
 
     <!--
-    Petit script exécuté AVANT l'affichage, pour éviter un « flash » de mauvaise couleur :
-    il applique tout de suite le thème choisi par le visiteur (clair ou sombre).
+Petit script exécuté AVANT l'affichage, pour éviter un « flash » de mauvaise couleur :
+il applique tout de suite le thème choisi par le visiteur (clair ou sombre).
   -->
     <script>
-      (function () {
-        var root = document.documentElement; // la balise <html>
-        root.classList.add('js'); // indique au CSS que JavaScript fonctionne
+        (function () {
+            var root = document.documentElement; // la balise <html>
+            root.classList.add("js"); // indique au CSS que JavaScript fonctionne
 
-        // Thème mémorisé lors d'une visite précédente (peut échouer si le stockage est bloqué)
-        var saved = null;
-        try {
-          saved = localStorage.getItem('theme');
-        } catch (e) {}
-        if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+            // Thème mémorisé lors d'une visite précédente (peut échouer si le stockage est bloqué)
+            var saved = null;
+            try {
+                saved = localStorage.getItem("theme");
+            } catch (e) {}
+            if (saved === "dark" || saved === "light") root.dataset.theme = saved;
 
-        // Thème réellement affiché : le choix du visiteur, sinon le réglage de son ordinateur
-        var prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-        root.dataset.eff =
-          root.dataset.theme || (prefersDark ? 'dark' : 'light');
+            // Thème réellement affiché : le choix du visiteur, sinon le réglage de son ordinateur
+            var prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+            root.dataset.eff = root.dataset.theme || (prefersDark ? "dark" : "light");
 
-        // Filet de sécurité : si le script principal n'a pas démarré après 3,5 s,
-        // on affiche quand même tout le contenu (sinon il resterait invisible).
-        setTimeout(function () {
-          if (!root.classList.contains('ready'))
-            root.classList.add('reveal-all');
-        }, 3500);
-      })();
+            // Filet de sécurité : si le script principal n'a pas démarré après 3,5 s,
+            // on affiche quand même tout le contenu (sinon il resterait invisible).
+            setTimeout(function () {
+                if (!root.classList.contains("ready")) root.classList.add("reveal-all");
+            }, 3500);
+        })();
     </script>
 
     <!-- Feuilles de style : chacune a un rôle précis (l'ordre compte, la dernière est prioritaire) -->
-    <link rel="stylesheet" href="css/tokens.css" />
     <!-- couleurs et polices -->
-    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/tokens.css">
     <!-- bases du texte et de la page -->
-    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/base.css">
     <!-- barre de navigation -->
-    <link rel="stylesheet" href="css/buttons.css" />
+    <link rel="stylesheet" href="css/nav.css">
     <!-- boutons -->
-    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/buttons.css">
     <!-- accueil -->
-    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/hero.css">
     <!-- à propos et compétences -->
-    <link rel="stylesheet" href="css/projects.css" />
+    <link rel="stylesheet" href="css/sections.css">
     <!-- projets -->
-    <link rel="stylesheet" href="css/game.css" />
+    <link rel="stylesheet" href="css/projects.css">
     <!-- mini-jeu -->
-    <link rel="stylesheet" href="css/timeline.css" />
+    <link rel="stylesheet" href="css/game.css">
     <!-- parcours -->
-    <link rel="stylesheet" href="css/contact.css" />
+    <link rel="stylesheet" href="css/timeline.css">
     <!-- contact et formulaire -->
-    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/contact.css">
     <!-- pied de page -->
-    <link rel="stylesheet" href="css/chat.css" />
+    <link rel="stylesheet" href="css/footer.css">
     <!-- chat Melin'AI -->
-    <link rel="stylesheet" href="css/reduced-motion.css" />
+    <link rel="stylesheet" href="css/chat.css">
     <!-- mouvement réduit : toujours en dernier -->
-  </head>
+    <link rel="stylesheet" href="css/reduced-motion.css">
+</head>
 
-  <body>
+<body>
     <!-- Lien d'accessibilité : invisible, il apparaît au clavier et saute directement au contenu -->
     <a class="skip" href="#main" data-i="skip">Aller au contenu</a>
 
     <!-- ====================== NAVIGATION (collée en haut) ====================== -->
-    <nav
-      class="nav"
-      id="nav"
-      aria-label="Navigation principale"
-      data-ia="aria-label:nav.label"
-    >
-      <div class="wrap">
-        <a class="brand" href="#top">matteo<span>.dev</span></a>
-        <!-- logo : renvoie en haut de page -->
+    <nav class="nav" id="nav" aria-label="Navigation principale" data-ia="aria-label:nav.label">
+        <div class="wrap">
+            <!-- logo : renvoie en haut de page -->
+            <a class="brand" href="#top">matteo<span>.dev</span></a>
 
-        <!-- Liens vers les sections ; sur téléphone cette liste devient un menu déroulant -->
-        <ul class="links" id="links">
-          <li><a href="#a-propos" data-i="nav.about">À propos</a></li>
-          <li><a href="#competences" data-i="nav.skills">Compétences</a></li>
-          <li><a href="#projets" data-i="nav.projects">Projets</a></li>
-          <li><a href="#parcours" data-i="nav.background">Parcours</a></li>
-          <li class="only-mobile">
-            <a class="btn-cta" href="#contact" data-i="nav.contact"
-              >Me contacter</a
-            >
-          </li>
-        </ul>
+            <!-- Liens vers les sections ; sur téléphone cette liste devient un menu déroulant -->
+            <ul class="links" id="links">
+                <li><a href="#a-propos" data-i="nav.about">À propos</a></li>
+                <li><a href="#competences" data-i="nav.skills">Compétences</a></li>
+                <li><a href="#projets" data-i="nav.projects">Projets</a></li>
+                <li><a href="#parcours" data-i="nav.background">Parcours</a></li>
+                <li class="only-mobile"><a class="btn-cta" href="#contact" data-i="nav.contact">Me contacter</a></li>
+            </ul>
 
-        <!-- Boutons de droite -->
-        <div class="tools">
-          <!-- Bouton thème clair / sombre : deux icônes, le CSS en montre une seule -->
-          <button
-            class="icon-btn"
-            id="theme-btn"
-            type="button"
-            aria-label="Changer de thème"
-            data-ia="aria-label:theme.label"
-          >
-            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-              />
-            </svg>
-          </button>
+            <!-- Boutons de droite -->
+            <div class="tools">
+                <!-- Bouton thème clair / sombre : deux icônes, le CSS en montre une seule -->
+                <button
+                    class="icon-btn"
+                    id="theme-btn"
+                    type="button"
+                    aria-label="Changer de thème"
+                    data-ia="aria-label:theme.label"
+                >
+                    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                    </svg>
+                    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                        />
+                    </svg>
+                </button>
 
-          <!-- Bouton de langue : le texte (EN / FR) et l'étiquette sont mis à jour par js/i18n.js -->
-          <button
-            class="lang-toggle"
-            id="lang-btn"
-            type="button"
-            aria-label="Switch to English"
-          >
-            EN
-          </button>
+                <!-- Bouton de langue : le texte (EN / FR) et l'étiquette sont mis à jour par js/i18n.js -->
+                <button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch to English">EN</button>
 
-          <a class="btn-cta" href="#contact" data-i="nav.contact"
-            >Me contacter</a
-          >
+                <a class="btn-cta" href="#contact" data-i="nav.contact">Me contacter</a>
 
-          <!-- Bouton menu (3 traits) : visible seulement sur téléphone -->
-          <button
-            class="icon-btn burger"
-            id="burger"
-            type="button"
-            aria-expanded="false"
-            aria-controls="links"
-            aria-label="Menu"
-            data-ia="aria-label:burger.label"
-          >
-            <i></i><i></i><i></i>
-          </button>
+                <!-- Bouton menu (3 traits) : visible seulement sur téléphone -->
+                <button
+                    class="icon-btn burger"
+                    id="burger"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="links"
+                    aria-label="Menu"
+                    data-ia="aria-label:burger.label"
+                >
+                    <i></i><i></i><i></i>
+                </button>
+            </div>
         </div>
-      </div>
 
-      <div id="progress" aria-hidden="true"></div>
-      <!-- barre de progression de lecture (largeur pilotée par js/nav.js) -->
+        <!-- barre de progression de lecture (largeur pilotée par js/nav.js) -->
+        <div id="progress" aria-hidden="true"></div>
     </nav>
 
     <!-- ====================== ACCUEIL ====================== -->
     <header class="hero" id="top">
-      <div class="aurora" aria-hidden="true"></div>
-      <!-- halos de couleur décoratifs derrière le texte -->
+        <!-- halos de couleur décoratifs derrière le texte -->
+        <div class="aurora" aria-hidden="true"></div>
 
-      <div class="wrap hero-grid">
         <!-- deux colonnes : texte à gauche, Melina à droite -->
+        <div class="wrap hero-grid">
+            <!-- Colonne de gauche : présentation -->
+            <div class="hero-text">
+                <!-- La classe "reveal" fait apparaître l'élément en douceur quand on arrive dessus -->
+                <div class="who reveal">
+                    <img
+                        src="assets/img/matteo.jpg"
+                        alt="Photo de Mattéo Delacourt"
+                        data-ia="alt:photo.alt"
+                        width="56"
+                        height="56">
+                    <span class="status"
+                        ><i></i><span data-i="hero.badge">Disponible pour un stage du 31 mai au 25 juin 2027</span></span
+                    >
+                </div>
 
-        <!-- Colonne de gauche : présentation -->
-        <div class="hero-text">
-          <!-- La classe "reveal" fait apparaître l'élément en douceur quand on arrive dessus -->
-          <div class="who reveal">
-            <img
-              src="assets/img/matteo.jpg"
-              alt="Photo de Mattéo Delacourt"
-              data-ia="alt:photo.alt"
-              width="56"
-              height="56"
-            />
-            <span class="status"
-              ><i></i
-              ><span data-i="hero.badge"
-                >Disponible pour un stage du 31 mai au 25 juin 2027</span
-              ></span
-            >
-          </div>
+                <h1 class="reveal" data-i="hero.h1">Mattéo Delacourt,<br><em>développeur</em> en devenir.</h1>
 
-          <h1 class="reveal" data-i="hero.h1">
-            Mattéo Delacourt,<br /><em>développeur</em> en devenir.
-          </h1>
+                <p class="lead reveal" data-i="hero.lead">
+                    Étudiant en <strong>BTS SIO option SLAM</strong>. J'ai développé des jeux vidéo en entreprise et je
+                    construis <strong>Melin'AI</strong>, une assistante IA de bureau avec un avatar 2D animé.
+                </p>
 
-          <p class="lead reveal" data-i="hero.lead">
-            Étudiant en <strong>BTS SIO option SLAM</strong>. J'ai développé des
-            jeux vidéo en entreprise et je construis <strong>Melin'AI</strong>,
-            une assistante IA de bureau avec un avatar 2D animé.
-          </p>
+                <!-- Boutons d'action -->
+                <div class="actions reveal">
+                    <a class="btn primary" href="#projets">
+                        <span data-i="hero.projects">Voir mes projets</span>
+                        <!-- flèche vers la droite -->
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg>
+                    </a>
+                    <a class="btn ghost" href="#contact" data-i="hero.contact">Me contacter</a>
+                    <!-- s'ouvre dans un nouvel onglet -->
+                    <a class="btn ghost" href="https://github.com/Etweyze" target="_blank" rel="noopener">
+                        <!-- logo GitHub -->
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                            /></svg
+                        >GitHub
+                    </a>
+                </div>
 
-          <!-- Boutons d'action -->
-          <div class="actions reveal">
-            <a class="btn primary" href="#projets">
-              <span data-i="hero.projects">Voir mes projets</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14m0 0l-6-6m6 6l-6 6" />
-              </svg>
-              <!-- flèche vers la droite -->
-            </a>
-            <a class="btn ghost" href="#contact" data-i="hero.contact"
-              >Me contacter</a
-            >
-            <a
-              class="btn ghost"
-              href="https://github.com/Etweyze"
-              target="_blank"
-              rel="noopener"
-            >
-              <!-- s'ouvre dans un nouvel onglet -->
-              <!-- logo GitHub -->
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                /></svg
-              >GitHub
-            </a>
-          </div>
-
-          <!-- Ligne façon « commentaire de code » avec un curseur qui clignote -->
-          <p
-            class="tech-line reveal"
-            aria-label="Langages : HTML, CSS, Java, C#"
-          >
-            <span data-i="tech.line"
-              >// langages : HTML · CSS · Java · C# · en cours : Git, IA
-              locale</span
-            ><i aria-hidden="true"></i>
-          </p>
-        </div>
-
-        <!-- Colonne de droite : Melina animée -->
-        <div class="hero-visual reveal" style="--d: 0.15s">
-          <!-- --d = délai de l'animation d'apparition -->
-          <div class="stage">
-            <!--
-            Canvas : zone de dessin où js/melina/ dessine Melina.
-            L'attribut data-melina sert de repère au script ; width/height = taille de départ (le script l'ajuste).
-          -->
-            <canvas
-              data-melina
-              width="552"
-              height="675"
-              role="img"
-              aria-label="Melina, l'avatar animé du projet Melin'AI"
-              data-ia="aria-label:stage.label"
-            ></canvas>
-            <div class="bubble stage-bubble" hidden data-i="stage.bubble">
-              Salut ! Je suis Melina.
+                <!-- Ligne façon « commentaire de code » avec un curseur qui clignote -->
+                <p class="tech-line reveal" aria-label="Langages : HTML, CSS, Java, C#">
+                    <span data-i="tech.line">// langages : HTML · CSS · Java · C# · en cours : Git, IA locale</span
+                    ><i aria-hidden="true"></i>
+                </p>
             </div>
-            <!-- bulle affichée quand elle fait coucou -->
-          </div>
-          <p class="stage-hint" data-i="stage.hint">
-            Clique sur Melina pour la faire réagir
-          </p>
+
+            <!-- Colonne de droite : Melina animée -->
+            <!-- --d = délai de l'animation d'apparition -->
+            <div class="hero-visual reveal" style="--d: 0.15s">
+                <div class="stage">
+                    <!--
+        Canvas : zone de dessin où js/melina/ dessine Melina.
+        L'attribut data-melina sert de repère au script ; width/height = taille de départ (le script l'ajuste).
+      -->
+                    <canvas
+                        data-melina
+                        width="552"
+                        height="675"
+                        role="img"
+                        aria-label="Melina, l'avatar animé du projet Melin'AI"
+                        data-ia="aria-label:stage.label"
+                    ></canvas>
+                    <!-- bulle affichée quand elle fait coucou -->
+                    <div class="bubble stage-bubble" hidden data-i="stage.bubble">Salut ! Je suis Melina.</div>
+                </div>
+                <p class="stage-hint" data-i="stage.hint">Clique sur Melina pour la faire réagir</p>
+            </div>
         </div>
-      </div>
     </header>
 
     <!-- ====================== CONTENU PRINCIPAL ====================== -->
     <main id="main">
-      <!-- ---------- À propos ---------- -->
-      <section class="block" id="a-propos">
-        <div class="wrap">
-          <div class="head reveal">
-            <span class="tag">&lt;about /&gt;</span>
-            <!-- &lt; et &gt; affichent les signes < et > -->
-            <h2 data-i="about.h2">À propos</h2>
-          </div>
-
-          <div class="about">
-            <!-- Texte de présentation -->
-            <div>
-              <p class="reveal" data-i="about.p1">
-                Je suis étudiant en
-                <strong>BTS Services Informatiques aux Organisations</strong> et
-                je me spécialise en développement avec l'option
-                <strong>SLAM</strong> (solutions logicielles et applications
-                métiers).
-              </p>
-              <p class="reveal" data-i="about.p2">
-                J'ai commencé par la pratique : pendant mes stages chez MD
-                Consulting, j'ai développé des
-                <strong>jeux vidéo Flash</strong> utilisés en interne et
-                découvert le développement web. Aujourd'hui, je mène un projet
-                personnel ambitieux, <strong>Melin'AI</strong>, une assistante
-                IA pour Windows.
-              </p>
-              <p class="reveal" data-i="about.p3">
-                J'aime apprendre en construisant, résoudre des problèmes
-                techniques et aller au bout de mes projets.
-              </p>
-            </div>
-
-            <!-- Colonne de droite : fiche d'infos + carte de code -->
-            <div class="about-side">
-              <ul class="facts glowable reveal" style="--d: 0.1s">
-                <!-- "glowable" : halo qui suit la souris -->
-                <li>
-                  <span data-i="facts.edu">Formation</span
-                  ><b data-i="facts.edu.v">BTS SIO · SLAM</b>
-                </li>
-                <li>
-                  <span data-i="facts.looking">Recherche</span
-                  ><b data-i="facts.looking.v">Stage dev web ou logiciel</b>
-                </li>
-                <li class="hot">
-                  <span data-i="facts.avail">Disponibilité</span
-                  ><b data-i="facts.avail.v">31 mai – 25 juin 2027</b>
-                </li>
-                <li>
-                  <span data-i="facts.exp">Expérience</span
-                  ><b data-i="facts.exp.v">Stages 2022–2024</b>
-                </li>
-                <li>
-                  <span data-i="facts.lang">Langues</span
-                  ><b data-i="facts.lang.v">Français, anglais</b>
-                </li>
-              </ul>
-
-              <!-- Fenêtre de code décorative : le <pre> garde les espaces et les retours à la ligne tels quels -->
-              <div
-                class="code glass reveal"
-                style="--d: 0.2s"
-                aria-label="Présentation sous forme de code"
-                data-ia="aria-label:code.label"
-              >
-                <div class="code-bar">
-                  <b></b><b></b><b></b><span>Matteo.cs</span>
+        <!-- ---------- À propos ---------- -->
+        <section class="block" id="a-propos">
+            <div class="wrap">
+                <div class="head reveal">
+                    <!-- &lt; et &gt; affichent les signes < et > -->
+                    <span class="tag">&lt;about /&gt;</span>
+                    <h2 data-i="about.h2">À propos</h2>
                 </div>
-                <pre
-                  data-i="about.code"
-                ><span class="k">public class</span> Matteo : Developpeur
+
+                <div class="about">
+                    <!-- Texte de présentation -->
+                    <div>
+                        <p class="reveal" data-i="about.p1">
+                            Je suis étudiant en <strong>BTS Services Informatiques aux Organisations</strong> et je me
+                            spécialise en développement avec l'option <strong>SLAM</strong> (solutions logicielles et
+                            applications métiers).
+                        </p>
+                        <p class="reveal" data-i="about.p2">
+                            J'ai commencé par la pratique : pendant mes stages chez MD Consulting, j'ai développé des
+                            <strong>jeux vidéo Flash</strong> utilisés en interne et découvert le développement web.
+                            Aujourd'hui, je mène un projet personnel ambitieux, <strong>Melin'AI</strong>, une assistante IA
+                            pour Windows.
+                        </p>
+                        <p class="reveal" data-i="about.p3">
+                            J'aime apprendre en construisant, résoudre des problèmes techniques et aller au bout de mes
+                            projets.
+                        </p>
+                    </div>
+
+                    <!-- Colonne de droite : fiche d'infos + carte de code -->
+                    <div class="about-side">
+                        <!-- "glowable" : halo qui suit la souris -->
+                        <ul class="facts glowable reveal" style="--d: 0.1s">
+                            <li><span data-i="facts.edu">Formation</span><b data-i="facts.edu.v">BTS SIO · SLAM</b></li>
+                            <li>
+                                <span data-i="facts.looking">Recherche</span
+                                ><b data-i="facts.looking.v">Stage dev web ou logiciel</b>
+                            </li>
+                            <li class="hot">
+                                <span data-i="facts.avail">Disponibilité</span
+                                ><b data-i="facts.avail.v">31 mai – 25 juin 2027</b>
+                            </li>
+                            <li><span data-i="facts.exp">Expérience</span><b data-i="facts.exp.v">Stages 2022–2024</b></li>
+                            <li><span data-i="facts.lang">Langues</span><b data-i="facts.lang.v">Français, anglais</b></li>
+                        </ul>
+
+                        <!-- Fenêtre de code décorative : le <pre> garde les espaces et les retours à la ligne tels quels -->
+                        <div
+                            class="code glass reveal"
+                            style="--d: 0.2s"
+                            aria-label="Présentation sous forme de code"
+                            data-ia="aria-label:code.label"
+                        >
+                            <div class="code-bar"><b></b><b></b><b></b><span>Matteo.cs</span></div>
+                            <pre data-i="about.code"><span class="k">public class</span> Matteo : Developpeur
 {
     Formation = <span class="s">"BTS SIO · option SLAM"</span>;
     Langages  = [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"Java"</span>, <span class="s">"C#"</span>];
@@ -434,634 +344,488 @@
 
     <span class="c">// En train d'apprendre : Git, IA locale</span>
 }</pre>
-              </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- ---------- Compétences ---------- -->
-      <section class="block alt" id="competences">
+        <!-- ---------- Compétences ---------- -->
         <!-- "alt" = fond légèrement différent -->
-        <div class="wrap">
-          <div class="head reveal">
-            <span class="tag">&lt;skills /&gt;</span>
-            <h2 data-i="skills.h2">Compétences</h2>
-          </div>
+        <section class="block alt" id="competences">
+            <div class="wrap">
+                <div class="head reveal">
+                    <span class="tag">&lt;skills /&gt;</span>
+                    <h2 data-i="skills.h2">Compétences</h2>
+                </div>
 
-          <!-- 4 cartes : une par langage (le symbole en fond de carte est purement décoratif) -->
-          <div class="skills">
-            <div class="lang glowable reveal">
-              <span class="ext" aria-hidden="true">&lt;/&gt;</span
-              ><code>.html</code>
-              <h3>HTML</h3>
-              <p data-i="skills.html">Structure de pages web</p>
+                <!-- 4 cartes : une par langage (le symbole en fond de carte est purement décoratif) -->
+                <div class="skills">
+                    <div class="lang glowable reveal">
+                        <span class="ext" aria-hidden="true">&lt;/&gt;</span><code>.html</code>
+                        <h3>HTML</h3>
+                        <p data-i="skills.html">Structure de pages web</p>
+                    </div>
+                    <div class="lang glowable reveal">
+                        <span class="ext" aria-hidden="true">{ }</span><code>.css</code>
+                        <h3>CSS</h3>
+                        <p data-i="skills.css">Mise en page et design</p>
+                    </div>
+                    <div class="lang glowable reveal">
+                        <span class="ext" aria-hidden="true">( )</span><code>.java</code>
+                        <h3>Java</h3>
+                        <p data-i="skills.java">Programmation orientée objet</p>
+                    </div>
+                    <div class="lang glowable reveal">
+                        <span class="ext" aria-hidden="true">#</span><code>.cs</code>
+                        <h3>C#</h3>
+                        <p data-i="skills.cs">Unity et applications</p>
+                    </div>
+                </div>
+
+                <!-- Domaines et outils -->
+                <div class="domains reveal">
+                    <span data-i="skills.d1"><b>Développement web</b></span>
+                    <span data-i="skills.d2"><b>Jeux vidéo</b> · Flash, Unity</span>
+                    <span data-i="skills.d3"><b>Création 2D</b></span>
+                    <span data-i="skills.d4"><b>Prototypage</b></span>
+                    <span data-i="skills.d5"><b>Outils</b> · VS Code, Unity, Ollama</span>
+                </div>
+
+                <!-- Ce qu'il est en train d'apprendre -->
+                <div class="learning reveal">
+                    <span data-i="skills.learn">En cours d'apprentissage</span>
+                    <!-- &amp; affiche le signe & -->
+                    <span class="tagm">Git &amp; GitHub</span>
+                    <span class="tagm" data-i="skills.ai">IA locale (Ollama)</span>
+                </div>
             </div>
-            <div class="lang glowable reveal">
-              <span class="ext" aria-hidden="true">{ }</span><code>.css</code>
-              <h3>CSS</h3>
-              <p data-i="skills.css">Mise en page et design</p>
-            </div>
-            <div class="lang glowable reveal">
-              <span class="ext" aria-hidden="true">( )</span><code>.java</code>
-              <h3>Java</h3>
-              <p data-i="skills.java">Programmation orientée objet</p>
-            </div>
-            <div class="lang glowable reveal">
-              <span class="ext" aria-hidden="true">#</span><code>.cs</code>
-              <h3>C#</h3>
-              <p data-i="skills.cs">Unity et applications</p>
-            </div>
-          </div>
+        </section>
 
-          <!-- Domaines et outils -->
-          <div class="domains reveal">
-            <span data-i="skills.d1"><b>Développement web</b></span>
-            <span data-i="skills.d2"><b>Jeux vidéo</b> · Flash, Unity</span>
-            <span data-i="skills.d3"><b>Création 2D</b></span>
-            <span data-i="skills.d4"><b>Prototypage</b></span>
-            <span data-i="skills.d5"
-              ><b>Outils</b> · VS Code, Unity, Ollama</span
-            >
-          </div>
-
-          <!-- Ce qu'il est en train d'apprendre -->
-          <div class="learning reveal">
-            <span data-i="skills.learn">En cours d'apprentissage</span>
-            <span class="tagm">Git &amp; GitHub</span>
-            <!-- &amp; affiche le signe & -->
-            <span class="tagm" data-i="skills.ai">IA locale (Ollama)</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ---------- Projets ---------- -->
-      <section class="block" id="projets">
-        <div class="wrap">
-          <div class="head reveal">
-            <span class="tag">&lt;projects /&gt;</span>
-            <h2 data-i="projects.h2">Projets</h2>
-          </div>
-
-          <div class="projects">
-            <!-- Projet 1 : Melin'AI -->
-            <article class="project reveal">
-              <div class="project-body">
-                <div class="project-meta">
-                  <span class="pill" data-i="p1.pill">En cours</span>
-                  <span class="soon" data-i="p.personal">Projet personnel</span>
+        <!-- ---------- Projets ---------- -->
+        <section class="block" id="projets">
+            <div class="wrap">
+                <div class="head reveal">
+                    <span class="tag">&lt;projects /&gt;</span>
+                    <h2 data-i="projects.h2">Projets</h2>
                 </div>
-                <h3>Melin'AI</h3>
-                <p data-i="p1.text">
-                  Une assistante IA de bureau avec un avatar 2D animé qui vit
-                  sur l'écran. Melina existe sous deux formes, fantôme et avec
-                  des jambes : elle marche, s'assoit, danse et réagit à ce qu'on
-                  fait. Prochaine étape : lui donner la parole avec une IA
-                  locale.
-                </p>
 
-                <!-- Étapes du projet : class="ok" = terminée (pastille pleine avec une coche) -->
-                <ul class="progress">
-                  <li class="ok">
-                    <i></i
-                    ><span data-i="p1.s1"
-                      >Avatar 2D complet : deux formes, expressions, poses et
-                      gestes</span
-                    >
-                  </li>
-                  <li class="ok">
-                    <i></i
-                    ><span data-i="p1.s2"
-                      >Appli de bureau animée pour Mac, en Swift</span
-                    >
-                  </li>
-                  <li>
-                    <i></i
-                    ><span data-i="p1.s3"
-                      >Version Windows, avec Electron (en cours)</span
-                    >
-                  </li>
-                  <li>
-                    <i></i
-                    ><span data-i="p1.s4"
-                      >Intégration d'une IA locale avec Ollama</span
-                    >
-                  </li>
-                </ul>
+                <div class="projects">
+                    <!-- Projet 1 : Melin'AI -->
+                    <article class="project reveal">
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="pill" data-i="p1.pill">En cours</span>
+                                <span class="soon" data-i="p.personal">Projet personnel</span>
+                            </div>
+                            <h3>Melin'AI</h3>
+                            <p data-i="p1.text">
+                                Une assistante IA de bureau avec un avatar 2D animé qui vit sur l'écran. Melina existe sous
+                                deux formes, fantôme et avec des jambes : elle marche, s'assoit, danse et réagit à ce qu'on
+                                fait. Prochaine étape : lui donner la parole avec une IA locale.
+                            </p>
 
-                <!-- Barre d'avancement : --v = pourcentage rempli (2 étapes sur 4 = 50 %) -->
-                <div
-                  class="meter"
-                  role="img"
-                  aria-label="2 étapes sur 4"
-                  data-ia="aria-label:p1.meter"
-                >
-                  <span style="--v: 50%"></span>
-                </div>
-                <p class="meter-cap" data-i="p1.cap">2 étapes sur 4</p>
+                            <!-- Étapes du projet : class="ok" = terminée (pastille pleine avec une coche) -->
+                            <ul class="progress">
+                                <li class="ok">
+                                    <i></i
+                                    ><span data-i="p1.s1">Avatar 2D complet : deux formes, expressions, poses et gestes</span>
+                                </li>
+                                <li class="ok">
+                                    <i></i><span data-i="p1.s2">Appli de bureau animée pour Mac, en Swift</span>
+                                </li>
+                                <li><i></i><span data-i="p1.s3">Version Windows, avec Electron (en cours)</span></li>
+                                <li><i></i><span data-i="p1.s4">Intégration d'une IA locale avec Ollama</span></li>
+                            </ul>
 
-                <div class="stack">
-                  <code data-i="p1.t1">Création 2D</code><code>JavaScript</code
-                  ><code>Swift</code><code>Electron</code>
-                </div>
-                <div class="project-actions">
-                  <!-- data-open-mai : un clic ouvre le chat (voir js/chat/) -->
-                  <button
-                    class="btn primary"
-                    type="button"
-                    data-open-mai
-                    data-i="p1.demo"
-                  >
-                    Essayer la démo
-                  </button>
-                </div>
-              </div>
+                            <!-- Barre d'avancement : --v = pourcentage rempli (2 étapes sur 4 = 50 %) -->
+                            <div class="meter" role="img" aria-label="2 étapes sur 4" data-ia="aria-label:p1.meter">
+                                <span style="--v: 50%"></span>
+                            </div>
+                            <p class="meter-cap" data-i="p1.cap">2 étapes sur 4</p>
 
-              <!-- Visuel : la même Melina que dans l'accueil (un second canvas, alimenté par la même scène) -->
-              <div class="visual aura">
-                <div class="stage">
-                  <canvas
-                    data-melina
-                    width="480"
-                    height="587"
-                    role="img"
-                    aria-label="Melina, l'avatar animé du projet Melin'AI"
-                    data-ia="aria-label:stage.label"
-                  ></canvas>
-                  <div class="bubble stage-bubble" hidden data-i="stage.bubble">
-                    Salut ! Je suis Melina.
-                  </div>
-                </div>
-                <p class="stage-hint" data-i="stage.hint">
-                  Clique sur Melina pour la faire réagir
-                </p>
-              </div>
-            </article>
+                            <div class="stack">
+                                <code data-i="p1.t1">Création 2D</code><code>JavaScript</code><code>Swift</code
+                                ><code>Electron</code>
+                            </div>
+                            <div class="project-actions">
+                                <!-- data-open-mai : un clic ouvre le chat (voir js/chat/) -->
+                                <button class="btn primary" type="button" data-open-mai data-i="p1.demo">
+                                    Essayer la démo
+                                </button>
+                            </div>
+                        </div>
 
-            <!-- Projet 2 : jeux Flash + mini-jeu jouable ("flip" = visuel à gauche) -->
-            <article class="project flip reveal">
-              <div class="project-body">
-                <div class="project-meta">
-                  <span class="pill done" data-i="p2.pill">Terminé</span>
-                  <span class="soon" data-i="p2.meta"
-                    >Stage · MD Consulting · 2022–2024</span
-                  >
-                </div>
-                <h3 data-i="p2.h3">Jeux vidéo Flash</h3>
-                <p data-i="p2.text">
-                  Pendant mes stages, j'ai développé des jeux vidéo en Flash,
-                  utilisés en interne par l'entreprise. J'y ai appris à
-                  concevoir un jeu de A à Z : gameplay, graphismes, tests et
-                  corrections.
-                </p>
-                <p class="play-hint" data-i="p2.hint">
-                  Envie d'essayer ? Joue au mini-jeu, codé en JavaScript dans le
-                  même esprit que mes jeux de stage.
-                </p>
-                <div class="stack">
-                  <code>Flash</code><code>Game design</code
-                  ><code data-i="p2.t3">Tests</code>
-                </div>
-              </div>
+                        <!-- Visuel : la même Melina que dans l'accueil (un second canvas, alimenté par la même scène) -->
+                        <div class="visual aura">
+                            <div class="stage">
+                                <canvas
+                                    data-melina
+                                    width="480"
+                                    height="587"
+                                    role="img"
+                                    aria-label="Melina, l'avatar animé du projet Melin'AI"
+                                    data-ia="aria-label:stage.label"
+                                ></canvas>
+                                <div class="bubble stage-bubble" hidden data-i="stage.bubble">Salut ! Je suis Melina.</div>
+                            </div>
+                            <p class="stage-hint" data-i="stage.hint">Clique sur Melina pour la faire réagir</p>
+                        </div>
+                    </article>
 
-              <!-- Mini-jeu : js/game/ dessine dans le canvas et remplit le score, les vies et le niveau -->
-              <div class="visual">
-                <div class="arcade">
-                  <canvas
-                    id="game"
-                    width="340"
-                    height="255"
-                    tabindex="0"
-                  ></canvas>
-                  <!-- tabindex="0" : le jeu peut recevoir le clavier -->
-                  <div class="hud">
-                    <!-- bandeau d'infos -->
-                    <span>SCORE <span id="score">0</span></span>
-                    <span id="lives" class="lives"></span>
-                    <span id="lvl"></span>
-                  </div>
-                  <!-- Écran de départ / de fin posé par-dessus le jeu (textes remplis par le script) -->
-                  <div class="overlay" id="game-ov">
-                    <p class="ov-title" id="ov-title"></p>
-                    <p class="ov-sub" id="ov-sub"></p>
-                    <button
-                      class="btn primary"
-                      id="game-play"
-                      type="button"
-                    ></button>
-                    <p class="ov-hint" id="ov-hint"></p>
-                  </div>
-                </div>
-              </div>
-            </article>
+                    <!-- Projet 2 : jeux Flash + mini-jeu jouable ("flip" = visuel à gauche) -->
+                    <article class="project flip reveal">
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="pill done" data-i="p2.pill">Terminé</span>
+                                <span class="soon" data-i="p2.meta">Stage · MD Consulting · 2022–2024</span>
+                            </div>
+                            <h3 data-i="p2.h3">Jeux vidéo Flash</h3>
+                            <p data-i="p2.text">
+                                Pendant mes stages, j'ai développé des jeux vidéo en Flash, utilisés en interne par
+                                l'entreprise. J'y ai appris à concevoir un jeu de A à Z : gameplay, graphismes, tests et
+                                corrections.
+                            </p>
+                            <p class="play-hint" data-i="p2.hint">
+                                Envie d'essayer ? Joue au mini-jeu, codé en JavaScript dans le même esprit que mes jeux de
+                                stage.
+                            </p>
+                            <div class="stack">
+                                <code>Flash</code><code>Game design</code><code data-i="p2.t3">Tests</code>
+                            </div>
+                        </div>
 
-            <!-- Projet 3 : ce portfolio -->
-            <article class="project reveal">
-              <div class="project-body">
-                <div class="project-meta">
-                  <span class="pill done" data-i="p3.pill">Version 2</span>
-                  <span class="soon" data-i="p.personal">Projet personnel</span>
-                </div>
-                <h3 data-i="p3.h3">Ce portfolio</h3>
-                <p data-i="p3.text">
-                  Site fait main, sans framework : français et anglais, thèmes
-                  clair et sombre, formulaire de contact, mini-jeu, et Melina
-                  animée dans un canvas. Il évolue avec mes projets.
-                </p>
-                <div class="stack">
-                  <code>HTML</code><code>CSS</code><code>JavaScript</code
-                  ><code>Canvas</code>
-                </div>
-                <div class="project-actions">
-                  <a
-                    class="btn ghost"
-                    href="https://github.com/Etweyze/Etweyze.github.io"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
-                    </svg>
-                    <!-- icône « code » -->
-                    <span data-i="p3.code">Voir le code</span>
-                  </a>
-                </div>
-              </div>
+                        <!-- Mini-jeu : js/game/ dessine dans le canvas et remplit le score, les vies et le niveau -->
+                        <div class="visual">
+                            <div class="arcade">
+                                <!-- tabindex="0" : le jeu peut recevoir le clavier -->
+                                <canvas id="game" width="340" height="255" tabindex="0"></canvas>
+                                <!-- bandeau d'infos -->
+                                <div class="hud">
+                                    <span>SCORE <span id="score">0</span></span>
+                                    <span id="lives" class="lives"></span>
+                                    <span id="lvl"></span>
+                                </div>
+                                <!-- Écran de départ / de fin posé par-dessus le jeu (textes remplis par le script) -->
+                                <div class="overlay" id="game-ov">
+                                    <p class="ov-title" id="ov-title"></p>
+                                    <p class="ov-sub" id="ov-sub"></p>
+                                    <button class="btn primary" id="game-play" type="button"></button>
+                                    <p class="ov-hint" id="ov-hint"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-              <div class="visual">
-                <div class="code">
-                  <div class="code-bar">
-                    <b></b><b></b><b></b><span>index.html</span>
-                  </div>
-                  <pre><span class="c">&lt;!-- portfolio --&gt;</span>
+                    <!-- Projet 3 : ce portfolio -->
+                    <article class="project reveal">
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="pill done" data-i="p3.pill">Version 2</span>
+                                <span class="soon" data-i="p.personal">Projet personnel</span>
+                            </div>
+                            <h3 data-i="p3.h3">Ce portfolio</h3>
+                            <p data-i="p3.text">
+                                Site fait main, sans framework : français et anglais, thèmes clair et sombre, formulaire de
+                                contact, mini-jeu, et Melina animée dans un canvas. Il évolue avec mes projets.
+                            </p>
+                            <div class="stack">
+                                <code>HTML</code><code>CSS</code><code>JavaScript</code><code>Canvas</code>
+                            </div>
+                            <div class="project-actions">
+                                <a
+                                    class="btn ghost"
+                                    href="https://github.com/Etweyze/Etweyze.github.io"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <!-- icône « code » -->
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>
+                                    <span data-i="p3.code">Voir le code</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="visual">
+                            <div class="code">
+                                <div class="code-bar"><b></b><b></b><b></b><span>index.html</span></div>
+                                <pre><span class="c">&lt;!-- portfolio --&gt;</span>
 <span class="k">&lt;section</span> id=<span class="s">"projets"</span><span class="k">&gt;</span>
   <span class="k">&lt;h2&gt;</span>Projets<span class="k">&lt;/h2&gt;</span>
   <span class="k">&lt;article&gt;</span>Melin'AI<span class="k">&lt;/article&gt;</span>
 <span class="k">&lt;/section&gt;</span></pre>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
+            </div>
+        </section>
 
-      <!-- ---------- Parcours ---------- -->
-      <section class="block alt" id="parcours">
-        <div class="wrap">
-          <div class="head reveal">
-            <span class="tag">&lt;timeline /&gt;</span>
-            <h2 data-i="path.h2">Parcours</h2>
-          </div>
+        <!-- ---------- Parcours ---------- -->
+        <section class="block alt" id="parcours">
+            <div class="wrap">
+                <div class="head reveal">
+                    <span class="tag">&lt;timeline /&gt;</span>
+                    <h2 data-i="path.h2">Parcours</h2>
+                </div>
 
-          <!-- Liste ordonnée (<ol>) : la plus récente en premier ; class="now" = étape en cours (point plein) -->
-          <ol class="timeline">
-            <li class="now reveal">
-              <div class="t-card glowable">
-                <span class="when" data-i="path.now">En cours</span>
-                <h3 data-i="path.1.h">BTS SIO, option SLAM</h3>
-                <p data-i="path.1.p">
-                  Développement d'applications, bases de données, programmation.
-                </p>
-              </div>
-            </li>
-            <li class="reveal">
-              <div class="t-card glowable">
-                <span class="when" data-i="path.2.when">Été 2026</span>
-                <h3 data-i="path.2.h">Ouvrier conchylicole, job saisonnier</h3>
-                <p data-i="path.2.p">
-                  Travail en équipe, rigueur et respect des consignes.
-                </p>
-              </div>
-            </li>
-            <li class="reveal">
-              <div class="t-card glowable">
-                <span class="when">2022–2024</span>
-                <h3 data-i="path.3.h">Stages chez MD Consulting</h3>
-                <p data-i="path.3.p">
-                  Développement de jeux vidéo Flash et découverte du
-                  développement web.
-                </p>
-              </div>
-            </li>
-            <li class="reveal">
-              <div class="t-card glowable">
-                <span class="when" data-i="path.4.when">Diplôme</span>
-                <h3 data-i="path.4.h">Bac professionnel</h3>
-                <p data-i="path.4.p">Obtenu avec mention.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
+                <!-- Liste ordonnée (<ol>) : la plus récente en premier ; class="now" = étape en cours (point plein) -->
+                <ol class="timeline">
+                    <li class="now reveal">
+                        <div class="t-card glowable">
+                            <span class="when" data-i="path.now">En cours</span>
+                            <h3 data-i="path.1.h">BTS SIO, option SLAM</h3>
+                            <p data-i="path.1.p">Développement d'applications, bases de données, programmation.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="t-card glowable">
+                            <span class="when" data-i="path.2.when">Été 2026</span>
+                            <h3 data-i="path.2.h">Ouvrier conchylicole, job saisonnier</h3>
+                            <p data-i="path.2.p">Travail en équipe, rigueur et respect des consignes.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="t-card glowable">
+                            <span class="when">2022–2024</span>
+                            <h3 data-i="path.3.h">Stages chez MD Consulting</h3>
+                            <p data-i="path.3.p">Développement de jeux vidéo Flash et découverte du développement web.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="t-card glowable">
+                            <span class="when" data-i="path.4.when">Diplôme</span>
+                            <h3 data-i="path.4.h">Bac professionnel</h3>
+                            <p data-i="path.4.p">Obtenu avec mention.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
 
-      <!-- ---------- Contact ---------- -->
-      <section class="block" id="contact">
-        <div class="wrap contact">
-          <!-- deux colonnes : infos à gauche, formulaire à droite -->
-
-          <div>
-            <h2 class="reveal" data-i="contact.h2">
-              Vous cherchez un stagiaire motivé&nbsp;?
-            </h2>
-            <!-- &nbsp; = espace insécable -->
-            <p class="reveal" data-i="contact.p">
-              Je suis disponible pour un stage en développement web ou logiciel.
-              Écrivez-moi, je réponds rapidement.
-            </p>
-
-            <!-- Encadré des disponibilités (dl = liste de définitions : dt = libellé, dd = valeur) -->
-            <div class="dispo reveal">
-              <h3 data-i="dispo.h3">Mes disponibilités</h3>
-              <dl>
+        <!-- ---------- Contact ---------- -->
+        <section class="block" id="contact">
+            <!-- deux colonnes : infos à gauche, formulaire à droite -->
+            <div class="wrap contact">
                 <div>
-                  <dt data-i="dispo.dates">Dates</dt>
-                  <dd data-i="dispo.dates.v">31 mai → 25 juin 2027</dd>
+                    <!-- &nbsp; = espace insécable -->
+                    <h2 class="reveal" data-i="contact.h2">Vous cherchez un stagiaire motivé&nbsp;?</h2>
+                    <p class="reveal" data-i="contact.p">
+                        Je suis disponible pour un stage en développement web ou logiciel. Écrivez-moi, je réponds rapidement.
+                    </p>
+
+                    <!-- Encadré des disponibilités (dl = liste de définitions : dt = libellé, dd = valeur) -->
+                    <div class="dispo reveal">
+                        <h3 data-i="dispo.h3">Mes disponibilités</h3>
+                        <dl>
+                            <div>
+                                <dt data-i="dispo.dates">Dates</dt>
+                                <dd data-i="dispo.dates.v">31 mai → 25 juin 2027</dd>
+                            </div>
+                            <div>
+                                <dt data-i="dispo.len">Durée</dt>
+                                <dd data-i="dispo.len.v">4 semaines</dd>
+                            </div>
+                            <div>
+                                <dt data-i="dispo.place">Lieu</dt>
+                                <dd data-i="dispo.place.v">Amiens ou à distance</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Coordonnées -->
+                    <div class="card info reveal">
+                        <div class="row">
+                            <small>E-mail</small>
+                            <div class="mail">
+                                <strong id="email">delacourtmatteopro@gmail.com</strong>
+                                <!-- copie l'adresse (js/contact.js) -->
+                                <button class="btn ghost copy" id="copy" type="button" data-i="contact.copy">Copier</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <small>GitHub</small>
+                            <a class="gh" href="https://github.com/Etweyze" target="_blank" rel="noopener"
+                                >github.com/Etweyze</a
+                            >
+                        </div>
+                        <div class="row">
+                            <small>CV</small>
+                            <!-- Lien de téléchargement du CV public (sans numéro de téléphone) -->
+                            <a
+                                class="btn ghost copy"
+                                href="assets/docs/CV_Matteo_Delacourt_BTS_SIO_SLAM.pdf"
+                                download
+                                style="justify-self: start; width: max-content"
+                            >
+                                <!-- flèche de téléchargement -->
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                                </svg>
+                                <span data-i="contact.cv">Télécharger mon CV (PDF)</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                  <dt data-i="dispo.len">Durée</dt>
-                  <dd data-i="dispo.len.v">4 semaines</dd>
-                </div>
-                <div>
-                  <dt data-i="dispo.place">Lieu</dt>
-                  <dd data-i="dispo.place.v">Amiens ou à distance</dd>
-                </div>
-              </dl>
-            </div>
 
-            <!-- Coordonnées -->
-            <div class="card info reveal">
-              <div class="row">
-                <small>E-mail</small>
-                <div class="mail">
-                  <strong id="email">delacourtmatteopro@gmail.com</strong>
-                  <button
-                    class="btn ghost copy"
-                    id="copy"
-                    type="button"
-                    data-i="contact.copy"
-                  >
-                    Copier
-                  </button>
-                  <!-- copie l'adresse (js/contact.js) -->
-                </div>
-              </div>
-              <div class="row">
-                <small>GitHub</small>
-                <a
-                  class="gh"
-                  href="https://github.com/Etweyze"
-                  target="_blank"
-                  rel="noopener"
-                  >github.com/Etweyze</a
-                >
-              </div>
-              <div class="row">
-                <small>CV</small>
-                <!-- Lien de téléchargement du CV public (sans numéro de téléphone) -->
-                <a
-                  class="btn ghost copy"
-                  href="assets/docs/CV_Matteo_Delacourt_BTS_SIO_SLAM.pdf"
-                  download
-                  style="justify-self: start; width: max-content"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
-                  </svg>
-                  <!-- flèche de téléchargement -->
-                  <span data-i="contact.cv">Télécharger mon CV (PDF)</span>
-                </a>
-              </div>
-            </div>
-          </div>
+                <!--
+      Formulaire de contact. Il est envoyé par js/contact.js au service Web3Forms, qui transfère le message par e-mail.
+      novalidate : on fait la vérification nous-mêmes (message d'erreur personnalisé).
+    -->
+                <form class="card form reveal" id="contact-form" novalidate style="--d: 0.12s">
+                    <h3 data-i="form.h3">Envoyer un message</h3>
 
-          <!--
-          Formulaire de contact. Il est envoyé par js/contact.js au service Web3Forms, qui transfère le message par e-mail.
-          novalidate : on fait la vérification nous-mêmes (message d'erreur personnalisé).
-        -->
-          <form
-            class="card form reveal"
-            id="contact-form"
-            novalidate
-            style="--d: 0.12s"
-          >
-            <h3 data-i="form.h3">Envoyer un message</h3>
+                    <!-- Champs cachés demandés par Web3Forms (la clé est publique : elle peut être visible) -->
+                    <input type="hidden" name="access_key" value="f3b9471d-d47c-4984-aad9-6bda1dc2474e">
+                    <input type="hidden" name="subject" value="Nouveau message depuis ton portfolio">
+                    <input type="hidden" name="from_name" value="Portfolio etweyze.github.io">
+                    <!-- Piège à robots : un humain ne voit pas cette case, un robot la coche, et Web3Forms rejette le message -->
+                    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-            <!-- Champs cachés demandés par Web3Forms (la clé est publique : elle peut être visible) -->
-            <input
-              type="hidden"
-              name="access_key"
-              value="f3b9471d-d47c-4984-aad9-6bda1dc2474e"
-            />
-            <input
-              type="hidden"
-              name="subject"
-              value="Nouveau message depuis ton portfolio"
-            />
-            <input
-              type="hidden"
-              name="from_name"
-              value="Portfolio etweyze.github.io"
-            />
-            <!-- Piège à robots : un humain ne voit pas cette case, un robot la coche, et Web3Forms rejette le message -->
-            <input
-              type="checkbox"
-              name="botcheck"
-              class="hp"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-            />
+                    <div class="field">
+                        <label for="cf-name" data-i="form.name">Nom</label>
+                        <input
+                            id="cf-name"
+                            name="name"
+                            type="text"
+                            autocomplete="name"
+                            required
+                            placeholder="Votre nom ou entreprise"
+                            data-ia="placeholder:form.name.ph">
+                    </div>
+                    <div class="field">
+                        <label for="cf-email">E-mail</label>
+                        <input
+                            id="cf-email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            required
+                            placeholder="vous@entreprise.fr"
+                            data-ia="placeholder:form.email.ph">
+                    </div>
+                    <div class="field">
+                        <label for="cf-msg">Message</label>
+                        <textarea
+                            id="cf-msg"
+                            name="message"
+                            rows="5"
+                            required
+                            placeholder="Bonjour Mattéo, nous proposons un stage…"
+                            data-ia="placeholder:form.msg.ph"
+                        ></textarea>
+                    </div>
 
-            <div class="field">
-              <label for="cf-name" data-i="form.name">Nom</label>
-              <input
-                id="cf-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                required
-                placeholder="Votre nom ou entreprise"
-                data-ia="placeholder:form.name.ph"
-              />
+                    <button class="btn primary" id="cf-send" type="submit" data-i="form.send">Envoyer</button>
+                    <!-- message « envoyé » ou erreur, lu par les lecteurs d'écran -->
+                    <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+                </form>
             </div>
-            <div class="field">
-              <label for="cf-email">E-mail</label>
-              <input
-                id="cf-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-                placeholder="vous@entreprise.fr"
-                data-ia="placeholder:form.email.ph"
-              />
-            </div>
-            <div class="field">
-              <label for="cf-msg">Message</label>
-              <textarea
-                id="cf-msg"
-                name="message"
-                rows="5"
-                required
-                placeholder="Bonjour Mattéo, nous proposons un stage…"
-                data-ia="placeholder:form.msg.ph"
-              ></textarea>
-            </div>
-
-            <button
-              class="btn primary"
-              id="cf-send"
-              type="submit"
-              data-i="form.send"
-            >
-              Envoyer
-            </button>
-            <p
-              class="cf-status"
-              id="cf-status"
-              role="status"
-              aria-live="polite"
-            ></p>
-            <!-- message « envoyé » ou erreur, lu par les lecteurs d'écran -->
-          </form>
-        </div>
-      </section>
+        </section>
     </main>
 
     <!-- ====================== PIED DE PAGE ====================== -->
     <footer class="footer">
-      <div class="wrap">
-        <div class="foot">
-          <div>
-            <a class="brand" href="#top">matteo<span>.dev</span></a>
-            <p data-i="foot.tag">Étudiant en BTS SIO option SLAM · Amiens</p>
-          </div>
-          <ul class="foot-links">
-            <li><a href="#projets" data-i="nav.projects">Projets</a></li>
-            <li><a href="#parcours" data-i="nav.background">Parcours</a></li>
-            <li><a href="#contact" data-i="nav.contact">Me contacter</a></li>
-            <li>
-              <a
-                href="https://github.com/Etweyze"
-                target="_blank"
-                rel="noopener"
-                >GitHub</a
-              >
-            </li>
-          </ul>
-          <a class="to-top" href="#top">
-            <svg
-              viewBox="0 0 24 24"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 19V5m0 0l-6 6m6-6l6 6" />
-            </svg>
-            <!-- flèche vers le haut -->
-            <span data-i="foot.top">Retour en haut</span>
-          </a>
+        <div class="wrap">
+            <div class="foot">
+                <div>
+                    <a class="brand" href="#top">matteo<span>.dev</span></a>
+                    <p data-i="foot.tag">Étudiant en BTS SIO option SLAM · Amiens</p>
+                </div>
+                <ul class="foot-links">
+                    <li><a href="#projets" data-i="nav.projects">Projets</a></li>
+                    <li><a href="#parcours" data-i="nav.background">Parcours</a></li>
+                    <li><a href="#contact" data-i="nav.contact">Me contacter</a></li>
+                    <li><a href="https://github.com/Etweyze" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+                <a class="to-top" href="#top">
+                    <!-- flèche vers le haut -->
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 19V5m0 0l-6 6m6-6l6 6" />
+                    </svg>
+                    <span data-i="foot.top">Retour en haut</span>
+                </a>
+            </div>
+            <div class="copy-line">
+                <!-- l'année est mise à jour par js/main.js -->
+                <span>© <span id="year">2026</span> Mattéo Delacourt</span>
+                <code data-i="foot.made">fait main en HTML, CSS et JS</code>
+            </div>
         </div>
-        <div class="copy-line">
-          <span>© <span id="year">2026</span> Mattéo Delacourt</span>
-          <!-- l'année est mise à jour par js/main.js -->
-          <code data-i="foot.made">fait main en HTML, CSS et JS</code>
-        </div>
-      </div>
     </footer>
 
     <!-- ====================== CHAT MELIN'AI (fenêtre flottante en bas à droite) ====================== -->
     <!-- Modèle (<template>) : le script en fait des copies du visage de Melina pour le bouton et l'en-tête -->
     <template id="mai-face"
-      ><span class="crop"><img src="assets/img/melina-head.webp" alt="" /></span
+        ><span class="crop"><img src="assets/img/melina-head.webp" alt=""></span
     ></template>
 
     <div class="mai" id="mai">
-      <!-- Fenêtre du chat : cachée au départ (attribut hidden) -->
-      <div
-        class="mai-panel"
-        id="mai-panel"
-        role="dialog"
-        aria-label="Discuter avec Melin'AI"
-        data-ia="aria-label:mai.panel"
-        hidden
-      >
-        <div class="mai-head">
-          <span class="face"></span>
-          <!-- le visage est inséré ici par js/chat/ -->
-          <div>
-            <strong data-i="mai.title"
-              >Melin'AI <span class="demo">DÉMO</span></strong
-            >
-            <small data-i="mai.sub">L'assistante de Mattéo</small>
-          </div>
-          <button
-            class="mai-close"
-            id="mai-close"
-            type="button"
-            aria-label="Fermer"
-            data-ia="aria-label:mai.close"
-          >
-            ×
-          </button>
+        <!-- Fenêtre du chat : cachée au départ (attribut hidden) -->
+        <div
+            class="mai-panel"
+            id="mai-panel"
+            role="dialog"
+            aria-label="Discuter avec Melin'AI"
+            data-ia="aria-label:mai.panel"
+            hidden
+        >
+            <div class="mai-head">
+                <!-- le visage est inséré ici par js/chat/ -->
+                <span class="face"></span>
+                <div>
+                    <strong data-i="mai.title">Melin'AI <span class="demo">DÉMO</span></strong>
+                    <small data-i="mai.sub">L'assistante de Mattéo</small>
+                </div>
+                <button class="mai-close" id="mai-close" type="button" aria-label="Fermer" data-ia="aria-label:mai.close">
+                    ×
+                </button>
+            </div>
+            <!-- les messages s'affichent ici -->
+            <div class="mai-log" id="mai-log" aria-live="polite"></div>
+            <!-- boutons de questions toutes prêtes -->
+            <div class="mai-chips" id="mai-chips"></div>
+            <form class="mai-form" id="mai-form">
+                <input
+                    id="mai-input"
+                    type="text"
+                    placeholder="Pose une question…"
+                    autocomplete="off"
+                    aria-label="Votre question"
+                    data-ia="placeholder:mai.ph;aria-label:mai.q">
+                <button type="submit" data-i="mai.send">Envoyer</button>
+            </form>
+            <p class="mai-note" data-i="mai.note">
+                Démo : réponses préécrites. La vraie Melin'AI tournera en local sur Windows avec Ollama.
+            </p>
         </div>
-        <div class="mai-log" id="mai-log" aria-live="polite"></div>
-        <!-- les messages s'affichent ici -->
-        <div class="mai-chips" id="mai-chips"></div>
-        <!-- boutons de questions toutes prêtes -->
-        <form class="mai-form" id="mai-form">
-          <input
-            id="mai-input"
-            type="text"
-            placeholder="Pose une question…"
-            autocomplete="off"
-            aria-label="Votre question"
-            data-ia="placeholder:mai.ph;aria-label:mai.q"
-          />
-          <button type="submit" data-i="mai.send">Envoyer</button>
-        </form>
-        <p class="mai-note" data-i="mai.note">
-          Démo : réponses préécrites. La vraie Melin'AI tournera en local sur
-          Windows avec Ollama.
-        </p>
-      </div>
 
-      <!-- Petite bulle d'invitation (affichée seulement après quelques secondes) -->
-      <div class="mai-teaser" id="mai-teaser" hidden>
-        <span data-i="mai.teaser"
-          >Salut, je suis Melin'AI ! Une question sur Mattéo ?</span
-        >
-        <button
-          type="button"
-          id="mai-teaser-x"
-          aria-label="Masquer"
-          data-ia="aria-label:mai.hide"
-        >
-          ×
+        <!-- Petite bulle d'invitation (affichée seulement après quelques secondes) -->
+        <div class="mai-teaser" id="mai-teaser" hidden>
+            <span data-i="mai.teaser">Salut, je suis Melin'AI ! Une question sur Mattéo ?</span>
+            <button type="button" id="mai-teaser-x" aria-label="Masquer" data-ia="aria-label:mai.hide">×</button>
+        </div>
+
+        <!-- Bouton rond qui ouvre le chat -->
+        <button class="mai-launch" id="mai-launch" type="button" aria-label="Ouvrir Melin'AI" data-ia="aria-label:mai.open">
+            <span class="face"></span>
         </button>
-      </div>
-
-      <!-- Bouton rond qui ouvre le chat -->
-      <button
-        class="mai-launch"
-        id="mai-launch"
-        type="button"
-        aria-label="Ouvrir Melin'AI"
-        data-ia="aria-label:mai.open"
-      >
-        <span class="face"></span>
-      </button>
     </div>
 
     <!--
-    Script principal. type="module" permet d'organiser le code en plusieurs fichiers
-    (chacun « importe » ce dont il a besoin). Les modules s'exécutent après le chargement de la page.
+Script principal. type="module" permet d'organiser le code en plusieurs fichiers
+(chacun « importe » ce dont il a besoin). Les modules s'exécutent après le chargement de la page.
   -->
     <script type="module" src="js/main.js"></script>
-  </body>
+</body>
 </html>

@@ -12,8 +12,8 @@
  * @returns {number}
  */
 export function randomBetween(min, max) {
-  // Math.random() donne un nombre entre 0 et 1 ; on l'étire entre min et max.
-  return min + Math.random() * (max - min);
+    // Math.random() donne un nombre entre 0 et 1 ; on l'étire entre min et max.
+    return min + Math.random() * (max - min);
 }
 
 /**
@@ -23,9 +23,9 @@ export function randomBetween(min, max) {
  * @returns {T}
  */
 export function pickRandom(list) {
-  // Math.random() * longueur donne un nombre entre 0 et la longueur ;
-  // Math.floor() l'arrondit vers le bas : on obtient une position valide du tableau.
-  return list[Math.floor(Math.random() * list.length)];
+    // Math.random() * longueur donne un nombre entre 0 et la longueur ;
+    // Math.floor() l'arrondit vers le bas : on obtient une position valide du tableau.
+    return list[Math.floor(Math.random() * list.length)];
 }
 
 /**
@@ -37,7 +37,7 @@ export function pickRandom(list) {
  * @returns {number}
  */
 export function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
+    return Math.min(max, Math.max(min, value));
 }
 
 /**
@@ -46,8 +46,8 @@ export function clamp(value, min, max) {
  * @returns {number} avancement adouci, toujours entre 0 et 1
  */
 export function smoothstep(value) {
-  const v = clamp(value, 0, 1); // on s'assure de rester entre 0 et 1
-  return v * v * (3 - 2 * v); // formule classique de la courbe « S »
+    const v = clamp(value, 0, 1); // on s'assure de rester entre 0 et 1
+    return v * v * (3 - 2 * v); // formule classique de la courbe « S »
 }
 
 /**
@@ -56,7 +56,7 @@ export function smoothstep(value) {
  * @returns {boolean}
  */
 export function prefersReducedMotion() {
-  return matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /**
@@ -66,11 +66,11 @@ export function prefersReducedMotion() {
  * @returns {string|null} la valeur, ou null si elle n'existe pas ou si le stockage est bloqué
  */
 export function readStorage(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch (error) {
-    return null;
-  }
+    try {
+        return localStorage.getItem(key);
+    } catch (error) {
+        return null;
+    }
 }
 
 /**
@@ -79,9 +79,9 @@ export function readStorage(key) {
  * @param {string|number} value - valeur à retenir
  */
 export function writeStorage(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch (error) {
-    // Stockage bloqué : tant pis, le site fonctionne quand même sans mémoire.
-  }
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        // Stockage bloqué : tant pis, le site fonctionne quand même sans mémoire.
+    }
 }

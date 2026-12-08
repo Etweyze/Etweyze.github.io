@@ -3,384 +3,384 @@
    ============================================================================ */
 /* Zone d'accueil (le haut de la page) : on masque ce qui dépasse pour garder l'aura propre */
 .hero {
-  position: relative; /* reste à sa place, sert de repère aux enfants */
-  overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
-  padding-block: 52px 84px; /* espace intérieur en haut et en bas */
+    position: relative; /* reste à sa place, sert de repère aux enfants */
+    overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
+    padding-block: 52px 84px; /* espace intérieur en haut et en bas */
 }
 
 /* Halos de couleur (violet, turquoise, rose) derrière l'accueil ; ils dérivent lentement */
 .aurora {
-  position: absolute; /* placé librement dans le bloc parent */
-  inset: -10% -10% auto -10%; /* distance aux 4 bords (haut, droite, bas, gauche) */
-  height: 110%; /* hauteur */
-  pointer-events: none; /* laisse passer (none) ou non les clics */
-  z-index: 0; /* ordre d'empilement (plus grand = devant) */
-  background:
-    radial-gradient(640px 460px at 76% 40%, var(--glow), transparent 70%),
-    radial-gradient(
-      520px 380px at 8% 8%,
-      color-mix(in srgb, var(--accent) 20%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      420px 300px at 96% 4%,
-      color-mix(in srgb, var(--pink) 14%, transparent),
-      transparent 70%
-    ); /* fond (couleur, dégradé ou image) */
-  animation: drift 20s ease-in-out infinite alternate; /* lance une animation (nom, durée, répétition) */
+    position: absolute; /* placé librement dans le bloc parent */
+    inset: -10% -10% auto -10%; /* distance aux 4 bords (haut, droite, bas, gauche) */
+    height: 110%; /* hauteur */
+    pointer-events: none; /* laisse passer (none) ou non les clics */
+    z-index: 0; /* ordre d'empilement (plus grand = devant) */
+    background:
+        radial-gradient(640px 460px at 76% 40%, var(--glow), transparent 70%),
+        radial-gradient(
+            520px 380px at 8% 8%,
+            color-mix(in srgb, var(--accent) 20%, transparent),
+            transparent 70%
+        ),
+        radial-gradient(
+            420px 300px at 96% 4%,
+            color-mix(in srgb, var(--pink) 14%, transparent),
+            transparent 70%
+        ); /* fond (couleur, dégradé ou image) */
+    animation: drift 20s ease-in-out infinite alternate; /* lance une animation (nom, durée, répétition) */
 }
 
 /* Animation « dérive » : l'aura se déplace et grossit un peu */
 @keyframes drift {
-  /* arrivée de l'animation */
-  to {
-    transform: translate3d(-2%, 3%, 0) scale(1.05); /* déplace, tourne ou agrandit l'élément */
-  }
+    /* arrivée de l'animation */
+    to {
+        transform: translate3d(-2%, 3%, 0) scale(1.05); /* déplace, tourne ou agrandit l'élément */
+    }
 }
 
 /* Fine grille de points décorative (disparaît vers les bords grâce au masque) */
 .hero::after {
-  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  position: absolute; /* placé librement dans le bloc parent */
-  inset: 0; /* distance aux 4 bords (haut, droite, bas, gauche) */
-  z-index: 0; /* ordre d'empilement (plus grand = devant) */
-  pointer-events: none; /* laisse passer (none) ou non les clics */
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--ink) 16%, transparent) 1px,
-    transparent 1px
-  ); /* image ou dégradé de fond */
-  background-size: 28px 28px; /* taille de l'image de fond */
-  -webkit-mask-image: radial-gradient(
-    ellipse 70% 60% at 62% 40%,
-    #000 10%,
-    transparent 75%
-  ); /* idem pour Safari */
-  mask-image: radial-gradient(
-    ellipse 70% 60% at 62% 40%,
-    #000 10%,
-    transparent 75%
-  ); /* masque : cache une partie de l'élément */
-  opacity: 0.5; /* transparence (0 = invisible, 1 = opaque) */
+    content: ""; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+    position: absolute; /* placé librement dans le bloc parent */
+    inset: 0; /* distance aux 4 bords (haut, droite, bas, gauche) */
+    z-index: 0; /* ordre d'empilement (plus grand = devant) */
+    pointer-events: none; /* laisse passer (none) ou non les clics */
+    background-image: radial-gradient(
+        color-mix(in srgb, var(--ink) 16%, transparent) 1px,
+        transparent 1px
+    ); /* image ou dégradé de fond */
+    background-size: 28px 28px; /* taille de l'image de fond */
+    -webkit-mask-image: radial-gradient(
+        ellipse 70% 60% at 62% 40%,
+        #000 10%,
+        transparent 75%
+    ); /* idem pour Safari */
+    mask-image: radial-gradient(
+        ellipse 70% 60% at 62% 40%,
+        #000 10%,
+        transparent 75%
+    ); /* masque : cache une partie de l'élément */
+    opacity: 0.5; /* transparence (0 = invisible, 1 = opaque) */
 }
 
 /* Accueil en deux colonnes : texte à gauche, Melina à droite */
 .hero-grid {
-  position: relative; /* reste à sa place, sert de repère aux enfants */
-  z-index: 1; /* ordre d'empilement (plus grand = devant) */
-  display: grid; /* les enfants se rangent dans une grille */
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); /* nombre et largeur des colonnes */
-  gap: 36px; /* espace entre les enfants */
-  align-items: center; /* alignement vertical des enfants */
+    position: relative; /* reste à sa place, sert de repère aux enfants */
+    z-index: 1; /* ordre d'empilement (plus grand = devant) */
+    display: grid; /* les enfants se rangent dans une grille */
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); /* nombre et largeur des colonnes */
+    gap: 36px; /* espace entre les enfants */
+    align-items: center; /* alignement vertical des enfants */
 }
 
 /* Colonne de texte (min-width: 0 évite de déborder) */
 .hero-text {
-  min-width: 0; /* largeur minimale */
+    min-width: 0; /* largeur minimale */
 }
 
 /* Ligne photo + badge « disponible » */
 .who {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  align-items: center; /* alignement vertical des enfants */
-  gap: 14px; /* espace entre les enfants */
-  margin-bottom: 28px; /* espace extérieur en bas */
-  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    align-items: center; /* alignement vertical des enfants */
+    gap: 14px; /* espace entre les enfants */
+    margin-bottom: 28px; /* espace extérieur en bas */
+    flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
 }
 
 /* Photo de profil ronde avec un anneau lumineux */
 .who img {
-  width: 56px; /* largeur */
-  height: 56px; /* hauteur */
-  border-radius: 50%; /* coins arrondis */
-  object-fit: cover; /* comment l'image remplit son cadre */
-  border: 2px solid var(--surface); /* bordure (épaisseur, style, couleur) */
-  box-shadow:
-    0 0 0 2px var(--accent),
-    0 0 24px -4px var(--accent); /* ombre autour du bloc */
+    width: 56px; /* largeur */
+    height: 56px; /* hauteur */
+    border-radius: 50%; /* coins arrondis */
+    object-fit: cover; /* comment l'image remplit son cadre */
+    border: 2px solid var(--surface); /* bordure (épaisseur, style, couleur) */
+    box-shadow:
+        0 0 0 2px var(--accent),
+        0 0 24px -4px var(--accent); /* ombre autour du bloc */
 }
 
 /* Badge « Disponible pour un stage… » */
 .status {
-  display: inline-flex; /* comme flex, mais en ligne avec le texte */
-  align-items: center; /* alignement vertical des enfants */
-  gap: 9px; /* espace entre les enfants */
-  font-size: 13.5px; /* taille du texte */
-  font-weight: 500; /* épaisseur du texte */
-  color: var(--accent); /* couleur du texte */
-  background: var(--accent-soft); /* fond (couleur, dégradé ou image) */
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); /* bordure (épaisseur, style, couleur) */
-  padding: 6px 14px; /* espace à l'intérieur du bloc */
-  border-radius: 99px; /* coins arrondis */
+    display: inline-flex; /* comme flex, mais en ligne avec le texte */
+    align-items: center; /* alignement vertical des enfants */
+    gap: 9px; /* espace entre les enfants */
+    font-size: 13.5px; /* taille du texte */
+    font-weight: 500; /* épaisseur du texte */
+    color: var(--accent); /* couleur du texte */
+    background: var(--accent-soft); /* fond (couleur, dégradé ou image) */
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); /* bordure (épaisseur, style, couleur) */
+    padding: 6px 14px; /* espace à l'intérieur du bloc */
+    border-radius: 99px; /* coins arrondis */
 }
 
 /* Petit voyant vert qui clignote */
 .status i {
-  width: 8px; /* largeur */
-  height: 8px; /* hauteur */
-  border-radius: 50%; /* coins arrondis */
-  background: var(--lime); /* fond (couleur, dégradé ou image) */
-  box-shadow: 0 0 0 0 var(--lime); /* ombre autour du bloc */
-  animation: ping 2.2s infinite; /* lance une animation (nom, durée, répétition) */
+    width: 8px; /* largeur */
+    height: 8px; /* hauteur */
+    border-radius: 50%; /* coins arrondis */
+    background: var(--lime); /* fond (couleur, dégradé ou image) */
+    box-shadow: 0 0 0 0 var(--lime); /* ombre autour du bloc */
+    animation: ping 2.2s infinite; /* lance une animation (nom, durée, répétition) */
 }
 
 /* Animation « ping » : un cercle vert qui s'étend puis disparaît */
 @keyframes ping {
-  /* départ : pas d'onde */
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--lime) 60%, transparent); /* ombre autour du bloc */
-  }
+    /* départ : pas d'onde */
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--lime) 60%, transparent); /* ombre autour du bloc */
+    }
 
-  /* fin : onde élargie et invisible */
-  80%,
-  100% {
-    box-shadow: 0 0 0 9px transparent; /* ombre autour du bloc */
-  }
+    /* fin : onde élargie et invisible */
+    80%,
+    100% {
+        box-shadow: 0 0 0 9px transparent; /* ombre autour du bloc */
+    }
 }
 
 /* Grand titre « Mattéo Delacourt, développeur en devenir » */
 .hero h1 {
-  font-size: clamp(42px, 6.2vw, 74px); /* taille du texte */
-  font-weight: 800; /* épaisseur du texte */
-  letter-spacing: -0.03em; /* espace entre les lettres */
-  line-height: 1.02; /* hauteur de ligne */
+    font-size: clamp(42px, 6.2vw, 74px); /* taille du texte */
+    font-weight: 800; /* épaisseur du texte */
+    letter-spacing: -0.03em; /* espace entre les lettres */
+    line-height: 1.02; /* hauteur de ligne */
 }
 
 /* Le mot « développeur » : texte en dégradé turquoise vers violet */
 .hero h1 em {
-  font-style: normal; /* style du texte (italique ou normal) */
-  background: linear-gradient(
-    100deg,
-    var(--accent),
-    var(--violet) 85%
-  ); /* fond (couleur, dégradé ou image) */
-  -webkit-background-clip: text; /* idem pour Safari */
-  background-clip: text; /* limite le fond à la forme du texte */
-  color: transparent; /* couleur du texte */
-  -webkit-text-fill-color: transparent; /* couleur de remplissage du texte (Safari) */
+    font-style: normal; /* style du texte (italique ou normal) */
+    background: linear-gradient(
+        100deg,
+        var(--accent),
+        var(--violet) 85%
+    ); /* fond (couleur, dégradé ou image) */
+    -webkit-background-clip: text; /* idem pour Safari */
+    background-clip: text; /* limite le fond à la forme du texte */
+    color: transparent; /* couleur du texte */
+    -webkit-text-fill-color: transparent; /* couleur de remplissage du texte (Safari) */
 }
 
 /* Phrase d'introduction sous le titre */
 .lead {
-  font-size: 19px; /* taille du texte */
-  color: var(--muted); /* couleur du texte */
-  max-width: 34em; /* largeur maximale */
-  margin: 24px 0 32px; /* espace extérieur autour du bloc */
+    font-size: 19px; /* taille du texte */
+    color: var(--muted); /* couleur du texte */
+    max-width: 34em; /* largeur maximale */
+    margin: 24px 0 32px; /* espace extérieur autour du bloc */
 }
 
 /* Mots en gras dans cette phrase */
 .lead strong {
-  color: var(--ink); /* couleur du texte */
-  font-weight: 600; /* épaisseur du texte */
+    color: var(--ink); /* couleur du texte */
+    font-weight: 600; /* épaisseur du texte */
 }
 
 /* Rangée de boutons (projets, contact, GitHub) */
 .actions {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
-  gap: 12px; /* espace entre les enfants */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    flex-wrap: wrap; /* passage à la ligne quand il n'y a plus de place */
+    gap: 12px; /* espace entre les enfants */
 }
 
 /* Colonne de droite : Melina et son décor */
 .hero-visual {
-  position: relative; /* reste à sa place, sert de repère aux enfants */
-  width: 100%; /* largeur */
-  max-width: 470px; /* largeur maximale */
-  justify-self: center; /* alignement horizontal de cet élément */
+    position: relative; /* reste à sa place, sert de repère aux enfants */
+    width: 100%; /* largeur */
+    max-width: 470px; /* largeur maximale */
+    justify-self: center; /* alignement horizontal de cet élément */
 }
 
 /* Grand disque d'aura violette derrière Melina */
 .hero-visual::before {
-  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  position: absolute; /* placé librement dans le bloc parent */
-  inset: 8% 2% 10%; /* distance aux 4 bords (haut, droite, bas, gauche) */
-  z-index: 0; /* ordre d'empilement (plus grand = devant) */
-  border-radius: 50%; /* coins arrondis */
-  background: radial-gradient(
-    closest-side,
-    var(--glow),
-    transparent 72%
-  ); /* fond (couleur, dégradé ou image) */
+    content: ""; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+    position: absolute; /* placé librement dans le bloc parent */
+    inset: 8% 2% 10%; /* distance aux 4 bords (haut, droite, bas, gauche) */
+    z-index: 0; /* ordre d'empilement (plus grand = devant) */
+    border-radius: 50%; /* coins arrondis */
+    background: radial-gradient(
+        closest-side,
+        var(--glow),
+        transparent 72%
+    ); /* fond (couleur, dégradé ou image) */
 }
 
 /* Fin cercle qui « respire » autour de Melina */
 .hero-visual::after {
-  content: ''; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
-  position: absolute; /* placé librement dans le bloc parent */
-  inset: 14% 4% 16%; /* distance aux 4 bords (haut, droite, bas, gauche) */
-  z-index: 0; /* ordre d'empilement (plus grand = devant) */
-  border-radius: 50%; /* coins arrondis */
-  border: 1px solid color-mix(in srgb, var(--violet) 30%, transparent); /* bordure (épaisseur, style, couleur) */
-  animation: breathe 6s ease-in-out infinite; /* lance une animation (nom, durée, répétition) */
+    content: ""; /* texte ou image ajouté par le CSS ('' = élément décoratif vide) */
+    position: absolute; /* placé librement dans le bloc parent */
+    inset: 14% 4% 16%; /* distance aux 4 bords (haut, droite, bas, gauche) */
+    z-index: 0; /* ordre d'empilement (plus grand = devant) */
+    border-radius: 50%; /* coins arrondis */
+    border: 1px solid color-mix(in srgb, var(--violet) 30%, transparent); /* bordure (épaisseur, style, couleur) */
+    animation: breathe 6s ease-in-out infinite; /* lance une animation (nom, durée, répétition) */
 }
 
 /* Animation « respire » : le cercle grossit un peu et devient plus pâle */
 @keyframes breathe {
-  /* à mi-chemin de l'animation */
-  50% {
-    transform: scale(1.04); /* déplace, tourne ou agrandit l'élément */
-    opacity: 0.5; /* transparence (0 = invisible, 1 = opaque) */
-  }
+    /* à mi-chemin de l'animation */
+    50% {
+        transform: scale(1.04); /* déplace, tourne ou agrandit l'élément */
+        opacity: 0.5; /* transparence (0 = invisible, 1 = opaque) */
+    }
 }
 
 /* Scène qui contient le canvas de Melina (proportions fixes) */
 .stage {
-  position: relative; /* reste à sa place, sert de repère aux enfants */
-  z-index: 1; /* ordre d'empilement (plus grand = devant) */
-  width: 100%; /* largeur */
-  aspect-ratio: 1421 / 1737; /* proportions largeur / hauteur */
+    position: relative; /* reste à sa place, sert de repère aux enfants */
+    z-index: 1; /* ordre d'empilement (plus grand = devant) */
+    width: 100%; /* largeur */
+    aspect-ratio: 1421 / 1737; /* proportions largeur / hauteur */
 }
 
 /* Le canvas remplit la scène ; le curseur en main invite à cliquer */
 .stage canvas {
-  display: block; /* l'élément prend toute la largeur */
-  width: 100%; /* largeur */
-  height: 100%; /* hauteur */
-  cursor: pointer; /* curseur en forme de main (élément cliquable) */
-  -webkit-tap-highlight-color: transparent; /* pas de flash gris au toucher sur mobile */
+    display: block; /* l'élément prend toute la largeur */
+    width: 100%; /* largeur */
+    height: 100%; /* hauteur */
+    cursor: pointer; /* curseur en forme de main (élément cliquable) */
+    -webkit-tap-highlight-color: transparent; /* pas de flash gris au toucher sur mobile */
 }
 
 /* Bulle de dialogue « Salut ! Je suis Melina. » en haut à droite de la scène */
 .stage .bubble {
-  position: absolute; /* placé librement dans le bloc parent */
-  left: auto; /* distance par rapport à la gauche */
-  right: 0; /* distance par rapport à la droite */
-  bottom: auto; /* distance par rapport au bas */
-  top: 4%; /* distance par rapport au haut */
-  z-index: 2; /* ordre d'empilement (plus grand = devant) */
-  max-width: 36%; /* largeur maximale */
-  background: var(--surface); /* fond (couleur, dégradé ou image) */
-  color: var(--ink); /* couleur du texte */
-  border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
-  font-size: 13px; /* taille du texte */
-  line-height: 1.4; /* hauteur de ligne */
-  padding: 9px 12px; /* espace à l'intérieur du bloc */
-  border-radius: 14px 14px 14px 3px; /* coins arrondis */
-  box-shadow: var(--shadow); /* ombre autour du bloc */
-  pointer-events: none; /* laisse passer (none) ou non les clics */
-  animation: pop 0.25s ease-out; /* lance une animation (nom, durée, répétition) */
+    position: absolute; /* placé librement dans le bloc parent */
+    left: auto; /* distance par rapport à la gauche */
+    right: 0; /* distance par rapport à la droite */
+    bottom: auto; /* distance par rapport au bas */
+    top: 4%; /* distance par rapport au haut */
+    z-index: 2; /* ordre d'empilement (plus grand = devant) */
+    max-width: 36%; /* largeur maximale */
+    background: var(--surface); /* fond (couleur, dégradé ou image) */
+    color: var(--ink); /* couleur du texte */
+    border: 1px solid var(--line); /* bordure (épaisseur, style, couleur) */
+    font-size: 13px; /* taille du texte */
+    line-height: 1.4; /* hauteur de ligne */
+    padding: 9px 12px; /* espace à l'intérieur du bloc */
+    border-radius: 14px 14px 14px 3px; /* coins arrondis */
+    box-shadow: var(--shadow); /* ombre autour du bloc */
+    pointer-events: none; /* laisse passer (none) ou non les clics */
+    animation: pop 0.25s ease-out; /* lance une animation (nom, durée, répétition) */
 }
 
 /* Animation « pop » : la bulle apparaît en grossissant */
 @keyframes pop {
-  /* départ de l'animation */
-  from {
-    transform: scale(0.85); /* déplace, tourne ou agrandit l'élément */
-    opacity: 0; /* invisible */
-  }
+    /* départ de l'animation */
+    from {
+        transform: scale(0.85); /* déplace, tourne ou agrandit l'élément */
+        opacity: 0; /* invisible */
+    }
 }
 
 /* Petite phrase « Clique sur Melina… » sous la scène */
 .stage-hint {
-  position: relative; /* reste à sa place, sert de repère aux enfants */
-  z-index: 1; /* ordre d'empilement (plus grand = devant) */
-  margin: 6px 0 0; /* espace extérieur autour du bloc */
-  font-family: var(--mono); /* police utilisée */
-  font-size: 12px; /* taille du texte */
-  color: var(--muted); /* couleur du texte */
-  text-align: center; /* alignement du texte */
+    position: relative; /* reste à sa place, sert de repère aux enfants */
+    z-index: 1; /* ordre d'empilement (plus grand = devant) */
+    margin: 6px 0 0; /* espace extérieur autour du bloc */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 12px; /* taille du texte */
+    color: var(--muted); /* couleur du texte */
+    text-align: center; /* alignement du texte */
 }
 
 /* Fenêtre de code (fond sombre, coins arrondis) */
 .code {
-  background: var(--code-bg); /* fond (couleur, dégradé ou image) */
-  color: var(--code-ink); /* couleur du texte */
-  border: 1px solid rgba(255, 255, 255, 0.08); /* bordure (épaisseur, style, couleur) */
-  border-radius: 14px; /* coins arrondis */
-  font-family: var(--mono); /* police utilisée */
-  font-size: 13.5px; /* taille du texte */
-  line-height: 1.75; /* hauteur de ligne */
-  overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
-  box-shadow: var(--shadow); /* ombre autour du bloc */
+    background: var(--code-bg); /* fond (couleur, dégradé ou image) */
+    color: var(--code-ink); /* couleur du texte */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* bordure (épaisseur, style, couleur) */
+    border-radius: 14px; /* coins arrondis */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 13.5px; /* taille du texte */
+    line-height: 1.75; /* hauteur de ligne */
+    overflow: hidden; /* ce qui dépasse du bloc (caché ou défilant) */
+    box-shadow: var(--shadow); /* ombre autour du bloc */
 }
 
 /* Barre de titre de la fenêtre de code */
 .code-bar {
-  display: flex; /* les enfants se rangent en ligne (flexbox) */
-  align-items: center; /* alignement vertical des enfants */
-  gap: 7px; /* espace entre les enfants */
-  padding: 10px 14px; /* espace à l'intérieur du bloc */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* bordure du bas */
+    display: flex; /* les enfants se rangent en ligne (flexbox) */
+    align-items: center; /* alignement vertical des enfants */
+    gap: 7px; /* espace entre les enfants */
+    padding: 10px 14px; /* espace à l'intérieur du bloc */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* bordure du bas */
 }
 
 /* Un des 3 ronds de la barre de titre */
 .code-bar b {
-  width: 10px; /* largeur */
-  height: 10px; /* hauteur */
-  border-radius: 50%; /* coins arrondis */
-  background: rgba(255, 255, 255, 0.16); /* fond (couleur, dégradé ou image) */
+    width: 10px; /* largeur */
+    height: 10px; /* hauteur */
+    border-radius: 50%; /* coins arrondis */
+    background: rgba(255, 255, 255, 0.16); /* fond (couleur, dégradé ou image) */
 }
 
 /* Nom du fichier affiché dans la barre */
 .code-bar span {
-  margin-left: 8px; /* espace extérieur à gauche */
-  font-size: 12px; /* taille du texte */
-  color: var(--code-dim); /* couleur du texte */
+    margin-left: 8px; /* espace extérieur à gauche */
+    font-size: 12px; /* taille du texte */
+    color: var(--code-dim); /* couleur du texte */
 }
 
 /* Zone du code (défile si une ligne est trop longue) */
 .code pre {
-  margin: 0; /* espace extérieur autour du bloc */
-  padding: 14px 18px 18px; /* espace à l'intérieur du bloc */
-  overflow-x: auto; /* ce qui dépasse en largeur */
+    margin: 0; /* espace extérieur autour du bloc */
+    padding: 14px 18px 18px; /* espace à l'intérieur du bloc */
+    overflow-x: auto; /* ce qui dépasse en largeur */
 }
 
 /* Ligne « // langages : HTML · CSS… » sous les boutons */
 .tech-line {
-  margin: 30px 0 0; /* espace extérieur autour du bloc */
-  font-family: var(--mono); /* police utilisée */
-  font-size: 13px; /* taille du texte */
-  color: var(--muted); /* couleur du texte */
+    margin: 30px 0 0; /* espace extérieur autour du bloc */
+    font-family: var(--mono); /* police utilisée */
+    font-size: 13px; /* taille du texte */
+    color: var(--muted); /* couleur du texte */
 }
 
 /* Curseur clignotant à la fin de la ligne */
 .tech-line i {
-  display: inline-block; /* bloc placé dans la ligne de texte */
-  width: 8px; /* largeur */
-  height: 15px; /* hauteur */
-  margin-left: 4px; /* espace extérieur à gauche */
-  vertical-align: -3px; /* alignement vertical dans la ligne */
-  background: var(--accent); /* fond (couleur, dégradé ou image) */
-  animation: caret 1.1s steps(1) infinite; /* lance une animation (nom, durée, répétition) */
+    display: inline-block; /* bloc placé dans la ligne de texte */
+    width: 8px; /* largeur */
+    height: 15px; /* hauteur */
+    margin-left: 4px; /* espace extérieur à gauche */
+    vertical-align: -3px; /* alignement vertical dans la ligne */
+    background: var(--accent); /* fond (couleur, dégradé ou image) */
+    animation: caret 1.1s steps(1) infinite; /* lance une animation (nom, durée, répétition) */
 }
 
 /* Animation « curseur » : il disparaît puis revient */
 @keyframes caret {
-  /* à mi-chemin de l'animation */
-  50% {
-    opacity: 0; /* invisible */
-  }
+    /* à mi-chemin de l'animation */
+    50% {
+        opacity: 0; /* invisible */
+    }
 }
 
 /* Mot-clé du code (couleur turquoise) */
 .k {
-  color: var(--code-key); /* couleur du texte */
+    color: var(--code-key); /* couleur du texte */
 }
 
 /* Texte entre guillemets dans le code (couleur ambre) */
 .s {
-  color: var(--code-str); /* couleur du texte */
+    color: var(--code-str); /* couleur du texte */
 }
 
 /* Commentaire dans le code (gris) */
 .c {
-  color: var(--code-dim); /* couleur du texte */
+    color: var(--code-dim); /* couleur du texte */
 }
 
 /* Écrans moyens : l'accueil passe sur une seule colonne */
 @media (max-width: 980px) {
-  /* Zone d'accueil (le haut de la page) : on masque ce qui dépasse pour garder l'aura propre */
-  .hero {
-    padding-block: 36px 56px; /* espace intérieur en haut et en bas */
-  }
+    /* Zone d'accueil (le haut de la page) : on masque ce qui dépasse pour garder l'aura propre */
+    .hero {
+        padding-block: 36px 56px; /* espace intérieur en haut et en bas */
+    }
 
-  /* Accueil en deux colonnes : texte à gauche, Melina à droite */
-  .hero-grid {
-    grid-template-columns: 1fr; /* nombre et largeur des colonnes */
-    gap: 20px; /* espace entre les enfants */
-  }
+    /* Accueil en deux colonnes : texte à gauche, Melina à droite */
+    .hero-grid {
+        grid-template-columns: 1fr; /* nombre et largeur des colonnes */
+        gap: 20px; /* espace entre les enfants */
+    }
 
-  /* Sur écrans moyens : Melina plus petite */
-  .hero-visual {
-    max-width: 400px; /* largeur maximale */
-  }
+    /* Sur écrans moyens : Melina plus petite */
+    .hero-visual {
+        max-width: 400px; /* largeur maximale */
+    }
 }
